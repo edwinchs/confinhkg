@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfInfoHKG — All-in-One Offline Pocket Guide (HKUST IAS)</title>
+<style>
+/* ConfInfoHKG v2 · Editorial Academic-Hospitality Design System */
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-soft: #f2f5f6;
+  --ink: #111827;
+  --ink-2: #374151;
+  --mute: #5b6472;
+  --border: #e5e7eb;
+  --brand: #0d4f5c;
+  --brand-dark: #083741;
+  --brand-soft: #e6f2f4;
+  --accent: #c2410c;
+  --accent-soft: #fff1eb;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(17, 24, 39, .05), 0 8px 24px rgba(17, 24, 39, .05);
+  --max: 72rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .brand strong {
+  font-family: "Outfit", "Inter", -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+h1 { font-size: 2.75rem; font-size: clamp(2.1rem, 4.4vw, 3.35rem); line-height: 1.12; margin: 0 0 .9rem; text-wrap: balance; }
+h2 { font-size: 1.7rem; font-size: clamp(1.4rem, 2.4vw, 1.95rem); line-height: 1.22; margin: 0 0 .55rem; }
+h3 { font-size: 1.12rem; line-height: 1.3; margin: 0 0 .4rem; }
+p { margin: 0 0 .9rem; color: var(--ink-2); }
+a { color: var(--brand); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 999;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+.wrap { width: min(var(--max), calc(100% - 2.25rem)); margin-inline: auto; }
+
+/* Sticky Frosted Header — Never overlaps hero text */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250, 249, 246, .94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 66px; padding: .45rem 0;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: .65rem;
+  text-decoration: none; color: var(--ink); flex-shrink: 0;
+}
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--brand); color: #fff;
+  display: grid; place-items: center;
+  font-family: "Outfit", sans-serif; font-weight: 800; font-size: .95rem;
+}
+.brand span { display: flex; flex-direction: column; line-height: 1.15; }
+.brand strong { font-size: 1.05rem; font-weight: 700; }
+.brand em { font-style: normal; font-size: .76rem; color: var(--mute); white-space: nowrap; }
+
+.site-nav ul {
+  display: flex; align-items: center; gap: .2rem;
+  list-style: none; margin: 0; padding: 0;
+}
+.site-nav a {
+  display: inline-block; padding: .45rem .78rem; border-radius: 999px;
+  text-decoration: none; font-size: .9rem; font-weight: 500;
+  color: var(--ink-2); white-space: nowrap;
+}
+.site-nav a:hover { background: var(--surface-soft); color: var(--ink); }
+.site-nav a[aria-current="page"] {
+  background: var(--brand); color: #fff; font-weight: 600;
+}
+.nav-toggle {
+  display: none; border: 1px solid var(--border); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 600; font-size: .88rem;
+  padding: .45rem .85rem; border-radius: 999px; cursor: pointer;
+}
+
+/* Editorial Hero (works cleanly with or without background photo) */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0b2d38 0%, #0d4f5c 55%, #16324f 100%);
+  color: #fff; padding: clamp(3.2rem, 6vw, 5.2rem) 0 clamp(2.8rem, 5vw, 4.4rem);
+}
+.hero.compact { padding: clamp(2.4rem, 4.5vw, 3.6rem) 0 clamp(2.2rem, 4vw, 3.1rem); }
+.hero-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: .42; pointer-events: none;
+}
+.hero-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(11, 29, 38, .48) 0%, rgba(11, 29, 38, .76) 100%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 2; }
+.hero-inner > * { max-width: 46rem; }
+.hero h1 { color: #fff; }
+.hero .lead {
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  color: rgba(255, 255, 255, .9); max-width: 42rem; margin-bottom: 1.4rem;
+}
+.chip {
+  display: inline-block;
+  font-size: .8rem; font-weight: 600; letter-spacing: .02em;
+  color: #e6f2f4; background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .24);
+  padding: .3rem .85rem; border-radius: 999px; margin-bottom: 1rem;
+}
+.tbd {
+  background: rgba(255, 237, 213, .22); color: #fed7aa;
+  padding: .05rem .4rem; border-radius: 5px; font-weight: 700;
+}
+.tbd-inline {
+  background: var(--accent-soft); color: var(--accent);
+  padding: .08rem .42rem; border-radius: 5px; font-size: .82em; font-weight: 700;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  padding: .68rem 1.2rem; border-radius: 999px; font-weight: 600; font-size: .92rem;
+  text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+  background: #fff; color: var(--brand-dark);
+}
+.btn:hover { background: #f1f5f9; color: var(--brand-dark); }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: #9a3412; color: #fff; }
+.btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .42); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.btn.outline {
+  background: var(--surface); color: var(--brand); border-color: var(--border);
+  padding: .45rem .9rem; font-size: .84rem;
+}
+.btn.outline:hover { border-color: var(--brand); background: var(--brand-soft); }
+
+/* Sections & Headings */
+.section { padding: clamp(2.4rem, 4.5vw, 3.6rem) 0; }
+.section.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: .6rem; margin-bottom: 1.4rem;
+}
+.section-head p { margin: 0; color: var(--mute); max-width: 44rem; }
+
+/* At-a-Glance Strip */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem; margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+.stat-card .k { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--brand); margin-bottom: .25rem; }
+.stat-card .v { font-family: "Outfit", sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--ink); margin-bottom: .25rem; }
+.stat-card p { font-size: .88rem; margin: 0; color: var(--mute); }
+
+/* Clean Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow);
+}
+.card.soft { background: var(--surface-soft); box-shadow: none; }
+.card.warn { background: var(--accent-soft); border-color: #fed7aa; box-shadow: none; }
+.card.info { background: var(--brand-soft); border-color: #bae6fd; box-shadow: none; }
+.card ul { margin: .45rem 0 0; padding-left: 1.15rem; color: var(--ink-2); }
+.card li { margin-bottom: .4rem; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+/* Numbered Step Strip */
+.step-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.05rem 1.1rem;
+}
+.step-num {
+  width: 28px; height: 28px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand);
+  font-family: "Outfit", sans-serif; font-weight: 700; font-size: .88rem;
+  display: grid; place-items: center; margin-bottom: .55rem;
+}
+.step-card h3 { font-size: 1rem; margin-bottom: .25rem; }
+.step-card p { font-size: .88rem; margin: 0; color: var(--mute); }
+
+/* Navigation Tile Cards */
+.nav-tile {
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.15rem 1.2rem;
+  text-decoration: none; color: var(--ink);
+  transition: transform .15s ease, border-color .15s ease;
+  box-shadow: var(--shadow);
+}
+.nav-tile:hover { transform: translateY(-2px); border-color: var(--brand); color: var(--ink); }
+.nav-tile .tag {
+  font-size: .74rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--brand); margin-bottom: .35rem;
+}
+.nav-tile strong { font-family: "Outfit", sans-serif; font-size: 1.12rem; display: block; margin-bottom: .25rem; }
+.nav-tile span { font-size: .88rem; color: var(--mute); }
+
+/* App + QR Code Cards */
+.qr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.qr-card {
+  display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.05rem 1.15rem;
+  box-shadow: var(--shadow);
+}
+.qr-card h3 { font-size: 1.02rem; margin-bottom: .2rem; }
+.qr-card p { font-size: .86rem; color: var(--mute); margin: 0 0 .55rem; }
+.qr-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.pill {
+  display: inline-block; font-size: .74rem; font-weight: 600;
+  background: var(--surface-soft); color: var(--ink-2);
+  padding: .18rem .55rem; border-radius: 999px;
+}
+.pill.ios { background: var(--accent-soft); color: var(--accent); }
+.qr-box {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 6px; text-align: center; flex-shrink: 0;
+}
+.qr-svg { display: block; width: 92px; height: 92px; }
+.qr-cap { display: block; font-size: .68rem; color: var(--mute); margin-top: 3px; font-weight: 600; }
+
+/* Bilingual Taxi & Dietary Show-Cards */
+.show-card {
+  background: var(--surface); border: 2px solid var(--brand);
+  border-radius: var(--radius); padding: 1.25rem 1.35rem;
+  display: flex; flex-direction: column; justify-content: space-between; gap: .6rem;
+}
+.show-card .zh {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 700;
+  line-height: 1.3; color: var(--ink);
+}
+.show-card .en { font-size: .95rem; font-weight: 600; color: var(--brand); }
+.show-card .hint { font-size: .84rem; color: var(--mute); margin: 0; }
+.copy-btn {
+  display: inline-block; width: auto; align-self: flex-start; margin-top: .35rem;
+  border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+  font: inherit; font-size: .8rem; font-weight: 600;
+  padding: .35rem .75rem; border-radius: 999px; cursor: pointer;
+}
+.copy-btn:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table.clean-table {
+  width: 100%; border-collapse: collapse; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  font-size: .92rem;
+}
+table.clean-table th {
+  text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--mute); background: var(--surface-soft);
+  padding: .75rem .95rem; border-bottom: 1px solid var(--border);
+}
+table.clean-table td {
+  padding: .8rem .95rem; border-bottom: 1px solid var(--border);
+  vertical-align: top; color: var(--ink-2);
+}
+table.clean-table tr:last-child td { border-bottom: none; }
+table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+/* Footer & Mobile Dock */
+.site-footer {
+  background: #111827; color: #d1d5db; padding: 2.8rem 0 2.4rem;
+  font-size: .9rem;
+}
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.site-footer strong { color: #fff; font-family: "Outfit", sans-serif; display: block; margin-bottom: .5rem; }
+.site-footer p { color: #9ca3af; font-size: .86rem; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: .35rem; }
+.site-footer a { color: #d1d5db; text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.footer-meta {
+  margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid #1f2937;
+  font-size: .8rem; color: #9ca3af; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem;
+}
+
+.dock {
+  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+  background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  padding: .45rem .5rem calc(.45rem + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(4, 1fr); gap: .3rem;
+}
+.dock a {
+  text-align: center; text-decoration: none; font-size: .78rem; font-weight: 600;
+  color: var(--ink-2); padding: .45rem .25rem; border-radius: 8px;
+}
+.dock a:hover, .dock a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); }
+
+@media (max-width: 1080px) {
+  .grid-4, .grid-5, .qr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-strip, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+  .nav-toggle { display: inline-block; }
+  .site-nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: .75rem 1.1rem 1rem; box-shadow: var(--shadow);
+  }
+  .site-nav.open { display: block; }
+  .site-nav ul { flex-direction: column; align-items: stretch; gap: .25rem; }
+  .site-nav a { padding: .6rem .85rem; }
+}
+@media (max-width: 680px) {
+  .grid-2, .grid-4, .grid-5, .qr-grid { grid-template-columns: 1fr; }
+  .dock { display: grid; }
+  body { padding-bottom: 4.5rem; }
+}
+
+
+/* Casual-Business Editorial Photo Cards & Feature Splits */
+.photo-tile {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); text-decoration: none; color: var(--ink);
+  box-shadow: var(--shadow);
+  transition: transform .16s ease, border-color .16s ease;
+}
+.photo-tile:hover { transform: translateY(-2px); border-color: var(--brand); color: var(--ink); }
+.photo-tile .thumb {
+  width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+  background: var(--surface-soft);
+}
+.photo-tile .body { padding: 1.05rem 1.15rem 1.15rem; }
+.photo-tile .tag {
+  display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--brand); margin-bottom: .3rem;
+}
+.photo-tile strong { font-family: "Outfit", sans-serif; font-size: 1.1rem; display: block; margin-bottom: .25rem; }
+.photo-tile span { font-size: .88rem; color: var(--mute); display: block; }
+
+.feature-split {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.6rem; align-items: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.feature-split img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+.feature-split .copy { padding: 1.5rem 1.6rem; }
+.feature-split .copy h2 { margin-bottom: .5rem; }
+
+/* Currency Peg Range Visual */
+.range-box {
+  background: var(--brand-soft); border: 1px solid #bae6fd;
+  border-radius: var(--radius); padding: 1.35rem 1.5rem; margin-bottom: 1.35rem;
+}
+.range-bar {
+  display: flex; align-items: center; gap: .9rem; margin: .85rem 0 .65rem;
+}
+.range-end {
+  font-family: "Outfit", sans-serif; font-weight: 700; font-size: 1.15rem;
+  color: var(--brand-dark); white-space: nowrap;
+}
+.range-track {
+  flex: 1; height: 10px; border-radius: 999px;
+  background: linear-gradient(90deg, #0d4f5c 0%, #14b8a6 50%, #0d4f5c 100%);
+  position: relative;
+}
+.range-mid {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 18px; height: 18px; border-radius: 999px;
+  background: #fff; border: 4px solid var(--accent);
+}
+@media (max-width: 860px) {
+  .feature-split { grid-template-columns: 1fr; }
+}
+
+
+/* Round 1 Panel Consultant Upgrades: Asymmetric Hero, Glass Snapshot, Dark Offline Band */
+.hero-grid {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.25fr .85fr; gap: 2rem; align-items: center;
+}
+.hero-glass {
+  background: rgba(255, 255, 255, .11);
+  border: 1px solid rgba(255, 255, 255, .24);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius); padding: 1.25rem 1.35rem;
+  color: #fff;
+}
+.hero-glass-title {
+  font-family: "Outfit", sans-serif; font-size: .78rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em; color: #99f6e4;
+  margin: 0 0 .85rem;
+}
+.glass-row {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .35rem .75rem;
+  padding: .55rem 0; border-top: 1px solid rgba(255, 255, 255, .14);
+  font-size: .88rem;
+}
+.glass-row:first-of-type { border-top: none; padding-top: 0; }
+.glass-row span { color: rgba(255, 255, 255, .78); }
+.glass-row strong { color: #fff; font-weight: 600; text-align: right; }
+
+.step-card {
+  border-top: 3px solid var(--brand);
+}
+.step-num {
+  width: auto; height: auto; border-radius: 0; background: transparent;
+  color: var(--brand); font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em;
+  display: block; margin-bottom: .35rem; line-height: 1;
+}
+
+.offline-band {
+  background: linear-gradient(135deg, #0b2d38 0%, #0d4f5c 65%, #123c4d 100%);
+  color: #fff; padding: clamp(2.4rem, 4.5vw, 3.4rem) 0;
+}
+.offline-band h2 { color: #fff; margin-bottom: .45rem; }
+.offline-band p { color: rgba(255, 255, 255, .86); max-width: 44rem; margin-bottom: 1.2rem; }
+.offline-grid {
+  display: grid; grid-template-columns: 1.3fr .7fr; gap: 1.5rem; align-items: center;
+}
+.offline-meta {
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: var(--radius); padding: 1.05rem 1.2rem; font-size: .86rem; color: rgba(255, 255, 255, .9);
+}
+.offline-meta strong { color: #fff; display: block; margin-bottom: .35rem; }
+@media (max-width: 1080px) {
+  .hero-grid, .offline-grid { grid-template-columns: 1fr; }
+}
+
+/* Clean Print Mode for Taxi Cards & Arrival Checklists */
+@media print {
+  .site-header, .dock, .actions, .copy-btn, .hero-bg, .hero-scrim { display: none !important; }
+  body { background: #fff; color: #000; padding: 0; font-size: 11pt; }
+  .hero { background: #fff !important; color: #000 !important; padding: 0 0 1rem !important; border-bottom: 2px solid #000; }
+  .hero h1, .hero .lead { color: #000 !important; }
+  .card, .show-card, .qr-card { box-shadow: none !important; break-inside: avoid; }
+  .site-footer { display: none; }
+}
+
+.site-header, .dock { display: none !important; }
+body { padding-bottom: 2rem; }
+.offline-bar { background: #0d4f5c; color: #fff; padding: 1.6rem 0; }
+.offline-bar h1 { color: #fff; font-size: 2rem; margin: 0 0 .35rem; }
+.offline-bar p { color: rgba(255,255,255,.88); margin: 0; }
+.toc-pills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+.toc-pills a { background: rgba(255,255,255,.15); color: #fff; padding: .32rem .75rem; border-radius: 999px; font-size: .82rem; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<header class="offline-bar">
+  <div class="wrap">
+    <h1>ConfInfoHKG · All-in-One Offline Pocket Guide</h1>
+    <p>Works 100% offline with zero internet · Hong Kong &amp; HKUST IAS (Lo Ka Chung Building) · Last reviewed Nov 2026</p>
+    <nav class="toc-pills">
+      <a href="#taxi">Bilingual Taxi Cards</a>
+      <a href="#airport">Airport Routes</a>
+      <a href="#transit">HKUST Transit &amp; Octopus</a>
+      <a href="#currency">HKD 7.75–7.85 Range</a>
+      <a href="#visa">Visa &amp; Packing</a>
+      <a href="#dietary">Dietary Cards</a>
+      <a href="#emergency">999 &amp; Weather</a>
+      <a href="#apps">10 App QR Codes</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="padding-top:1.8rem;">
+  <section id="taxi" style="margin-bottom:2rem;">
+    <h2>1. Bilingual Taxi Cards (Show to Driver)</h2>
+    <div class="grid-2">
+      <article class="show-card"><div class="zh">香港科技大學高等研究院<br>盧家驄薈賢樓（清水灣道）</div><div class="en">HKUST IAS · Lo Ka Chung Building (Clear Water Bay Rd)</div></article>
+      <article class="show-card"><div class="zh">香港科技大學北閘（清水灣道）</div><div class="en">HKUST North Gate (Main bus/minibus interchange)</div></article>
+      <article class="show-card"><div class="zh">香港國際機場一號客運大樓（離境大堂）</div><div class="en">HK International Airport · Terminal 1 (Departures)</div></article>
+      <article class="show-card"><div class="zh">唔該要單（收據）</div><div class="en">"Receipt, please" (for university reimbursement)</div></article>
+    </div>
+  </section>
+
+  <section id="airport" style="margin-bottom:2rem;">
+    <h2>2. Best Routes from HKG Airport</h2>
+    <div class="table-wrap">
+      <table class="clean-table">
+        <thead><tr><th>Destination</th><th>Best Option</th><th>Time</th><th>Approx. Fare</th></tr></thead>
+        <tbody>
+          <tr><td>HKUST IAS / Clear Water Bay</td><td>Red (Urban) Taxi or Uber</td><td>45–60 min</td><td>~HK$350–430 (incl. tolls)</td></tr>
+          <tr><td>Tseung Kwan O / Hang Hau Hotels</td><td>Cityflyer Bus A29 (GTC)</td><td>65–75 min</td><td>~HK$44</td></tr>
+          <tr><td>Tsim Sha Tsui / Kowloon</td><td>Airport Express → Kowloon + taxi</td><td>32 min total</td><td>HK$105 (AEL Octopus)</td></tr>
+          <tr><td>Tsim Sha Tsui (Budget)</td><td>Cityflyer Bus A21 (Nathan Rd)</td><td>55–70 min</td><td>~HK$34.6</td></tr>
+          <tr><td>Hong Kong Island (Central)</td><td>Airport Express → Hong Kong</td><td>24 min</td><td>HK$120 (Octopus)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="transit" style="margin-bottom:2rem;">
+    <h2>3. HKUST Commute, Octopus &amp; Taxi Rule</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Public Transport to HKUST North Gate</h3>
+        <ul>
+          <li><strong>Hang Hau MTR (Exit B1):</strong> Green Minibus <strong>11M</strong> (10–12 min, fastest from TKO).</li>
+          <li><strong>Choi Hung MTR (Exit C1/C2):</strong> Green Minibus <strong>11</strong> or KMB <strong>91 / 91M</strong> (15–20 min).</li>
+          <li><strong>Diamond Hill MTR (Exit C2):</strong> KMB Bus <strong>91 / 91M</strong> (20–25 min).</li>
+          <li><strong>North Gate → IAS:</strong> ~12–15 min walk (uphill) or campus shuttle / taxi to Lo Ka Chung Building.</li>
+        </ul>
+      </article>
+      <article class="card warn">
+        <h3>Octopus &amp; Red vs. Green Taxi Rule</h3>
+        <ul>
+          <li><strong>iPhone / Huawei:</strong> Add Octopus App for Tourists. <strong>Android:</strong> Tap contactless Visa/MC on MTR/bus or buy physical On-Loan Octopus (HK$50 deposit + HK$150 value).</li>
+          <li><strong>Red Taxis:</strong> Go everywhere (HKUST ↔ Kowloon/TST/HK Island/Airport).</li>
+          <li><strong>Green Taxis:</strong> HKUST, Hang Hau, TKO, Sai Kung only — <strong>cannot</strong> enter urban Kowloon/TST.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="currency" style="margin-bottom:2rem;">
+    <h2>4. Currency: Always Inside HK$7.75 – HK$7.85 per US$1</h2>
+    <div class="card info">
+      <p><strong>Linked Exchange Rate System (HKMA):</strong> HKD is legally pegged within <strong>HK$7.75–7.85 per US$1</strong>. Divide HKD by <strong>~7.8</strong> (or ~8) for quick USD math (HK$80 ≈ US$10.25). Banknotes are issued by 3 banks (HSBC, Standard Chartered, Bank of China) so bills of the same value look different. Keep HK$300–500 in small notes (HK$20–100) for taxis; always choose <strong>HKD</strong> on card terminals.</p>
+    </div>
+  </section>
+
+  <section id="visa" style="margin-bottom:2rem;">
+    <h2>5. Visa, Wi-Fi &amp; Essentials</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Visa &amp; Connectivity</h3>
+        <ul>
+          <li>Many travellers from Europe, the Americas, Asia-Pacific, and other continents do not need a visa in advance for short stays (separate from Mainland China visas).</li>
+          <li><strong>Open Internet:</strong> Google, Gmail, WhatsApp, Slack work without a VPN. Join <code>#HKAirport Free WiFi</code> on landing (open <code>http://neverssl.com</code> if needed) and <strong>eduroam</strong> on campus.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Packing &amp; Local Rules</h3>
+        <ul>
+          <li><strong>Power:</strong> Type G (UK 3-pin), 220V / 50Hz. Pack a light layer for strong indoor AC.</li>
+          <li><strong>Strict fines:</strong> HK$3,000 for littering/illegal smoking; importing e-cigarettes/vapes is illegal.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="dietary" style="margin-bottom:2rem;">
+    <h2>6. Bilingual Dietary &amp; Allergy Cards</h2>
+    <div class="grid-3">
+      <article class="show-card"><div class="zh">我食素，唔食肉、海鮮、蠔油或雞粉。</div><div class="en">Vegetarian — No meat, seafood, oyster sauce, chicken powder</div></article>
+      <article class="show-card"><div class="zh">我對花生同堅果嚴重過敏。</div><div class="en">Severe peanut &amp; tree nut allergy</div></article>
+      <article class="show-card"><div class="zh">我食清真（Halal），唔食豬肉同酒精。</div><div class="en">Halal — No pork or alcohol</div></article>
+    </div>
+  </section>
+
+  <section id="emergency" style="margin-bottom:2rem;">
+    <h2>7. Emergency &amp; Typhoon Rules</h2>
+    <div class="stat-strip">
+      <article class="stat-card"><div class="k">HK Emergency</div><div class="v">999</div><p>Police / Ambulance / Fire (English 24/7)</p></article>
+      <article class="stat-card"><div class="k">Nearest Hospital</div><div class="v">Tseung Kwan O Hospital</div><p>2 Po Ning Lane, Hang Hau (~10 min from HKUST)</p></article>
+      <article class="stat-card"><div class="k">HKUST 24h Security</div><div class="v">+852 2358 8999</div><p>Typhoon Signal 8 / Black Rain: stay indoors</p></article>
+    </div>
+  </section>
+
+  <section id="apps" style="margin-bottom:2rem;">
+    <h2>8. Essential Hong Kong Apps (Scannable Offline QR Codes)</h2>
+    <div class="qr-grid">
+        <article class="qr-card">
+          <div>
+            <h3>1. Octopus for Tourists</h3>
+            <p>Digital transit & payment card; top up with non-HK Visa/Mastercard.</p>
+            <div class="qr-meta">
+              <span class="pill ios">iOS / Huawei only</span>
+              <a class="btn outline" href="https://www.octopus.com.hk/dl/tourist-app/index.html" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 33 33" width="104" height="104" role="img" aria-label="QR code for octopus"><rect width="33" height="33" fill="#fff"/><path d="M2,2h7v1h-7zM12,2h1v1h-1zM15,2h1v1h-1zM20,2h1v1h-1zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM11,4h2v1h-2zM21,4h2v1h-2zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h2v1h-2zM15,5h2v1h-2zM19,5h4v1h-4zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h1v1h-1zM13,6h1v1h-1zM15,6h1v1h-1zM18,6h5v1h-5zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM12,7h1v1h-1zM14,7h1v1h-1zM16,7h1v1h-1zM18,7h2v1h-2zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM14,9h1v1h-1zM16,9h1v1h-1zM20,9h2v1h-2zM2,10h2v1h-2zM7,10h3v1h-3zM11,10h1v1h-1zM13,10h4v1h-4zM19,10h1v1h-1zM26,10h2v1h-2zM4,11h1v1h-1zM11,11h3v1h-3zM16,11h2v1h-2zM19,11h3v1h-3zM25,11h2v1h-2zM28,11h2v1h-2zM2,12h2v1h-2zM5,12h1v1h-1zM7,12h4v1h-4zM12,12h1v1h-1zM14,12h1v1h-1zM17,12h1v1h-1zM20,12h1v1h-1zM24,12h1v1h-1zM3,13h1v1h-1zM6,13h2v1h-2zM10,13h2v1h-2zM13,13h1v1h-1zM16,13h2v1h-2zM20,13h6v1h-6zM27,13h1v1h-1zM5,14h2v1h-2zM8,14h4v1h-4zM14,14h1v1h-1zM17,14h1v1h-1zM22,14h1v1h-1zM24,14h2v1h-2zM30,14h1v1h-1zM5,15h1v1h-1zM13,15h2v1h-2zM16,15h6v1h-6zM24,15h1v1h-1zM26,15h1v1h-1zM29,15h2v1h-2zM2,16h1v1h-1zM4,16h2v1h-2zM7,16h2v1h-2zM11,16h2v1h-2zM14,16h1v1h-1zM17,16h4v1h-4zM22,16h2v1h-2zM25,16h1v1h-1zM27,16h2v1h-2zM2,17h2v1h-2zM5,17h1v1h-1zM9,17h1v1h-1zM11,17h2v1h-2zM14,17h1v1h-1zM16,17h1v1h-1zM21,17h3v1h-3zM25,17h2v1h-2zM28,17h1v1h-1zM30,17h1v1h-1zM5,18h1v1h-1zM7,18h3v1h-3zM11,18h3v1h-3zM15,18h6v1h-6zM22,18h1v1h-1zM25,18h1v1h-1zM27,18h2v1h-2zM2,19h3v1h-3zM6,19h2v1h-2zM13,19h1v1h-1zM16,19h11v1h-11zM28,19h3v1h-3zM2,20h3v1h-3zM8,20h2v1h-2zM12,20h2v1h-2zM15,20h3v1h-3zM21,20h1v1h-1zM24,20h1v1h-1zM27,20h1v1h-1zM30,20h1v1h-1zM2,21h1v1h-1zM4,21h1v1h-1zM6,21h2v1h-2zM10,21h1v1h-1zM12,21h1v1h-1zM17,21h2v1h-2zM22,21h1v1h-1zM25,21h2v1h-2zM2,22h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM8,22h2v1h-2zM11,22h2v1h-2zM14,22h2v1h-2zM19,22h1v1h-1zM22,22h5v1h-5zM28,22h3v1h-3zM10,23h1v1h-1zM13,23h1v1h-1zM15,23h3v1h-3zM20,23h3v1h-3zM26,23h2v1h-2zM2,24h7v1h-7zM10,24h1v1h-1zM12,24h1v1h-1zM14,24h4v1h-4zM21,24h2v1h-2zM24,24h1v1h-1zM26,24h3v1h-3zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM20,25h3v1h-3zM26,25h1v1h-1zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM13,26h2v1h-2zM17,26h1v1h-1zM21,26h7v1h-7zM30,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM13,27h1v1h-1zM15,27h1v1h-1zM17,27h4v1h-4zM23,27h1v1h-1zM25,27h1v1h-1zM27,27h4v1h-4zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM11,28h1v1h-1zM14,28h1v1h-1zM17,28h2v1h-2zM23,28h7v1h-7zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM13,29h1v1h-1zM17,29h1v1h-1zM20,29h2v1h-2zM23,29h1v1h-1zM25,29h1v1h-1zM27,29h2v1h-2zM30,29h1v1h-1zM2,30h7v1h-7zM10,30h2v1h-2zM13,30h4v1h-4zM19,30h3v1h-3zM24,30h5v1h-5z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        <article class="qr-card">
+          <div>
+            <h3>2. MTR Mobile</h3>
+            <p>Fastest subway route planner, station exit letters, and live ETAs.</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android</span>
+              <a class="btn outline" href="https://www.mtr.com.hk/mtrmobile/en/" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 33 33" width="104" height="104" role="img" aria-label="QR code for mtr"><rect width="33" height="33" fill="#fff"/><path d="M2,2h7v1h-7zM13,2h2v1h-2zM16,2h3v1h-3zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM11,3h2v1h-2zM15,3h2v1h-2zM18,3h2v1h-2zM22,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM14,4h2v1h-2zM18,4h1v1h-1zM21,4h1v1h-1zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h1v1h-1zM14,5h1v1h-1zM17,5h3v1h-3zM21,5h2v1h-2zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h2v1h-2zM19,6h4v1h-4zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM13,7h2v1h-2zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM12,9h2v1h-2zM16,9h3v1h-3zM2,10h2v1h-2zM7,10h3v1h-3zM11,10h1v1h-1zM13,10h1v1h-1zM19,10h1v1h-1zM21,10h1v1h-1zM26,10h2v1h-2zM3,11h2v1h-2zM11,11h1v1h-1zM14,11h2v1h-2zM17,11h1v1h-1zM21,11h1v1h-1zM25,11h2v1h-2zM28,11h2v1h-2zM2,12h2v1h-2zM5,12h2v1h-2zM8,12h1v1h-1zM10,12h1v1h-1zM12,12h1v1h-1zM15,12h4v1h-4zM24,12h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM14,13h2v1h-2zM18,13h1v1h-1zM20,13h4v1h-4zM25,13h1v1h-1zM27,13h1v1h-1zM2,14h1v1h-1zM6,14h1v1h-1zM8,14h4v1h-4zM13,14h3v1h-3zM17,14h2v1h-2zM22,14h1v1h-1zM24,14h2v1h-2zM30,14h1v1h-1zM3,15h2v1h-2zM6,15h1v1h-1zM9,15h2v1h-2zM17,15h2v1h-2zM21,15h1v1h-1zM23,15h2v1h-2zM26,15h1v1h-1zM29,15h2v1h-2zM2,16h4v1h-4zM8,16h2v1h-2zM13,16h2v1h-2zM17,16h4v1h-4zM22,16h1v1h-1zM25,16h1v1h-1zM27,16h2v1h-2zM2,17h1v1h-1zM5,17h1v1h-1zM13,17h1v1h-1zM17,17h1v1h-1zM20,17h1v1h-1zM24,17h3v1h-3zM28,17h1v1h-1zM30,17h1v1h-1zM2,18h7v1h-7zM10,18h4v1h-4zM19,18h1v1h-1zM21,18h1v1h-1zM25,18h1v1h-1zM27,18h2v1h-2zM2,19h5v1h-5zM9,19h1v1h-1zM11,19h1v1h-1zM14,19h4v1h-4zM19,19h8v1h-8zM28,19h3v1h-3zM2,20h4v1h-4zM8,20h2v1h-2zM12,20h2v1h-2zM17,20h1v1h-1zM19,20h1v1h-1zM21,20h1v1h-1zM23,20h2v1h-2zM27,20h1v1h-1zM30,20h1v1h-1zM2,21h1v1h-1zM5,21h3v1h-3zM10,21h2v1h-2zM14,21h2v1h-2zM18,21h1v1h-1zM21,21h2v1h-2zM24,21h3v1h-3zM2,22h1v1h-1zM4,22h2v1h-2zM8,22h2v1h-2zM11,22h2v1h-2zM14,22h1v1h-1zM16,22h2v1h-2zM19,22h1v1h-1zM21,22h6v1h-6zM28,22h3v1h-3zM10,23h1v1h-1zM16,23h2v1h-2zM19,23h2v1h-2zM22,23h1v1h-1zM26,23h2v1h-2zM2,24h7v1h-7zM10,24h1v1h-1zM13,24h2v1h-2zM17,24h1v1h-1zM19,24h1v1h-1zM21,24h2v1h-2zM24,24h1v1h-1zM26,24h3v1h-3zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h4v1h-4zM16,25h1v1h-1zM18,25h1v1h-1zM21,25h2v1h-2zM26,25h1v1h-1zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM11,26h1v1h-1zM15,26h2v1h-2zM18,26h1v1h-1zM21,26h7v1h-7zM30,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM14,27h5v1h-5zM20,27h3v1h-3zM25,27h1v1h-1zM27,27h2v1h-2zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM11,28h2v1h-2zM15,28h6v1h-6zM23,28h7v1h-7zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h2v1h-2zM14,29h3v1h-3zM18,29h1v1h-1zM20,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM27,29h2v1h-2zM30,29h1v1h-1zM2,30h7v1h-7zM10,30h2v1h-2zM14,30h1v1h-1zM16,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM23,30h6v1h-6z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        <article class="qr-card">
+          <div>
+            <h3>3. HKeMobility</h3>
+            <p>Official Hong Kong government planner for buses, minibuses & walking.</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android / Web</span>
+              <a class="btn outline" href="https://www.td.gov.hk/en/public_services/hong_kong_emobility/index.html" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 37 37" width="104" height="104" role="img" aria-label="QR code for hkemobility"><rect width="37" height="37" fill="#fff"/><path d="M2,2h7v1h-7zM10,2h1v1h-1zM13,2h2v1h-2zM20,2h1v1h-1zM23,2h2v1h-2zM28,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h3v1h-3zM14,3h1v1h-1zM19,3h2v1h-2zM22,3h2v1h-2zM26,3h1v1h-1zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM12,4h4v1h-4zM17,4h1v1h-1zM19,4h2v1h-2zM23,4h3v1h-3zM28,4h1v1h-1zM30,4h3v1h-3zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM12,5h1v1h-1zM15,5h1v1h-1zM18,5h4v1h-4zM23,5h2v1h-2zM26,5h1v1h-1zM28,5h1v1h-1zM30,5h3v1h-3zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h4v1h-4zM16,6h1v1h-1zM19,6h2v1h-2zM24,6h1v1h-1zM28,6h1v1h-1zM30,6h3v1h-3zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM13,7h1v1h-1zM15,7h2v1h-2zM18,7h3v1h-3zM24,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h7v1h-7zM10,9h1v1h-1zM12,9h3v1h-3zM16,9h1v1h-1zM20,9h1v1h-1zM2,10h3v1h-3zM7,10h2v1h-2zM10,10h3v1h-3zM18,10h2v1h-2zM22,10h1v1h-1zM25,10h1v1h-1zM27,10h4v1h-4zM33,10h2v1h-2zM2,11h1v1h-1zM4,11h3v1h-3zM11,11h2v1h-2zM15,11h1v1h-1zM17,11h7v1h-7zM25,11h2v1h-2zM28,11h2v1h-2zM33,11h2v1h-2zM2,12h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM13,12h1v1h-1zM15,12h4v1h-4zM21,12h1v1h-1zM23,12h3v1h-3zM28,12h2v1h-2zM34,12h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM16,13h1v1h-1zM18,13h1v1h-1zM20,13h3v1h-3zM24,13h7v1h-7zM2,14h2v1h-2zM8,14h1v1h-1zM11,14h1v1h-1zM13,14h2v1h-2zM18,14h1v1h-1zM22,14h1v1h-1zM26,14h1v1h-1zM28,14h2v1h-2zM33,14h2v1h-2zM2,15h2v1h-2zM5,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM14,15h2v1h-2zM17,15h3v1h-3zM21,15h1v1h-1zM25,15h1v1h-1zM28,15h1v1h-1zM32,15h3v1h-3zM4,16h2v1h-2zM8,16h1v1h-1zM10,16h3v1h-3zM14,16h1v1h-1zM17,16h1v1h-1zM20,16h2v1h-2zM24,16h3v1h-3zM29,16h3v1h-3zM34,16h1v1h-1zM6,17h1v1h-1zM12,17h3v1h-3zM20,17h2v1h-2zM24,17h6v1h-6zM2,18h2v1h-2zM6,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM14,18h1v1h-1zM18,18h1v1h-1zM21,18h1v1h-1zM23,18h1v1h-1zM26,18h1v1h-1zM28,18h2v1h-2zM31,18h1v1h-1zM34,18h1v1h-1zM3,19h2v1h-2zM9,19h1v1h-1zM12,19h1v1h-1zM17,19h3v1h-3zM21,19h9v1h-9zM31,19h4v1h-4zM4,20h2v1h-2zM8,20h1v1h-1zM11,20h1v1h-1zM13,20h3v1h-3zM17,20h2v1h-2zM21,20h1v1h-1zM25,20h1v1h-1zM28,20h3v1h-3zM34,20h1v1h-1zM2,21h1v1h-1zM4,21h1v1h-1zM6,21h2v1h-2zM9,21h4v1h-4zM14,21h1v1h-1zM17,21h1v1h-1zM20,21h1v1h-1zM22,21h1v1h-1zM24,21h1v1h-1zM26,21h1v1h-1zM28,21h2v1h-2zM2,22h3v1h-3zM8,22h5v1h-5zM14,22h1v1h-1zM17,22h2v1h-2zM21,22h2v1h-2zM25,22h4v1h-4zM31,22h1v1h-1zM34,22h1v1h-1zM10,23h1v1h-1zM12,23h3v1h-3zM17,23h3v1h-3zM21,23h2v1h-2zM24,23h3v1h-3zM28,23h2v1h-2zM31,23h4v1h-4zM2,24h2v1h-2zM8,24h1v1h-1zM10,24h4v1h-4zM15,24h1v1h-1zM17,24h1v1h-1zM21,24h1v1h-1zM24,24h2v1h-2zM29,24h1v1h-1zM34,24h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM11,25h2v1h-2zM14,25h1v1h-1zM16,25h3v1h-3zM21,25h1v1h-1zM24,25h3v1h-3zM28,25h4v1h-4zM2,26h2v1h-2zM8,26h1v1h-1zM10,26h1v1h-1zM14,26h1v1h-1zM18,26h1v1h-1zM21,26h2v1h-2zM26,26h5v1h-5zM33,26h1v1h-1zM10,27h2v1h-2zM13,27h6v1h-6zM21,27h2v1h-2zM26,27h1v1h-1zM30,27h2v1h-2zM34,27h1v1h-1zM2,28h7v1h-7zM13,28h5v1h-5zM21,28h1v1h-1zM23,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM34,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM14,29h1v1h-1zM18,29h1v1h-1zM20,29h1v1h-1zM24,29h1v1h-1zM26,29h1v1h-1zM30,29h2v1h-2zM33,29h2v1h-2zM2,30h1v1h-1zM4,30h3v1h-3zM8,30h1v1h-1zM11,30h3v1h-3zM16,30h1v1h-1zM18,30h2v1h-2zM22,30h1v1h-1zM25,30h6v1h-6zM34,30h1v1h-1zM2,31h1v1h-1zM4,31h3v1h-3zM8,31h1v1h-1zM11,31h5v1h-5zM17,31h6v1h-6zM24,31h4v1h-4zM30,31h2v1h-2zM2,32h1v1h-1zM4,32h3v1h-3zM8,32h1v1h-1zM10,32h1v1h-1zM12,32h3v1h-3zM17,32h1v1h-1zM21,32h2v1h-2zM24,32h2v1h-2zM27,32h1v1h-1zM29,32h2v1h-2zM34,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM10,33h2v1h-2zM18,33h1v1h-1zM20,33h3v1h-3zM26,33h1v1h-1zM28,33h4v1h-4zM2,34h7v1h-7zM10,34h1v1h-1zM12,34h1v1h-1zM14,34h1v1h-1zM17,34h2v1h-2zM21,34h1v1h-1zM26,34h3v1h-3zM30,34h1v1h-1zM34,34h1v1h-1z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        <article class="qr-card">
+          <div>
+            <h3>4. MyObservatory (HKO)</h3>
+            <p>Official weather radar, rainstorm warnings, and Typhoon Signal alerts.</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android</span>
+              <a class="btn outline" href="https://www.hko.gov.hk/en/myobservatory.htm" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 33 33" width="104" height="104" role="img" aria-label="QR code for myobservatory"><rect width="33" height="33" fill="#fff"/><path d="M2,2h7v1h-7zM10,2h4v1h-4zM16,2h1v1h-1zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM13,3h1v1h-1zM15,3h2v1h-2zM19,3h2v1h-2zM22,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM11,4h1v1h-1zM15,4h1v1h-1zM17,4h1v1h-1zM19,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM13,5h4v1h-4zM18,5h4v1h-4zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h1v1h-1zM13,6h3v1h-3zM19,6h2v1h-2zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h3v1h-3zM14,7h2v1h-2zM18,7h1v1h-1zM20,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM10,9h2v1h-2zM20,9h1v1h-1zM2,10h3v1h-3zM7,10h2v1h-2zM10,10h2v1h-2zM13,10h2v1h-2zM17,10h2v1h-2zM22,10h5v1h-5zM29,10h2v1h-2zM2,11h1v1h-1zM7,11h1v1h-1zM10,11h1v1h-1zM14,11h6v1h-6zM21,11h2v1h-2zM24,11h2v1h-2zM29,11h2v1h-2zM6,12h1v1h-1zM8,12h2v1h-2zM11,12h2v1h-2zM14,12h5v1h-5zM21,12h3v1h-3zM25,12h1v1h-1zM27,12h2v1h-2zM30,12h1v1h-1zM2,13h5v1h-5zM9,13h1v1h-1zM12,13h3v1h-3zM16,13h3v1h-3zM21,13h2v1h-2zM25,13h3v1h-3zM4,14h1v1h-1zM8,14h1v1h-1zM10,14h3v1h-3zM16,14h2v1h-2zM20,14h1v1h-1zM22,14h1v1h-1zM24,14h2v1h-2zM30,14h1v1h-1zM6,15h1v1h-1zM10,15h1v1h-1zM12,15h1v1h-1zM15,15h1v1h-1zM17,15h3v1h-3zM21,15h1v1h-1zM24,15h1v1h-1zM29,15h2v1h-2zM3,16h2v1h-2zM7,16h3v1h-3zM11,16h3v1h-3zM17,16h2v1h-2zM21,16h3v1h-3zM30,16h1v1h-1zM3,17h1v1h-1zM9,17h1v1h-1zM17,17h1v1h-1zM20,17h6v1h-6zM2,18h3v1h-3zM6,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM12,18h3v1h-3zM17,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM30,18h1v1h-1zM4,19h1v1h-1zM6,19h1v1h-1zM9,19h2v1h-2zM14,19h2v1h-2zM17,19h3v1h-3zM21,19h2v1h-2zM24,19h2v1h-2zM28,19h3v1h-3zM2,20h3v1h-3zM7,20h6v1h-6zM14,20h4v1h-4zM19,20h1v1h-1zM21,20h1v1h-1zM27,20h1v1h-1zM30,20h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM10,21h1v1h-1zM13,21h2v1h-2zM18,21h1v1h-1zM20,21h6v1h-6zM2,22h3v1h-3zM8,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM17,22h2v1h-2zM22,22h6v1h-6zM29,22h1v1h-1zM10,23h1v1h-1zM16,23h5v1h-5zM22,23h1v1h-1zM26,23h3v1h-3zM30,23h1v1h-1zM2,24h7v1h-7zM11,24h3v1h-3zM15,24h1v1h-1zM17,24h1v1h-1zM19,24h2v1h-2zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM30,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h3v1h-3zM17,25h1v1h-1zM20,25h3v1h-3zM26,25h1v1h-1zM29,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM11,26h1v1h-1zM13,26h2v1h-2zM17,26h1v1h-1zM21,26h7v1h-7zM29,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM14,27h2v1h-2zM17,27h3v1h-3zM21,27h2v1h-2zM25,27h4v1h-4zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h3v1h-3zM14,28h2v1h-2zM17,28h2v1h-2zM22,28h2v1h-2zM26,28h1v1h-1zM29,28h2v1h-2zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h2v1h-2zM13,29h2v1h-2zM16,29h2v1h-2zM20,29h1v1h-1zM22,29h6v1h-6zM2,30h7v1h-7zM10,30h1v1h-1zM14,30h5v1h-5zM22,30h2v1h-2zM26,30h1v1h-1zM30,30h1v1h-1z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        <article class="qr-card">
+          <div>
+            <h3>5. My HKG</h3>
+            <p>Hong Kong Airport flight alerts, baggage belt info, and indoor terminal map.</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android</span>
+              <a class="btn outline" href="https://www.hongkongairport.com/en/flights/MyHKG-mobile-app/" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 37 37" width="104" height="104" role="img" aria-label="QR code for myhkg"><rect width="37" height="37" fill="#fff"/><path d="M2,2h7v1h-7zM12,2h1v1h-1zM15,2h6v1h-6zM23,2h4v1h-4zM28,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM11,3h1v1h-1zM16,3h2v1h-2zM19,3h4v1h-4zM24,3h2v1h-2zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h1v1h-1zM13,4h1v1h-1zM18,4h1v1h-1zM21,4h1v1h-1zM24,4h1v1h-1zM28,4h1v1h-1zM30,4h3v1h-3zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM11,5h1v1h-1zM14,5h2v1h-2zM17,5h2v1h-2zM20,5h1v1h-1zM24,5h3v1h-3zM28,5h1v1h-1zM30,5h3v1h-3zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM11,6h1v1h-1zM14,6h4v1h-4zM19,6h1v1h-1zM21,6h2v1h-2zM24,6h2v1h-2zM28,6h1v1h-1zM30,6h3v1h-3zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM12,7h3v1h-3zM16,7h2v1h-2zM19,7h1v1h-1zM21,7h2v1h-2zM25,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h7v1h-7zM10,9h1v1h-1zM13,9h1v1h-1zM17,9h1v1h-1zM19,9h2v1h-2zM23,9h2v1h-2zM2,10h3v1h-3zM6,10h5v1h-5zM14,10h1v1h-1zM23,10h1v1h-1zM27,10h2v1h-2zM32,10h1v1h-1zM4,11h4v1h-4zM10,11h2v1h-2zM13,11h3v1h-3zM18,11h1v1h-1zM22,11h1v1h-1zM26,11h3v1h-3zM31,11h1v1h-1zM34,11h1v1h-1zM3,12h2v1h-2zM7,12h2v1h-2zM12,12h3v1h-3zM16,12h1v1h-1zM20,12h1v1h-1zM22,12h2v1h-2zM27,12h2v1h-2zM31,12h1v1h-1zM33,12h2v1h-2zM2,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM11,13h2v1h-2zM14,13h4v1h-4zM19,13h1v1h-1zM21,13h4v1h-4zM26,13h1v1h-1zM28,13h1v1h-1zM30,13h2v1h-2zM33,13h1v1h-1zM2,14h3v1h-3zM8,14h3v1h-3zM12,14h2v1h-2zM16,14h1v1h-1zM18,14h1v1h-1zM23,14h1v1h-1zM25,14h4v1h-4zM31,14h1v1h-1zM34,14h1v1h-1zM7,15h1v1h-1zM12,15h2v1h-2zM16,15h1v1h-1zM18,15h1v1h-1zM22,15h1v1h-1zM26,15h3v1h-3zM31,15h2v1h-2zM34,15h1v1h-1zM2,16h1v1h-1zM5,16h4v1h-4zM10,16h1v1h-1zM12,16h1v1h-1zM15,16h1v1h-1zM19,16h2v1h-2zM22,16h1v1h-1zM26,16h1v1h-1zM29,16h1v1h-1zM33,16h2v1h-2zM2,17h3v1h-3zM6,17h1v1h-1zM11,17h1v1h-1zM13,17h1v1h-1zM17,17h5v1h-5zM23,17h3v1h-3zM28,17h1v1h-1zM30,17h2v1h-2zM33,17h1v1h-1zM2,18h2v1h-2zM5,18h2v1h-2zM8,18h2v1h-2zM12,18h1v1h-1zM14,18h1v1h-1zM17,18h2v1h-2zM21,18h4v1h-4zM27,18h2v1h-2zM33,18h2v1h-2zM2,19h1v1h-1zM4,19h1v1h-1zM6,19h1v1h-1zM12,19h4v1h-4zM19,19h1v1h-1zM22,19h1v1h-1zM26,19h3v1h-3zM32,19h1v1h-1zM34,19h1v1h-1zM3,20h3v1h-3zM8,20h1v1h-1zM10,20h1v1h-1zM12,20h3v1h-3zM16,20h1v1h-1zM19,20h1v1h-1zM23,20h1v1h-1zM26,20h2v1h-2zM30,20h2v1h-2zM33,20h2v1h-2zM5,21h3v1h-3zM9,21h1v1h-1zM11,21h1v1h-1zM14,21h7v1h-7zM22,21h3v1h-3zM28,21h4v1h-4zM33,21h1v1h-1zM4,22h2v1h-2zM8,22h2v1h-2zM12,22h2v1h-2zM16,22h1v1h-1zM18,22h3v1h-3zM22,22h2v1h-2zM27,22h2v1h-2zM33,22h2v1h-2zM5,23h3v1h-3zM10,23h1v1h-1zM13,23h1v1h-1zM16,23h1v1h-1zM18,23h1v1h-1zM22,23h2v1h-2zM26,23h3v1h-3zM32,23h1v1h-1zM34,23h1v1h-1zM2,24h1v1h-1zM4,24h1v1h-1zM7,24h2v1h-2zM11,24h1v1h-1zM15,24h1v1h-1zM18,24h1v1h-1zM27,24h1v1h-1zM31,24h1v1h-1zM33,24h2v1h-2zM3,25h4v1h-4zM10,25h4v1h-4zM17,25h5v1h-5zM23,25h3v1h-3zM27,25h2v1h-2zM30,25h1v1h-1zM33,25h1v1h-1zM2,26h1v1h-1zM5,26h2v1h-2zM8,26h1v1h-1zM14,26h1v1h-1zM17,26h3v1h-3zM21,26h3v1h-3zM25,26h7v1h-7zM10,27h2v1h-2zM13,27h3v1h-3zM18,27h1v1h-1zM22,27h1v1h-1zM25,27h2v1h-2zM30,27h1v1h-1zM33,27h2v1h-2zM2,28h7v1h-7zM10,28h5v1h-5zM16,28h1v1h-1zM22,28h2v1h-2zM25,28h2v1h-2zM28,28h1v1h-1zM30,28h2v1h-2zM33,28h2v1h-2zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM12,29h1v1h-1zM14,29h4v1h-4zM19,29h5v1h-5zM26,29h1v1h-1zM30,29h1v1h-1zM33,29h1v1h-1zM2,30h1v1h-1zM4,30h3v1h-3zM8,30h1v1h-1zM10,30h1v1h-1zM12,30h2v1h-2zM16,30h4v1h-4zM21,30h4v1h-4zM26,30h6v1h-6zM33,30h1v1h-1zM2,31h1v1h-1zM4,31h3v1h-3zM8,31h1v1h-1zM11,31h3v1h-3zM16,31h1v1h-1zM18,31h1v1h-1zM22,31h1v1h-1zM29,31h2v1h-2zM34,31h1v1h-1zM2,32h1v1h-1zM4,32h3v1h-3zM8,32h1v1h-1zM10,32h3v1h-3zM15,32h1v1h-1zM18,32h2v1h-2zM22,32h2v1h-2zM26,32h1v1h-1zM30,32h2v1h-2zM34,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM10,33h4v1h-4zM19,33h2v1h-2zM22,33h5v1h-5zM30,33h1v1h-1zM33,33h1v1h-1zM2,34h7v1h-7zM10,34h1v1h-1zM14,34h1v1h-1zM18,34h2v1h-2zM22,34h2v1h-2zM25,34h3v1h-3zM29,34h3v1h-3zM33,34h2v1h-2z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        <article class="qr-card">
+          <div>
+            <h3>6. KMB App1933</h3>
+            <p>Live bus ETAs for HKUST routes 91 and 91M (app supports English).</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android</span>
+              <a class="btn outline" href="https://kmb.hk/storage/app1933.html" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 33 33" width="104" height="104" role="img" aria-label="QR code for kmb"><rect width="33" height="33" fill="#fff"/><path d="M2,2h7v1h-7zM11,2h3v1h-3zM15,2h3v1h-3zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM13,3h2v1h-2zM17,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM11,4h3v1h-3zM16,4h1v1h-1zM18,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h1v1h-1zM12,5h2v1h-2zM16,5h4v1h-4zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h4v1h-4zM20,6h3v1h-3zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h2v1h-2zM15,7h2v1h-2zM20,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM11,9h1v1h-1zM14,9h2v1h-2zM18,9h1v1h-1zM21,9h2v1h-2zM2,10h2v1h-2zM7,10h3v1h-3zM11,10h2v1h-2zM14,10h1v1h-1zM16,10h1v1h-1zM19,10h1v1h-1zM26,10h2v1h-2zM3,11h3v1h-3zM12,11h1v1h-1zM16,11h2v1h-2zM21,11h1v1h-1zM25,11h2v1h-2zM28,11h2v1h-2zM2,12h3v1h-3zM7,12h2v1h-2zM11,12h1v1h-1zM13,12h2v1h-2zM17,12h2v1h-2zM20,12h1v1h-1zM22,12h3v1h-3zM2,13h1v1h-1zM6,13h2v1h-2zM9,13h1v1h-1zM12,13h2v1h-2zM16,13h1v1h-1zM18,13h1v1h-1zM20,13h1v1h-1zM25,13h1v1h-1zM27,13h1v1h-1zM4,14h1v1h-1zM7,14h6v1h-6zM15,14h2v1h-2zM18,14h1v1h-1zM21,14h2v1h-2zM24,14h2v1h-2zM30,14h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM11,15h2v1h-2zM14,15h5v1h-5zM21,15h2v1h-2zM24,15h1v1h-1zM26,15h1v1h-1zM29,15h2v1h-2zM6,16h1v1h-1zM8,16h3v1h-3zM15,16h3v1h-3zM20,16h1v1h-1zM23,16h2v1h-2zM27,16h2v1h-2zM4,17h4v1h-4zM9,17h2v1h-2zM14,17h3v1h-3zM20,17h4v1h-4zM26,17h1v1h-1zM28,17h1v1h-1zM30,17h1v1h-1zM2,18h4v1h-4zM8,18h5v1h-5zM14,18h1v1h-1zM16,18h5v1h-5zM22,18h2v1h-2zM27,18h2v1h-2zM2,19h2v1h-2zM11,19h2v1h-2zM17,19h2v1h-2zM21,19h2v1h-2zM24,19h3v1h-3zM28,19h3v1h-3zM2,20h2v1h-2zM8,20h2v1h-2zM14,20h8v1h-8zM26,20h2v1h-2zM30,20h1v1h-1zM2,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM9,21h3v1h-3zM13,21h1v1h-1zM16,21h1v1h-1zM21,21h5v1h-5zM2,22h1v1h-1zM4,22h3v1h-3zM8,22h3v1h-3zM13,22h1v1h-1zM19,22h8v1h-8zM28,22h3v1h-3zM10,23h2v1h-2zM14,23h2v1h-2zM17,23h1v1h-1zM19,23h1v1h-1zM22,23h1v1h-1zM26,23h2v1h-2zM2,24h7v1h-7zM10,24h3v1h-3zM15,24h3v1h-3zM20,24h3v1h-3zM24,24h1v1h-1zM26,24h3v1h-3zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h2v1h-2zM14,25h2v1h-2zM17,25h2v1h-2zM21,25h2v1h-2zM26,25h1v1h-1zM29,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM11,26h5v1h-5zM18,26h1v1h-1zM20,26h8v1h-8zM29,26h2v1h-2zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM17,27h1v1h-1zM23,27h1v1h-1zM27,27h2v1h-2zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM13,28h2v1h-2zM17,28h5v1h-5zM24,28h6v1h-6zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM12,29h2v1h-2zM17,29h2v1h-2zM21,29h1v1h-1zM24,29h2v1h-2zM27,29h2v1h-2zM30,29h1v1h-1zM2,30h7v1h-7zM10,30h1v1h-1zM13,30h1v1h-1zM17,30h5v1h-5zM24,30h1v1h-1zM28,30h1v1h-1z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        <article class="qr-card">
+          <div>
+            <h3>7. Citybus</h3>
+            <p>Live ETAs for Airport Cityflyer buses A29 (to TKO/Hang Hau) and A21 (to TST).</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android</span>
+              <a class="btn outline" href="https://data.gov.hk/en/application/citybus" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 33 33" width="104" height="104" role="img" aria-label="QR code for citybus"><rect width="33" height="33" fill="#fff"/><path d="M2,2h7v1h-7zM10,2h1v1h-1zM13,2h2v1h-2zM16,2h1v1h-1zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h3v1h-3zM14,3h1v1h-1zM18,3h3v1h-3zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM12,4h4v1h-4zM18,4h2v1h-2zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM12,5h1v1h-1zM15,5h2v1h-2zM19,5h3v1h-3zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h4v1h-4zM15,6h1v1h-1zM19,6h2v1h-2zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM13,7h1v1h-1zM16,7h1v1h-1zM18,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM10,9h1v1h-1zM12,9h3v1h-3zM17,9h2v1h-2zM20,9h1v1h-1zM22,9h1v1h-1zM2,10h3v1h-3zM7,10h2v1h-2zM10,10h3v1h-3zM18,10h1v1h-1zM21,10h6v1h-6zM29,10h2v1h-2zM3,11h2v1h-2zM9,11h1v1h-1zM11,11h2v1h-2zM15,11h3v1h-3zM20,11h3v1h-3zM24,11h1v1h-1zM29,11h2v1h-2zM2,12h7v1h-7zM13,12h1v1h-1zM15,12h7v1h-7zM26,12h3v1h-3zM30,12h1v1h-1zM3,13h1v1h-1zM5,13h3v1h-3zM10,13h2v1h-2zM16,13h3v1h-3zM21,13h2v1h-2zM24,13h1v1h-1zM27,13h1v1h-1zM5,14h1v1h-1zM7,14h2v1h-2zM11,14h1v1h-1zM13,14h2v1h-2zM18,14h1v1h-1zM22,14h1v1h-1zM24,14h2v1h-2zM30,14h1v1h-1zM2,15h2v1h-2zM9,15h3v1h-3zM14,15h1v1h-1zM17,15h2v1h-2zM20,15h2v1h-2zM24,15h2v1h-2zM29,15h2v1h-2zM4,16h2v1h-2zM8,16h4v1h-4zM14,16h1v1h-1zM16,16h2v1h-2zM19,16h3v1h-3zM24,16h3v1h-3zM30,16h1v1h-1zM2,17h1v1h-1zM6,17h1v1h-1zM10,17h5v1h-5zM17,17h2v1h-2zM21,17h1v1h-1zM23,17h3v1h-3zM2,18h1v1h-1zM5,18h1v1h-1zM7,18h3v1h-3zM12,18h1v1h-1zM18,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM30,18h1v1h-1zM3,19h2v1h-2zM6,19h1v1h-1zM9,19h2v1h-2zM12,19h1v1h-1zM16,19h4v1h-4zM21,19h2v1h-2zM24,19h2v1h-2zM28,19h3v1h-3zM2,20h3v1h-3zM6,20h1v1h-1zM8,20h2v1h-2zM11,20h3v1h-3zM15,20h1v1h-1zM17,20h1v1h-1zM19,20h1v1h-1zM21,20h2v1h-2zM26,20h2v1h-2zM30,20h1v1h-1zM7,21h1v1h-1zM9,21h1v1h-1zM11,21h1v1h-1zM16,21h1v1h-1zM23,21h2v1h-2zM2,22h3v1h-3zM6,22h1v1h-1zM8,22h3v1h-3zM12,22h3v1h-3zM18,22h1v1h-1zM22,22h6v1h-6zM29,22h1v1h-1zM10,23h1v1h-1zM14,23h1v1h-1zM16,23h4v1h-4zM22,23h1v1h-1zM26,23h3v1h-3zM30,23h1v1h-1zM2,24h7v1h-7zM11,24h2v1h-2zM14,24h1v1h-1zM16,24h5v1h-5zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM30,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h5v1h-5zM16,25h1v1h-1zM18,25h1v1h-1zM20,25h3v1h-3zM26,25h1v1h-1zM30,25h1v1h-1zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM12,26h1v1h-1zM15,26h3v1h-3zM21,26h7v1h-7zM29,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM11,27h1v1h-1zM15,27h1v1h-1zM17,27h2v1h-2zM22,27h2v1h-2zM26,27h3v1h-3zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h4v1h-4zM17,28h1v1h-1zM20,28h1v1h-1zM26,28h1v1h-1zM29,28h2v1h-2zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h2v1h-2zM15,29h1v1h-1zM20,29h1v1h-1zM22,29h2v1h-2zM27,29h1v1h-1zM2,30h7v1h-7zM10,30h2v1h-2zM13,30h3v1h-3zM17,30h2v1h-2zM21,30h3v1h-3zM26,30h2v1h-2zM30,30h1v1h-1z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        <article class="qr-card">
+          <div>
+            <h3>8. Uber HK</h3>
+            <p>Reliable cashless rides & Uber Taxi from the airport or late at night.</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android</span>
+              <a class="btn outline" href="https://www.uber.com/hk/en/ride/" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 29 29" width="104" height="104" role="img" aria-label="QR code for uber"><rect width="29" height="29" fill="#fff"/><path d="M2,2h7v1h-7zM10,2h2v1h-2zM13,2h1v1h-1zM18,2h1v1h-1zM20,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM12,3h5v1h-5zM20,3h1v1h-1zM26,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM15,4h3v1h-3zM20,4h1v1h-1zM22,4h3v1h-3zM26,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h1v1h-1zM12,5h5v1h-5zM20,5h1v1h-1zM22,5h3v1h-3zM26,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h1v1h-1zM14,6h4v1h-4zM20,6h1v1h-1zM22,6h3v1h-3zM26,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM16,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM26,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h7v1h-7zM12,9h1v1h-1zM17,9h1v1h-1zM2,10h4v1h-4zM8,10h1v1h-1zM10,10h3v1h-3zM14,10h1v1h-1zM16,10h1v1h-1zM19,10h1v1h-1zM22,10h3v1h-3zM26,10h1v1h-1zM9,11h2v1h-2zM13,11h1v1h-1zM15,11h1v1h-1zM18,11h2v1h-2zM21,11h1v1h-1zM25,11h1v1h-1zM2,12h1v1h-1zM5,12h1v1h-1zM8,12h7v1h-7zM18,12h1v1h-1zM21,12h1v1h-1zM2,13h6v1h-6zM10,13h1v1h-1zM13,13h4v1h-4zM19,13h2v1h-2zM23,13h2v1h-2zM2,14h1v1h-1zM7,14h2v1h-2zM11,14h1v1h-1zM13,14h3v1h-3zM17,14h1v1h-1zM19,14h4v1h-4zM24,14h3v1h-3zM6,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM15,15h4v1h-4zM20,15h3v1h-3zM26,15h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM8,16h2v1h-2zM11,16h1v1h-1zM16,16h1v1h-1zM18,16h2v1h-2zM22,16h1v1h-1zM24,16h2v1h-2zM2,17h1v1h-1zM13,17h1v1h-1zM16,17h1v1h-1zM19,17h1v1h-1zM21,17h2v1h-2zM26,17h1v1h-1zM7,18h3v1h-3zM11,18h1v1h-1zM15,18h1v1h-1zM18,18h9v1h-9zM10,19h5v1h-5zM18,19h1v1h-1zM22,19h1v1h-1zM24,19h1v1h-1zM26,19h1v1h-1zM2,20h7v1h-7zM11,20h2v1h-2zM18,20h1v1h-1zM20,20h1v1h-1zM22,20h1v1h-1zM24,20h3v1h-3zM2,21h1v1h-1zM8,21h1v1h-1zM11,21h1v1h-1zM13,21h2v1h-2zM16,21h3v1h-3zM22,21h1v1h-1zM25,21h1v1h-1zM2,22h1v1h-1zM4,22h3v1h-3zM8,22h1v1h-1zM11,22h2v1h-2zM16,22h1v1h-1zM18,22h6v1h-6zM2,23h1v1h-1zM4,23h3v1h-3zM8,23h1v1h-1zM10,23h2v1h-2zM13,23h1v1h-1zM15,23h1v1h-1zM20,23h1v1h-1zM22,23h3v1h-3zM2,24h1v1h-1zM4,24h3v1h-3zM8,24h1v1h-1zM10,24h1v1h-1zM13,24h5v1h-5zM19,24h2v1h-2zM22,24h1v1h-1zM24,24h2v1h-2zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h2v1h-2zM13,25h5v1h-5zM19,25h2v1h-2zM22,25h1v1h-1zM24,25h1v1h-1zM2,26h7v1h-7zM10,26h6v1h-6zM21,26h6v1h-6z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        <article class="qr-card">
+          <div>
+            <h3>9. OpenRice</h3>
+            <p>Hong Kong's go-to restaurant search with district, cuisine, and dietary filters.</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android / Web</span>
+              <a class="btn outline" href="https://www.openrice.com/download-app" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 33 33" width="104" height="104" role="img" aria-label="QR code for openrice"><rect width="33" height="33" fill="#fff"/><path d="M2,2h7v1h-7zM10,2h2v1h-2zM16,2h1v1h-1zM18,2h5v1h-5zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM16,3h1v1h-1zM20,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h1v1h-1zM13,4h3v1h-3zM18,4h1v1h-1zM20,4h1v1h-1zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h2v1h-2zM13,5h1v1h-1zM17,5h3v1h-3zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h4v1h-4zM15,6h4v1h-4zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM14,7h1v1h-1zM16,7h1v1h-1zM20,7h2v1h-2zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h2v1h-2zM19,9h3v1h-3zM2,10h4v1h-4zM8,10h1v1h-1zM10,10h1v1h-1zM15,10h2v1h-2zM18,10h2v1h-2zM23,10h1v1h-1zM26,10h3v1h-3zM30,10h1v1h-1zM2,11h2v1h-2zM5,11h3v1h-3zM9,11h1v1h-1zM11,11h1v1h-1zM18,11h4v1h-4zM23,11h4v1h-4zM30,11h1v1h-1zM2,12h1v1h-1zM4,12h1v1h-1zM6,12h3v1h-3zM16,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM23,12h4v1h-4zM28,12h2v1h-2zM4,13h1v1h-1zM9,13h2v1h-2zM13,13h4v1h-4zM20,13h4v1h-4zM25,13h2v1h-2zM30,13h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM7,14h3v1h-3zM11,14h1v1h-1zM13,14h1v1h-1zM19,14h1v1h-1zM27,14h2v1h-2zM3,15h1v1h-1zM9,15h1v1h-1zM11,15h3v1h-3zM15,15h1v1h-1zM17,15h1v1h-1zM19,15h1v1h-1zM21,15h1v1h-1zM23,15h3v1h-3zM28,15h3v1h-3zM2,16h3v1h-3zM6,16h7v1h-7zM14,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM20,16h3v1h-3zM24,16h3v1h-3zM28,16h3v1h-3zM4,17h4v1h-4zM9,17h3v1h-3zM14,17h2v1h-2zM17,17h2v1h-2zM20,17h2v1h-2zM23,17h1v1h-1zM25,17h2v1h-2zM29,17h1v1h-1zM2,18h3v1h-3zM6,18h1v1h-1zM8,18h2v1h-2zM12,18h2v1h-2zM20,18h1v1h-1zM22,18h2v1h-2zM26,18h2v1h-2zM29,18h1v1h-1zM6,19h2v1h-2zM11,19h2v1h-2zM14,19h2v1h-2zM17,19h1v1h-1zM19,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM27,19h3v1h-3zM2,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM12,20h3v1h-3zM17,20h3v1h-3zM22,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM4,21h1v1h-1zM11,21h1v1h-1zM14,21h1v1h-1zM19,21h2v1h-2zM22,21h2v1h-2zM28,21h1v1h-1zM3,22h1v1h-1zM7,22h2v1h-2zM12,22h4v1h-4zM18,22h3v1h-3zM22,22h7v1h-7zM10,23h1v1h-1zM12,23h1v1h-1zM14,23h3v1h-3zM18,23h1v1h-1zM22,23h1v1h-1zM26,23h5v1h-5zM2,24h7v1h-7zM11,24h1v1h-1zM13,24h3v1h-3zM18,24h1v1h-1zM20,24h3v1h-3zM24,24h1v1h-1zM26,24h2v1h-2zM29,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM11,25h1v1h-1zM17,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM26,25h2v1h-2zM29,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM19,26h1v1h-1zM22,26h5v1h-5zM28,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h1v1h-1zM12,27h3v1h-3zM16,27h3v1h-3zM23,27h1v1h-1zM26,27h2v1h-2zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h2v1h-2zM13,28h1v1h-1zM15,28h1v1h-1zM18,28h4v1h-4zM25,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h2v1h-2zM13,29h1v1h-1zM16,29h3v1h-3zM20,29h3v1h-3zM24,29h2v1h-2zM27,29h1v1h-1zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h2v1h-2zM14,30h1v1h-1zM16,30h2v1h-2zM20,30h3v1h-3zM24,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        <article class="qr-card">
+          <div>
+            <h3>10. AlipayHK (Optional)</h3>
+            <p>Widely accepted e-wallet for shops, taxis, and QR transit fares.</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android</span>
+              <a class="btn outline" href="https://www.alipayhk.com/en/shoppers/" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 33 33" width="104" height="104" role="img" aria-label="QR code for alipayhk"><rect width="33" height="33" fill="#fff"/><path d="M2,2h7v1h-7zM10,2h2v1h-2zM15,2h1v1h-1zM19,2h4v1h-4zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM15,3h1v1h-1zM18,3h1v1h-1zM20,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h1v1h-1zM13,4h6v1h-6zM20,4h1v1h-1zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h2v1h-2zM13,5h1v1h-1zM17,5h3v1h-3zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h4v1h-4zM15,6h4v1h-4zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM14,7h1v1h-1zM16,7h1v1h-1zM18,7h1v1h-1zM20,7h2v1h-2zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h3v1h-3zM19,9h3v1h-3zM2,10h4v1h-4zM8,10h1v1h-1zM10,10h1v1h-1zM15,10h2v1h-2zM19,10h1v1h-1zM23,10h1v1h-1zM26,10h3v1h-3zM30,10h1v1h-1zM3,11h1v1h-1zM10,11h2v1h-2zM18,11h4v1h-4zM23,11h4v1h-4zM30,11h1v1h-1zM3,12h1v1h-1zM8,12h3v1h-3zM16,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM25,12h2v1h-2zM28,12h2v1h-2zM2,13h1v1h-1zM13,13h4v1h-4zM20,13h1v1h-1zM23,13h4v1h-4zM30,13h1v1h-1zM4,14h2v1h-2zM7,14h2v1h-2zM11,14h1v1h-1zM13,14h1v1h-1zM17,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM27,14h2v1h-2zM4,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM11,15h3v1h-3zM15,15h1v1h-1zM17,15h3v1h-3zM21,15h1v1h-1zM24,15h2v1h-2zM28,15h3v1h-3zM2,16h1v1h-1zM5,16h2v1h-2zM8,16h2v1h-2zM11,16h2v1h-2zM14,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM20,16h2v1h-2zM23,16h1v1h-1zM25,16h2v1h-2zM28,16h3v1h-3zM2,17h2v1h-2zM5,17h2v1h-2zM10,17h1v1h-1zM12,17h1v1h-1zM14,17h2v1h-2zM17,17h1v1h-1zM23,17h1v1h-1zM25,17h2v1h-2zM29,17h1v1h-1zM7,18h2v1h-2zM12,18h2v1h-2zM18,18h1v1h-1zM20,18h4v1h-4zM26,18h2v1h-2zM29,18h1v1h-1zM3,19h3v1h-3zM7,19h1v1h-1zM11,19h1v1h-1zM14,19h2v1h-2zM17,19h1v1h-1zM19,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM27,19h3v1h-3zM2,20h1v1h-1zM5,20h2v1h-2zM8,20h3v1h-3zM13,20h2v1h-2zM17,20h1v1h-1zM19,20h1v1h-1zM22,20h4v1h-4zM28,20h1v1h-1zM5,21h2v1h-2zM10,21h3v1h-3zM14,21h1v1h-1zM19,21h1v1h-1zM22,21h2v1h-2zM28,21h1v1h-1zM3,22h1v1h-1zM6,22h3v1h-3zM10,22h1v1h-1zM12,22h4v1h-4zM19,22h1v1h-1zM22,22h7v1h-7zM10,23h1v1h-1zM12,23h1v1h-1zM14,23h3v1h-3zM18,23h5v1h-5zM26,23h5v1h-5zM2,24h7v1h-7zM11,24h5v1h-5zM18,24h1v1h-1zM20,24h3v1h-3zM24,24h1v1h-1zM26,24h2v1h-2zM29,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM11,25h2v1h-2zM17,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM26,25h2v1h-2zM29,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM11,26h2v1h-2zM14,26h1v1h-1zM16,26h1v1h-1zM19,26h1v1h-1zM22,26h5v1h-5zM28,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h5v1h-5zM16,27h8v1h-8zM26,27h2v1h-2zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h2v1h-2zM13,28h1v1h-1zM15,28h1v1h-1zM18,28h2v1h-2zM21,28h1v1h-1zM23,28h1v1h-1zM25,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h2v1h-2zM13,29h1v1h-1zM16,29h2v1h-2zM22,29h2v1h-2zM25,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h1v1h-1zM12,30h1v1h-1zM14,30h1v1h-1zM16,30h2v1h-2zM20,30h3v1h-3zM27,30h1v1h-1zM29,30h1v1h-1z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
+        </article>
+        
+  </section>
+</main>
+</body>
+</html>

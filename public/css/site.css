@@ -124,11 +124,11 @@ a:hover { color: var(--accent); }
   color: rgba(255, 255, 255, .9); max-width: 42rem; margin-bottom: 1.4rem;
 }
 .chip {
-  display: inline-flex; align-items: center; gap: .45rem;
+  display: inline-block;
   font-size: .8rem; font-weight: 600; letter-spacing: .02em;
   color: #e6f2f4; background: rgba(255, 255, 255, .14);
   border: 1px solid rgba(255, 255, 255, .24);
-  padding: .3rem .78rem; border-radius: 999px; margin-bottom: 1rem; width: fit-content;
+  padding: .3rem .85rem; border-radius: 999px; margin-bottom: 1rem;
 }
 .tbd {
   background: rgba(255, 237, 213, .22); color: #fed7aa;
@@ -266,7 +266,7 @@ a:hover { color: var(--accent); }
 .show-card .en { font-size: .95rem; font-weight: 600; color: var(--brand); }
 .show-card .hint { font-size: .84rem; color: var(--mute); margin: 0; }
 .copy-btn {
-  align-self: flex-start; margin-top: .2rem;
+  display: inline-block; width: auto; align-self: flex-start; margin-top: .35rem;
   border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
   font: inherit; font-size: .8rem; font-weight: 600;
   padding: .35rem .75rem; border-radius: 999px; cursor: pointer;
@@ -322,7 +322,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 }
 .dock a:hover, .dock a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .grid-4, .grid-5, .qr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-strip, .grid-3, .footer-grid { grid-template-columns: 1fr; }
   .nav-toggle { display: inline-block; }
@@ -397,6 +397,60 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 }
 @media (max-width: 860px) {
   .feature-split { grid-template-columns: 1fr; }
+}
+
+
+/* Round 1 Panel Consultant Upgrades: Asymmetric Hero, Glass Snapshot, Dark Offline Band */
+.hero-grid {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.25fr .85fr; gap: 2rem; align-items: center;
+}
+.hero-glass {
+  background: rgba(255, 255, 255, .11);
+  border: 1px solid rgba(255, 255, 255, .24);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius); padding: 1.25rem 1.35rem;
+  color: #fff;
+}
+.hero-glass-title {
+  font-family: "Outfit", sans-serif; font-size: .78rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em; color: #99f6e4;
+  margin: 0 0 .85rem;
+}
+.glass-row {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .35rem .75rem;
+  padding: .55rem 0; border-top: 1px solid rgba(255, 255, 255, .14);
+  font-size: .88rem;
+}
+.glass-row:first-of-type { border-top: none; padding-top: 0; }
+.glass-row span { color: rgba(255, 255, 255, .78); }
+.glass-row strong { color: #fff; font-weight: 600; text-align: right; }
+
+.step-card {
+  border-top: 3px solid var(--brand);
+}
+.step-num {
+  width: auto; height: auto; border-radius: 0; background: transparent;
+  color: var(--brand); font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em;
+  display: block; margin-bottom: .35rem; line-height: 1;
+}
+
+.offline-band {
+  background: linear-gradient(135deg, #0b2d38 0%, #0d4f5c 65%, #123c4d 100%);
+  color: #fff; padding: clamp(2.4rem, 4.5vw, 3.4rem) 0;
+}
+.offline-band h2 { color: #fff; margin-bottom: .45rem; }
+.offline-band p { color: rgba(255, 255, 255, .86); max-width: 44rem; margin-bottom: 1.2rem; }
+.offline-grid {
+  display: grid; grid-template-columns: 1.3fr .7fr; gap: 1.5rem; align-items: center;
+}
+.offline-meta {
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: var(--radius); padding: 1.05rem 1.2rem; font-size: .86rem; color: rgba(255, 255, 255, .9);
+}
+.offline-meta strong { color: #fff; display: block; margin-bottom: .35rem; }
+@media (max-width: 1080px) {
+  .hero-grid, .offline-grid { grid-template-columns: 1fr; }
 }
 
 /* Clean Print Mode for Taxi Cards & Arrival Checklists */
