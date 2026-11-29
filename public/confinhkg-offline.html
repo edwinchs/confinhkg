@@ -460,6 +460,76 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   .hero-grid, .offline-grid { grid-template-columns: 1fr; }
 }
 
+
+/* Round 2 Panel Consultant Upgrades: Subnav Jump Bar, Campus Wayfinding Diagram, Room Spec Cards */
+.subnav-bar {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: .65rem 0;
+}
+.subnav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+.subnav-offline { white-space: nowrap; flex-shrink: 0; }
+.subnav-pills {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; flex: 1;
+}
+.subnav-pills a { white-space: nowrap; }
+.subnav-pills span {
+  font-size: .76rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--mute); margin-right: .25rem;
+}
+.subnav-pills a {
+  display: inline-block; font-size: .82rem; font-weight: 600;
+  color: var(--brand); background: var(--brand-soft);
+  padding: .28rem .72rem; border-radius: 999px; text-decoration: none;
+}
+.subnav-pills a:hover { background: var(--brand); color: #fff; }
+.subnav-offline {
+  font-size: .8rem; font-weight: 600; color: var(--accent); text-decoration: none;
+}
+
+.wayfind-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow); margin-bottom: 1.4rem;
+}
+.wayfind-steps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem; margin-top: .95rem;
+}
+.wayfind-step {
+  background: var(--surface-soft); border-left: 4px solid var(--brand);
+  border-radius: var(--radius-sm); padding: .95rem 1.05rem;
+}
+.wayfind-step .wf-k {
+  font-size: .74rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--brand); margin-bottom: .2rem;
+}
+.wayfind-step strong {
+  font-family: "Outfit", sans-serif; font-size: 1.04rem;
+  display: block; color: var(--ink); margin-bottom: .25rem;
+}
+.wayfind-step p { font-size: .86rem; color: var(--mute); margin: 0; }
+
+.room-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem; margin-bottom: 1.4rem;
+}
+.room-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-top: 3px solid var(--brand); border-radius: var(--radius);
+  padding: 1.15rem 1.25rem; box-shadow: var(--shadow);
+}
+.room-badge {
+  display: inline-block; font-size: .74rem; font-weight: 700;
+  background: var(--brand-soft); color: var(--brand);
+  padding: .18rem .55rem; border-radius: 999px; margin-bottom: .45rem;
+}
+@media (max-width: 960px) {
+  .wayfind-steps, .room-grid { grid-template-columns: 1fr; }
+}
+
 /* Clean Print Mode for Taxi Cards & Arrival Checklists */
 @media print {
   .site-header, .dock, .actions, .copy-btn, .hero-bg, .hero-scrim { display: none !important; }
