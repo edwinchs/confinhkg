@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arrive · ConfInfoHKG</title>
-  <meta name="description" content="HKG arrivals: Airport Express, A21 bus, or red taxi to Kowloon.">
+  <title>Airport Arrival & Taxi Cards · ConfInfoHKG</title>
+  <meta name="description" content="Routes from HKG airport to HKUST IAS, Tseung Kwan O, and Tsim Sha Tsui plus bilingual taxi cards.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -16,157 +16,205 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <img src="assets/mark.svg" width="38" height="38" alt="">
-        <span><strong>ConfInfoHKG</strong><em>Hong Kong · ConfInHK</em></span>
+        <span class="brand-mark" aria-hidden="true">HK</span>
+        <span><strong>ConfInfoHKG</strong><em>Hong Kong · HKUST IAS Visitor Guide</em></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="conference.html">Conf</a></li>
-          <li><a href="before-you-fly.html">Fly</a></li>
+          <li><a href="before-you-fly.html">Prepare</a></li>
+          <li><a href="arrive.html" aria-current="page">Arrive</a></li>
+          <li><a href="get-around.html">Transit</a></li>
+          <li><a href="currency.html">Currency</a></li>
           <li><a href="stay.html">Stay</a></li>
-          <li><a href="get-around.html" aria-current="page">Ride</a></li>
-          <li><a href="attractions.html">Explore</a></li>
-          <li><a href="practical.html">Help</a></li>
+          <li><a href="around-venue.html">Campus</a></li>
+          <li><a href="eat.html">Eat</a></li>
+          <li><a href="practical.html">Practical</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
   <main id="main">
-    <section class="photo-hero page">
-      <img class="bg" src="assets/photo-airport.jpg" width="1400" height="933" alt="Hong Kong International Airport Terminal 1.">
-      <div class="wrap copy">
-        <p class="chip">HKG</p>
-        <h1>Land. Bags. Ride.</h1>
-        <p class="lead">Yellow Arrivals signs. Then pick one: train, bus, taxi.</p>
+    <section class="hero compact">
+      <img class="hero-bg" src="assets/photo-hk-transit.jpg" alt="" aria-hidden="true">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="chip">HKG Airport → Hotel or HKUST</p>
+        <h1>Airport Arrival</h1>
+        <p class="lead">Smooth, step-by-step landing at Hong Kong International Airport (Terminal 1), with direct routes to both HKUST / Tseung Kwan O and Tsim Sha Tsui.</p>
+        <div class="actions">
+          <a class="btn primary" href="#taxi-cards">Jump to Bilingual Taxi Cards</a>
+          <a class="btn ghost" href="get-around.html">Octopus &amp; Daily Transit</a>
+        </div>
       </div>
     </section>
+
     <section class="section">
       <div class="wrap">
-        <div class="strip">
-          <article class="stat">
-            <img src="assets/photo-mtr.jpg" alt="Airport Express train." loading="lazy">
-            <div>
-              <small>Airport Express</small>
-              <strong>22 / 24 min</strong>
-              <small>Kowloon HK$105 · HK Island HK$120 Octopus · Tsing Yi HK$73 · smart ticket higher · mtr.com.hk</small>
-            </div>
-          </article>
-          <article class="stat">
-            <img src="assets/photo-tst.jpg" alt="Nathan Road, Tsim Sha Tsui." loading="lazy">
-            <div>
-              <small>Cityflyer A21</small>
-              <strong>Check live</strong>
-              <small>Nathan Road stops. Time is traffic. Fare: Citybus app / stop flag — not a blog number.</small>
-            </div>
-          </article>
-          <article class="stat">
-            <img src="assets/photo-taxi.jpg" alt="Red Hong Kong taxi." loading="lazy">
-            <div>
-              <small>Red taxi</small>
-              <strong>Meter</strong>
-              <small>Door to hotel. Tolls extra. Fare: meter — check live. Do not use a blog estimate.</small>
-            </div>
-          </article>
+        <div class="section-head">
+          <div>
+            <h2>Best Routes from HKG Airport</h2>
+            <p>Choose based on where you are staying. All times are typical off-peak estimates; allow extra time during weekday rush hours (08:00–09:30, 17:30–19:30).</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Destination</th>
+                <th>Best Option</th>
+                <th>Typical Time</th>
+                <th>Approx. Fare</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>HKUST IAS / Clear Water Bay</td>
+                <td><strong>Red (Urban) Taxi</strong> or Uber</td>
+                <td>45–60 min</td>
+                <td>~HK$350–430 (incl. tolls)</td>
+                <td>Easiest with luggage; ask for <em>HKUST IAS (Lo Ka Chung Building)</em> or North Gate.</td>
+              </tr>
+              <tr>
+                <td>Tseung Kwan O / Hang Hau Hotels</td>
+                <td><strong>Cityflyer Bus A29</strong></td>
+                <td>65–75 min</td>
+                <td>~HK$44</td>
+                <td>Direct from Airport Ground Transportation Centre (GTC) to Hang Hau / TKO; contactless card or Octopus accepted.</td>
+              </tr>
+              <tr>
+                <td>Tsim Sha Tsui / Kowloon</td>
+                <td><strong>Airport Express</strong> → Kowloon</td>
+                <td>22 min + 10 min taxi</td>
+                <td>HK$105 (Octopus)</td>
+                <td>Fastest rail link into urban Kowloon; short taxi ride from Kowloon Station to TST hotels.</td>
+              </tr>
+              <tr>
+                <td>Tsim Sha Tsui (Budget)</td>
+                <td><strong>Cityflyer Bus A21</strong></td>
+                <td>55–70 min</td>
+                <td>~HK$34.6</td>
+                <td>Stops directly along Nathan Road in Jordan and Tsim Sha Tsui.</td>
+              </tr>
+              <tr>
+                <td>Hong Kong Island (Central / Wan Chai)</td>
+                <td><strong>Airport Express</strong> → Hong Kong</td>
+                <td>24 min</td>
+                <td>HK$120 (Octopus)</td>
+                <td>Direct to Central; connect to Island Line MTR or short taxi.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
-    <section class="section" style="padding-top:0;">
+
+    <section class="section alt">
       <div class="wrap">
-        <div class="icon-row">
-          <article class="icon-card"><div class="glyph">1</div><h3>Immigration</h3><p>e-Channel if you can. Else a counter.</p></article>
-          <article class="icon-card"><div class="glyph">2</div><h3>Bags</h3><p>Carousel on your boarding pass.</p></article>
-          <article class="icon-card"><div class="glyph">3</div><h3>Octopus</h3><p>Sold card at 7-Eleven in Arrivals. App on iPhone / Huawei — not Google Wallet.</p></article>
-          <article class="icon-card"><div class="glyph">4</div><h3>Out</h3><p>Express downstairs. Buses GTC. Taxis outside.</p></article>
+        <div class="section-head">
+          <div>
+            <h2>First 15 Minutes in the Arrivals Hall</h2>
+          </div>
         </div>
-        <p class="source-line">AEL times: Airport–HK ~24 min / Kowloon ~22 min. Octopus fares HK$120 / HK$105 / HK$73: <a href="https://www.mtr.com.hk/">mtr.com.hk</a>. Smart-ticket singles cost more. Last Express ~00:48 — confirm on MTR Mobile. After that: taxi or N21. A21 / taxi: check live only.</p>
+        <div class="grid-4">
+          <article class="card">
+            <h3>1. Free Airport Wi-Fi</h3>
+            <p>Connect to <code>#HKAirport Free WiFi</code>. If the sign-in screen doesn't pop up, open <code>http://neverssl.com</code>.</p>
+          </article>
+          <article class="card">
+            <h3>2. Octopus Card</h3>
+            <p>Buy a refundable <strong>On-Loan Octopus</strong> (HK$50 deposit + HK$150 value) at the Airport Express Customer Service Centre, or top up a HK$39 Sold card at 7-Eleven.</p>
+          </article>
+          <article class="card">
+            <h3>3. Cash &amp; Small Notes</h3>
+            <p>Withdraw HK$500–800 at airport ATMs. Break HK$500/HK$1,000 notes at 7-Eleven—many taxis cannot change large bills.</p>
+          </article>
+          <article class="card">
+            <h3>4. Taxi Station Note</h3>
+            <p>Follow signs to <strong>Urban (Red) Taxis</strong> for HKUST, TKO, Kowloon, and HK Island. Remember: <em>Tsim Sha Tsui</em> and <em>East Tsim Sha Tsui</em> are separate MTR stations.</p>
+          </article>
+        </div>
       </div>
     </section>
-    <section class="section">
-      <div class="wrap how-grid">
-        <article class="how">
-          <h3>Buy at the airport before you leave</h3>
-          <ul>
-            <li><strong>Octopus Sold card</strong> — HK$39, no deposit, no stored value, non-refundable. 7-Eleven in Arrivals. Hung Fook Tong Shop 7T087 is T1 Level 7 <em>departures</em>. On-Loan Adult (HK$50 + HK$150) at MTR CSC — Airport CSC has exceptions. Details: <a href="get-around.html">Ride</a>.</li>
-            <li><strong>SIM / eSIM</strong> — or enable the one you installed at home. Confirm the HKTB / csl pack at the counter. See <a href="online.html">Online</a>.</li>
-            <li>ATM for a little HKD if you want cash. Skip HK$500 / HK$1,000 notes if you can.</li>
-            <li>Free Wi‑Fi: <strong>#HKAirport Free WiFi</strong> or <strong>#HKAirport Hi-Speed WiFi</strong>. Maps work once the portal agrees.</li>
-          </ul>
-        </article>
-        <article class="how">
-          <h3>Stations are not synonyms</h3>
-          <ul>
-            <li><strong>Tsim Sha Tsui</strong> and <strong>East Tsim Sha Tsui</strong> are different MTR stations. Kowloon Station (Airport Express) is a third place — not TST.</li>
-            <li>Kowloon and Hong Kong AEL stations: free in-town check-in for some airlines. Ask yours, and how early.</li>
-            <li>Leaving: Air Passenger Departure Tax is <strong>HK$200</strong> (age 12+), usually already in the ticket — CAD, not the old MTR HK$120 figure. <a href="https://www.cad.gov.hk/english/departure_tax.html" rel="noopener">cad.gov.hk</a></li>
-            <li>Cityflyer A21 fare and taxi: <strong>check live</strong> (Citybus app / meter). This page does not quote them.</li>
-            <li>Keep the AEL receipt if you need it for expenses. Taxi: 唔該要單.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-    <section class="section" id="taxi-cards" style="padding-top:0;">
+
+    <section class="section" id="taxi-cards">
       <div class="wrap">
-        <div class="section-head"><h2>Show the driver this</h2></div>
-        <p class="also" style="margin-top:0;">Meter + tolls / luggage. Receipt: <strong>唔該要單</strong>. No hard taxi $.</p>
-        <div class="taxi-grid" style="margin-top:0.8rem;">
-          <article class="taxi">
-            <p class="zh">香港國際機場一號客運大樓</p>
-            <p class="en">Hong Kong International Airport, Terminal 1</p>
-            <p class="hint">HKG T1</p>
+        <div class="section-head">
+          <div>
+            <h2>Bilingual Taxi Cards (Show to Driver)</h2>
+            <p>Show these directly on your phone screen, tap Copy, or print this page before flying.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="show-card">
+            <div class="zh">香港科技大學高等研究院<br>盧家驄薈賢樓（清水灣道）</div>
+            <div class="en">HKUST Jockey Club Institute for Advanced Study (IAS) · Lo Ka Chung Building</div>
+            <p class="hint">Main conference venue on Lee Shau Kee Campus (Clear Water Bay Road).</p>
+            <button class="copy-btn" type="button" data-copy="香港科技大學高等研究院 盧家驄薈賢樓（清水灣道）">Copy Chinese Address</button>
           </article>
-          <article class="taxi">
-            <p class="zh">尖沙咀酒店（請填酒店名稱）</p>
-            <p class="en">Tsim Sha Tsui hotel — write your hotel name here</p>
-            <p class="hint">Placeholder · venue TBD</p>
+          <article class="show-card">
+            <div class="zh">香港科技大學北閘（清水灣道）</div>
+            <div class="en">HKUST North Gate (Clear Water Bay Road)</div>
+            <p class="hint">Main campus entrance and bus/minibus interchange.</p>
+            <button class="copy-btn" type="button" data-copy="香港科技大學北閘（清水灣道）">Copy Chinese Address</button>
           </article>
-          <article class="taxi">
-            <p class="zh">清水灣 香港科技大學 北閘</p>
-            <p class="en">HKUST North Gate, Clear Water Bay</p>
-            <p class="hint">If venue = HKUST</p>
+          <article class="show-card">
+            <div class="zh">香港國際機場一號客運大樓（離境大堂）</div>
+            <div class="en">Hong Kong International Airport · Terminal 1 (Departures)</div>
+            <p class="hint">For your return trip to the airport.</p>
+            <button class="copy-btn" type="button" data-copy="香港國際機場一號客運大樓離境大堂">Copy Chinese Address</button>
           </article>
-          <article class="taxi">
-            <p class="zh">香港科技大學高等研究院</p>
-            <p class="en">HKUST Institute for Advanced Study (IAS)</p>
-            <p class="hint">If that building is on your badge</p>
+          <article class="show-card">
+            <div class="zh">唔該要單（收據）</div>
+            <div class="en">"Receipt, please" (for university reimbursement)</div>
+            <p class="hint">Pronounced roughly <em>m-goi yiu daan</em>. Ask before paying so the driver prints the meter receipt.</p>
+            <button class="copy-btn" type="button" data-copy="唔該要單">Copy Phrase</button>
           </article>
         </div>
-        <p class="also">Octopus and MTR: <a href="get-around.html">Ride</a> · sleep: <a href="stay.html">Stay</a> · SIM: <a href="online.html">Online</a></p>
       </div>
     </section>
   </main>
-    <footer class="site-footer">
-    <div class="wrap footer-inner">
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
       <div>
         <strong>ConfInfoHKG</strong>
-        <p>Visitor notes for ConfInHK. Not ImmD, MTR, or Discover Hong Kong.</p>
+        <p>Practical, non-scientific visitor guide for international guests attending conferences at HKUST Jockey Club Institute for Advanced Study (IAS) in Hong Kong.</p>
       </div>
       <div>
-        <strong>Also</strong>
+        <strong>Quick Pages</strong>
         <ul>
-          <li><a href="stay.html">Stay</a></li>
-          <li><a href="get-around.html">Ride</a></li>
-          <li><a href="online.html">Online</a></li>
+          <li><a href="before-you-fly.html#apps">Essential HK Apps &amp; QR Codes</a></li>
+          <li><a href="arrive.html#taxi-cards">Bilingual Taxi Cards</a></li>
+          <li><a href="online.html">Wi-Fi, eSIM &amp; eduroam</a></li>
+          <li><a href="attractions.html">Explore &amp; Half-Day Trips</a></li>
+          <li><a href="conference.html">Conference &amp; Indico</a></li>
         </ul>
       </div>
-      <div class="conf-card">
-        <strong>Conference</strong>
+      <div>
+        <strong>Conference Status</strong>
         <ul>
-          <li>Name <span class="tbd">TBD</span></li>
-          <li>Dates <span class="tbd">TBD</span></li>
-          <li>Venue <span class="tbd">TBD</span> — TST or HKUST</li>
-          <li>Indico <span class="tbd">TBD</span></li>
+          <li>Venue: HKUST IAS (Lo Ka Chung Building)</li>
+          <li>Dates: <span class="tbd">TBD</span></li>
+          <li>Program &amp; Registration: <a href="conference.html">Via Indico</a></li>
+          <li>Emergency (HK): <strong>999</strong> · HKUST Security: <strong>+852 2358 8999</strong></li>
         </ul>
       </div>
     </div>
-    <div class="wrap credits">Photos: Ivan Lau, Raymond Yeung / Unsplash · LN9267, Wikimedia (CC BY-SA).</div>
+    <div class="wrap footer-meta">
+      <span>Last reviewed: November 2026 · Independent visitor guide (not an official ImmD, MTR, or HKTB portal).</span>
+      <span>Tip: Press Print on Arrive or Eat pages for clean pocket taxi &amp; dietary cards.</span>
+    </div>
   </footer>
-  <nav class="dock" aria-label="Quick">
+
+  <nav class="dock" aria-label="Quick actions">
     <a href="arrive.html" aria-current="page">Arrive</a>
-    <a href="get-around.html">Ride</a>
-    <a href="conference.html">Conf</a>
-    <a href="eat.html">Eat</a>
+    <a href="get-around.html">Transit</a>
+    <a href="before-you-fly.html#apps">Apps & QR</a>
+    <a href="arrive.html#taxi-cards">Taxi Cards</a>
   </nav>
   <script src="js/nav.js"></script>
 </body>
