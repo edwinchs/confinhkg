@@ -1,102 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATLAS Week 2027 — Hong Kong Visitor & Logistics Guide</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #475569;
-      --accent: #0f4c81;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header {
-      background: var(--accent);
-      color: #ffffff;
-      padding: 2.5rem 1.25rem;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
-    }
-    header p {
-      margin: 0;
-      opacity: 0.92;
-      font-size: 1.05rem;
-    }
-    main {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1.25rem;
-      display: grid;
-      gap: 1.25rem;
-    }
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-    }
-    section h2 {
-      margin-top: 0;
-      color: var(--accent);
-      font-size: 1.25rem;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      padding: 2rem 1.25rem;
-      font-size: 0.9rem;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConfInfoHKG · Hong Kong visitor guide</title>
+  <meta name="description" content="Photo-first Hong Kong visitor guide for ConfInHK: airport, TST or HKUST last mile, Octopus, food.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <header>
-    <h1>ATLAS Week 2027 — Hong Kong Visitor &amp; Logistics Guide</h1>
-    <p>HKUST Jockey Club Institute for Advanced Study (IAS) &middot; June 14–18, 2027</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/mark.svg" width="38" height="38" alt="">
+        <span><strong>ConfInfoHKG</strong><em>Hong Kong · ConfInHK</em></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="conference.html">Conf</a></li>
+          <li><a href="before-you-fly.html">Fly</a></li>
+          <li><a href="stay.html">Stay</a></li>
+          <li><a href="get-around.html">Ride</a></li>
+          <li><a href="attractions.html">Explore</a></li>
+          <li><a href="practical.html">Help</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section id="arrival-octopus">
-      <h2>Arrival &amp; Octopus</h2>
-      <p>Information on arriving at Hong Kong International Airport (HKG), Airport Express, and obtaining an Octopus card or mobile Octopus for public transit and everyday payments.</p>
+  <main id="main">
+    <section class="photo-hero">
+      <img class="bg" src="assets/hero-harbour.jpg" width="1800" height="1013" alt="Victoria Harbour skyline at night, lights on the water.">
+      <div class="wrap copy">
+        <p class="chip">ConfInHK · dates <span class="tbd">TBD</span></p>
+        <h1>First time in HK?</h1>
+        <p class="lead">Land, tap, eat. Venue still TBD — sleep TST, or nearer HKUST if that’s the hall.</p>
+        <div class="actions">
+          <a class="btn" href="arrive.html">Airport → hotel</a>
+          <a class="btn ghost" href="conference.html">Conf / Indico</a>
+        </div>
+      </div>
     </section>
 
-    <section id="getting-to-hkust">
-      <h2>Getting to HKUST</h2>
-      <p>Directions to the Hong Kong University of Science and Technology (Clear Water Bay) and the HKUST Jockey Club Institute for Advanced Study (IAS) via MTR, bus, minibus, and taxi.</p>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Need this?</h2>
+        </div>
+        <div class="tile-grid">
+          <a class="tile wide" href="arrive.html">
+            <img src="assets/photo-airport.jpg" alt="Inside Hong Kong International Airport Terminal 1." loading="lazy">
+            <span><strong>Arrive</strong><em>HKG to Kowloon</em></span>
+          </a>
+          <a class="tile" href="before-you-fly.html">
+            <img src="assets/hero-harbour.jpg" alt="Harbour lights — pack visa, plug, apps." loading="lazy">
+            <span><strong>Fly</strong><em>Visa · Type G · apps</em></span>
+          </a>
+          <a class="tile" href="stay.html">
+            <img src="assets/photo-tst.jpg" alt="People walking Nathan Road in Tsim Sha Tsui." loading="lazy">
+            <span><strong>Stay</strong><em>TST base · venue TBD</em></span>
+          </a>
+          <a class="tile" href="get-around.html">
+            <img src="assets/photo-mtr.jpg" alt="Airport Express train at the platform." loading="lazy">
+            <span><strong>Ride</strong><em>MTR + Octopus</em></span>
+          </a>
+          <a class="tile wide" href="eat.html">
+            <img src="assets/photo-food.jpg" alt="Dim sum in bamboo steamers." loading="lazy">
+            <span><strong>Eat</strong><em>Dim sum, milk tea, street snacks</em></span>
+          </a>
+          <a class="tile" href="around-venue.html">
+            <img src="assets/photo-peak.jpg" alt="Hong Kong from Victoria Peak." loading="lazy">
+            <span><strong>See</strong><em>Coffee, campus, last mile</em></span>
+          </a>
+          <a class="tile" href="attractions.html">
+            <img src="assets/photo-ferry.jpg" alt="Hong Kong Island skyline across Victoria Harbour." loading="lazy">
+            <span><strong>Explore</strong><em>Peak, ferry, night markets</em></span>
+          </a>
+          <a class="tile" href="conference.html">
+            <img src="assets/photo-pier.jpg" alt="Star Ferry pier at Tsim Sha Tsui." loading="lazy">
+            <span><strong>Conf</strong><em>Indico only</em></span>
+          </a>
+        </div>
+        <p class="also">Also: <a href="online.html">Online</a> · <a href="practical.html">Help</a> · <a href="arrive.html">Arrive</a></p>
+      </div>
     </section>
 
-    <section id="essential-hk-apps">
-      <h2>Essential HK Apps</h2>
-      <p>Recommended mobile applications for navigation, public transit schedules, ride-hailing, weather alerts, and dining in Hong Kong.</p>
+    <section class="section" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-head"><h2>First 24 hours</h2></div>
+        <div class="tips badges">
+          <article class="tip">
+            <div class="n">1</div>
+            <p><b>Bags</b>Yellow Arrivals. Passport out.</p>
+          </article>
+          <article class="tip">
+            <div class="n">2</div>
+            <p><b>Octopus</b>Sold HK$39 is empty. Top up before the gate.</p>
+          </article>
+          <article class="tip">
+            <div class="n">3</div>
+            <p><b>Ride</b>Express, A21, or a red taxi. Fares: check live.</p>
+          </article>
+          <article class="tip">
+            <div class="n">4</div>
+            <p><b>Hotel</b>7-Eleven. Water. Hotel card in Chinese.</p>
+          </article>
+          <article class="tip">
+            <div class="n">5</div>
+            <p><b>Eat</b>Cha chaan teng. Then sleep.</p>
+          </article>
+        </div>
+      </div>
     </section>
-
-    <section id="accommodation">
-      <h2>Accommodation</h2>
-      <p>Guidance on conference hotels, nearby areas in Kowloon East and Hong Kong Island, and commuting options to HKUST.</p>
-    </section>
-
-    <section id="useful-cantonese-phrases">
-      <h2>Useful Cantonese Phrases</h2>
-      <p>Handy everyday Cantonese phrases and pronunciation tips for greetings, directions, dining, and taking taxis.</p>
+    <section class="section">
+      <div class="wrap icon-row">
+        <article class="icon-card"><div class="glyph">🛂</div><h3>Visa</h3><p>ImmD table Aug 2026. Many visa-free. India: PAR. Mainland China: EEP / entry permit. Vietnam: visa. Request letter via Indico if ImmD asks. <a href="before-you-fly.html">Fly</a></p></article>
+        <article class="icon-card"><div class="glyph">🌐</div><h3>Open web</h3><p>Not the Mainland firewall. Google and WhatsApp work. <a href="online.html">Online</a></p></article>
+        <article class="icon-card"><div class="glyph">💵</div><h3>Cash vs card</h3><p>MTR and buses take contactless Visa / Mastercard / UnionPay. Many cha chaan teng and some taxis still want cash. ATM in the MTR. LERS / APDT on <a href="practical.html">Help</a>.</p></article>
+        <article class="icon-card"><div class="glyph">🐙</div><h3>Octopus</h3><p>Sold HK$39 has no stored value — top up. Android: contactless bank card on MTR/bus, or a physical card. Not Google Wallet tourist. <a href="get-around.html">Ride</a></p></article>
+      </div>
     </section>
   </main>
 
-  <footer>
-    ATLAS Week 2027 &middot; HKUST Jockey Club Institute for Advanced Study (IAS)
+    <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>ConfInfoHKG</strong>
+        <p>Visitor notes for ConfInHK. Not ImmD, MTR, or Discover Hong Kong.</p>
+      </div>
+      <div>
+        <strong>Also</strong>
+        <ul>
+          <li><a href="arrive.html">Arrive</a></li>
+          <li><a href="online.html">Online</a></li>
+          <li><a href="eat.html">Eat</a></li>
+          <li><a href="around-venue.html">See</a></li>
+        </ul>
+      </div>
+      <div class="conf-card">
+        <strong>Conference</strong>
+        <ul>
+          <li>Name <span class="tbd">TBD</span></li>
+          <li>Dates <span class="tbd">TBD</span></li>
+          <li>Venue <span class="tbd">TBD</span> — TST or HKUST</li>
+          <li>Indico <span class="tbd">TBD</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap credits">Photos: Hongwei FAN, Ivan Lau, Catgirlmutant, Raymond Yeung / Unsplash · LN9267, Alan, Wikimedia Commons (CC BY-SA). Dim sum via Unsplash. Hotel strip is an example screenshot, not a booking tool.</div>
   </footer>
+  <nav class="dock" aria-label="Quick">
+    <a href="arrive.html">Arrive</a>
+    <a href="get-around.html">Ride</a>
+    <a href="conference.html">Conf</a>
+    <a href="eat.html">Eat</a>
+  </nav>
+  <script src="js/nav.js"></script>
 </body>
 </html>
