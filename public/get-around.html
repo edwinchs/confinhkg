@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Get around · ConfInfoHKG</title>
-  <meta name="description" content="How to use Hong Kong MTR, Octopus App for Tourists, buses, taxis, trams, and Star Ferry.">
+  <title>Getting Around & Octopus · ConfInfoHKG</title>
+  <meta name="description" content="Octopus guide for iPhone and Android, HKUST bus and minibus routes, and red vs. green taxi rules.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -16,247 +16,194 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <img src="assets/mark.svg" width="38" height="38" alt="">
-        <span><strong>ConfInfoHKG</strong><em>Hong Kong · ConfInHK</em></span>
+        <span class="brand-mark" aria-hidden="true">HK</span>
+        <span><strong>ConfInfoHKG</strong><em>Hong Kong · HKUST IAS Visitor Guide</em></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="conference.html">Conf</a></li>
-          <li><a href="before-you-fly.html">Fly</a></li>
+          <li><a href="before-you-fly.html">Prepare</a></li>
+          <li><a href="arrive.html">Arrive</a></li>
+          <li><a href="get-around.html" aria-current="page">Transit</a></li>
+          <li><a href="currency.html">Currency</a></li>
           <li><a href="stay.html">Stay</a></li>
-          <li><a href="get-around.html" aria-current="page">Ride</a></li>
-          <li><a href="attractions.html">Explore</a></li>
-          <li><a href="practical.html">Help</a></li>
+          <li><a href="around-venue.html">Campus</a></li>
+          <li><a href="eat.html">Eat</a></li>
+          <li><a href="practical.html">Practical</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
   <main id="main">
-    <section class="photo-hero page">
-      <img class="bg" src="assets/photo-mtr.jpg" width="1600" height="1200" alt="MTR Airport Express train.">
-      <div class="wrap copy">
-        <p class="chip">No car needed</p>
-        <h1>Tap. Ride. Repeat.</h1>
-        <p class="lead">Octopus on almost everything. HKeMobility for the rest.</p>
+    <section class="hero compact">
+      <div class="wrap hero-inner">
+        <p class="chip">MTR · Buses · Minibuses · Taxis</p>
+        <h1>Getting Around &amp; Octopus</h1>
+        <p class="lead">Hong Kong's public transport is fast, safe, and English-signed. Here is the exact setup for Octopus cards and commuting to HKUST IAS.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head"><h2>Modes, in one glance</h2></div>
-        <div class="tile-grid">
-          <article class="tile wide">
-            <img src="assets/photo-mtr.jpg" alt="Airport Express train." loading="lazy">
-            <span><strong>MTR + Airport Express</strong><em>Tap in and out at the gates. Express is a separate fare.</em></span>
+        <div class="section-head">
+          <div>
+            <h2>Which Octopus Option Should You Pick?</h2>
+            <p>Octopus works on MTR, buses, minibuses, ferries, convenience stores, and campus canteens.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card info">
+            <h3>iPhone &amp; Huawei Users</h3>
+            <p>Use the <strong>Octopus App for Tourists</strong> to add a digital card straight to Apple Wallet / Huawei Wallet and top up with a foreign credit card.</p>
+            <p><a href="https://www.octopus.com.hk/dl/tourist-app/index.html" target="_blank" rel="noopener noreferrer">Official Tourist App →</a></p>
           </article>
-          <article class="tile">
-            <img src="assets/photo-taxi.jpg" alt="Red taxi." loading="lazy">
-            <span><strong>Taxi</strong><em>Red in town. Meter on.</em></span>
+          <article class="card">
+            <h3>Android Users (Important)</h3>
+            <p>Google Wallet does <strong>not</strong> support Tourist Octopus. Instead, tap a <strong>contactless Visa/Mastercard</strong> on MTR/buses, or buy a physical Octopus card (cash top-up at 7-Eleven or MTR machines).</p>
           </article>
-          <article class="tile">
-            <img src="assets/photo-tst.jpg" alt="Kowloon street." loading="lazy">
-            <span><strong>Bus / minibus</strong><em>Octopus. Cash = exact change.</em></span>
-          </article>
-          <article class="tile wide">
-            <img src="assets/photo-pier.jpg" alt="Star Ferry pier." loading="lazy">
-            <span><strong>Tram + Star Ferry</strong><em>Ding Ding on the Island. Ferry for the harbour hop.</em></span>
+          <article class="card">
+            <h3>Physical Card: On-Loan vs. Sold</h3>
+            <p><strong>On-Loan Adult</strong> (HK$50 refundable deposit + HK$150 value, refund at MTR) is best for most visitors. <strong>Sold Tourist Card</strong> (HK$39) starts with <strong>HK$0 balance</strong>—top up before the gate.</p>
           </article>
         </div>
-        <p class="source-line"><a href="https://www.discoverhongkong.com/eng/travel-guide/traveller-essentials/getting-around.html">Discover Hong Kong · getting around</a> · <a href="https://hkemobility.gov.hk/">HKeMobility</a> (Transport Department)</p>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0;">
+    <section class="section alt" id="last-mile">
       <div class="wrap">
-        <div class="section-head"><h2>Octopus: app vs card</h2></div>
-        <div class="how-grid">
-          <article class="how">
-            <h3>Tourist Sold card — HK$39</h3>
-            <ul>
-              <li><strong>HK$39</strong>, no deposit, <strong>no initial stored value</strong>. Purchase is non-refundable. Load value after you buy.</li>
-              <li>Buy: Hung Fook Tong Shop 7T087, Terminal 1 Level 7 departures; 7-Eleven in Arrivals; HKTB Kowloon Visitor Centre at Star Ferry TST; also many 7-Eleven / Circle K in town.</li>
-              <li>Tap in <strong>and</strong> out on MTR. Most buses: tap once when you board.</li>
-            </ul>
+        <div class="section-head">
+          <div>
+            <h2>Getting to HKUST &amp; IAS by Public Transport</h2>
+            <p>HKUST is a 10–15 minute bus or green minibus ride from the nearest MTR stations. Check live arrivals on <a href="https://cso.hkust.edu.hk/tran/pt" target="_blank" rel="noopener noreferrer">HKUST Public Transport Live Tracker</a>.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>From MTR Station</th>
+                <th>Exit</th>
+                <th>Route</th>
+                <th>Typical Ride</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hang Hau (Tseung Kwan O Line)</td>
+                <td>Exit B1</td>
+                <td><strong>Green Minibus 11M</strong></td>
+                <td>10–12 min</td>
+                <td>Most frequent route to HKUST North Gate; very convenient from TKO hotels.</td>
+              </tr>
+              <tr>
+                <td>Choi Hung (Kwun Tong Line)</td>
+                <td>Exit C1 / C2</td>
+                <td><strong>Green Minibus 11</strong> · Bus 91 / 91M</td>
+                <td>15–20 min</td>
+                <td>Main urban Kowloon transfer point; expect queues 08:15–09:15 on weekdays.</td>
+              </tr>
+              <tr>
+                <td>Diamond Hill (Tuen Ma / Kwun Tong)</td>
+                <td>Exit C2</td>
+                <td><strong>KMB Bus 91 / 91M</strong></td>
+                <td>20–25 min</td>
+                <td>Double-decker bus with luggage space; track live on KMB App1933.</td>
+              </tr>
+              <tr>
+                <td>Po Lam (Tseung Kwan O Line)</td>
+                <td>Exit A2</td>
+                <td><strong>KMB Bus 91M</strong></td>
+                <td>15 min</td>
+                <td>Alternative from Po Lam; stops at HKUST North/South Gate.</td>
+              </tr>
+              <tr>
+                <td>Kwun Tong / Late Night</td>
+                <td>—</td>
+                <td><strong>Minibus 104</strong> (Kwun Tong) · <strong>11S</strong> (overnight)</td>
+                <td>20–25 min</td>
+                <td>11S runs overnight between Choi Hung and HKUST.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin-top:1.15rem;">
+          <article class="card soft">
+            <h3>From HKUST North Gate to IAS (Lo Ka Chung Building)</h3>
+            <p>Once you arrive at HKUST North Gate, follow campus signs toward <strong>Lee Shau Kee Campus / IAS</strong> (~12–15 min walk, partly uphill) or take the campus shuttle / a short taxi directly to <strong>Lo Ka Chung Building</strong>.</p>
           </article>
-          <article class="how">
-            <h3>Octopus App for Tourists</h3>
-            <ul>
-              <li>App Store. iPhone X or later / Apple Watch Series 3 or later.</li>
-              <li><strong>HK$50 refundable deposit</strong>. Store limit <strong>HK$3,000</strong>.</li>
-              <li>Tap the phone — no unlock. Top up with non-HK Mastercard / Visa / UnionPay / e-CNY / Weixin Pay. Refund deposit + remaining value in the app.</li>
-              <li>Huawei phones from the Mainland / Macao: Huawei Wallet Octopus via AppGallery.</li>
-              <li><strong>Android tourist path is not Google Wallet for any phone.</strong> Use a physical card, or iPhone / Huawei tourist app.</li>
-            </ul>
-          </article>
-          <article class="how">
-            <h3>On-Loan Adult</h3>
-            <ul>
-              <li>Deposit <strong>HK$50</strong> + stored value <strong>HK$150</strong> (Airport Customer Service Centre has exceptions — ask at the desk).</li>
-              <li>Refund deposit + leftover value at an MTR Customer Service Centre (or via the app if you used Mobile Octopus).</li>
-            </ul>
-          </article>
-          <article class="how">
-            <h3>Tourist Octopus — China T-Union (optional)</h3>
-            <ul>
-              <li>Adult <strong>HK$170</strong> (HK$42 card + HK$128 stored). Child <strong>HK$110</strong>.</li>
-              <li>Same as Octopus in Hong Kong, plus T-Union cities. Only worth it if you also ride in the Mainland / Macao.</li>
-            </ul>
-            <a class="btn teal" href="https://www.octopus.com.hk/" rel="noopener">octopus.com.hk</a>
+          <article class="card warn">
+            <h3>Red vs. Green Taxi Rule (Crucial at HKUST)</h3>
+            <p><strong>Red (Urban) taxis</strong> can take you anywhere (HKUST ↔ Kowloon, TST, HK Island, Airport). <strong>Green (New Territories) taxis</strong> serve HKUST, Hang Hau, Tseung Kwan O, and Sai Kung—they <strong>cannot</strong> take you back into urban Kowloon or TST.</p>
           </article>
         </div>
-        <p class="source-line">Sold / On-Loan / T-Union / App: <a href="https://www.octopus.com.hk/">octopus.com.hk</a>. Confirm buy-points and refund desks on that site.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head"><h2>How to ride the MTR</h2></div>
-        <div class="icon-row">
-          <article class="icon-card"><div class="glyph">1</div><h3>Pick an exit</h3><p>Maps and MTR Mobile show the letter. TST has many. Wrong exit = a sweaty walk.</p></article>
-          <article class="icon-card"><div class="glyph">2</div><h3>Tap in</h3><p>Octopus, tourist app, or contactless bank card. Bank card = adult Octopus fare. Same card out.</p></article>
-          <article class="icon-card"><div class="glyph">3</div><h3>Ride</h3><p>Stand right on escalators. English names on every sign and announcement.</p></article>
-          <article class="icon-card"><div class="glyph">4</div><h3>Tap out</h3><p>Same card / phone you used to enter. First trains ~06:00; last trains differ — check MTR Mobile.</p></article>
+        <div class="section-head">
+          <div>
+            <h2>MTR, Ferries &amp; Trams</h2>
+          </div>
         </div>
-        <div class="how-grid" style="margin-top:0.8rem;">
-          <article class="how">
-            <h3>Tickets if you skip a loaded Octopus</h3>
-            <ul>
-              <li><strong>SJT</strong> — paper single from a machine. <strong>e-SJT</strong> — QR / app single. Same idea, less plastic.</li>
-              <li>Contactless bank card = adult Octopus fare on urban MTR. Child fares need Octopus / SJT.</li>
-              <li><strong>Tourist Day Pass:</strong> Adult HK$75 / Child HK$35. 24 hours. For visitors in Hong Kong under 14 days. Does <strong>not</strong> cover Airport Express, Lo Wu, or Lok Ma Chau (plus other exceptions on the MTR page).</li>
-              <li><strong>Airport Express Travel Pass:</strong> official page was down when this guide was checked. Do not guess the price — open <a href="https://www.mtr.com.hk/">mtr.com.hk</a>.</li>
-            </ul>
+        <div class="grid-3">
+          <article class="card">
+            <h3>MTR Subway</h3>
+            <p>Follow yellow Octopus readers or light-blue contactless Visa/Mastercard gates. Always check your <strong>Exit letter</strong> (e.g., Exit B1) before tapping out—stations are huge.</p>
           </article>
-          <article class="how">
-            <h3>Airport Express (AEL)</h3>
-            <ul>
-              <li>Airport → Hong Kong Station ~<strong>24 min</strong>. Airport → Kowloon ~<strong>22 min</strong>.</li>
-              <li>Adult Octopus: Hong Kong <strong>HK$120</strong> · Kowloon <strong>HK$105</strong> · Tsing Yi <strong>HK$73</strong>. Smart-ticket singles cost more.</li>
-              <li><strong>Tsim Sha Tsui</strong> and <strong>East Tsim Sha Tsui</strong> are different stations. Kowloon Station (AEL) is a third place. Check the exit, not the word “Kowloon”.</li>
-              <li>In-town check-in at Kowloon and Hong Kong stations for some airlines. Ask yours.</li>
-            </ul>
-            <p class="source-line" style="margin-top:0.6rem;"><a href="https://www.mtr.com.hk/">mtr.com.hk</a> for live fares, Day Pass exceptions, and AEL.</p>
+          <article class="card">
+            <h3>Star Ferry &amp; Trams</h3>
+            <p>The iconic Star Ferry (TST ↔ Central) costs around HK$5 and takes 8 minutes; Hong Kong Island double-decker trams are a flat ~HK$3.30 fare (pay when exiting at the front).</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:0;">
-      <div class="wrap">
-        <div class="section-head"><h2>Bus, minibus, tram, taxi, ferry</h2></div>
-        <div class="icon-row">
-          <article class="icon-card"><div class="glyph">🚌</div><h3>Buses</h3><p>Octopus on all. Cash needs exact change. Cityflyer A-routes from the airport.</p></article>
-          <article class="icon-card"><div class="glyph">🚐</div><h3>Minibus</h3><p>Green: Octopus, numbered routes. Red: pay when you alight; cash still common.</p></article>
-          <article class="icon-card"><div class="glyph">🚋</div><h3>Ding Ding</h3><p>Island trams. Board at the rear, pay at the front when you get off. Octopus accepted.</p></article>
-          <article class="icon-card"><div class="glyph">⛴️</div><h3>Star Ferry</h3><p>TST–Central weekday adult: upper <strong>HK$5.0</strong> / lower <strong>HK$4.0</strong>. Weekend higher. 4-day tourist pass <strong>HK$50</strong>.</p></article>
-        </div>
-        <div class="icon-row" style="margin-top:0.7rem;">
-          <article class="icon-card"><div class="glyph">🔴</div><h3>Red taxi</h3><p>Urban: Hong Kong Island + Kowloon. This is your conference taxi. Airport fare: meter — check live.</p></article>
-          <article class="icon-card"><div class="glyph">🟢</div><h3>Green</h3><p>New Territories. Can still go to the airport.</p></article>
-          <article class="icon-card"><div class="glyph">🔵</div><h3>Blue</h3><p>Lantau. All three colours have ranks at HKG.</p></article>
-          <article class="icon-card"><div class="glyph">💳</div><h3>Pay the meter</h3><p>Meter on. From 1 Apr 2026 taxis must offer at least two e-pay methods. Cash still works. Luggage extras possible.</p></article>
-        </div>
-        <article class="how" style="margin-top:0.9rem;">
-          <h3>Star Ferry, quoted from the operator</h3>
-          <ul>
-            <li>TST–Central weekday adult: upper deck <strong>HK$5.0</strong>, lower deck <strong>HK$4.0</strong>. Weekend / holiday fares are higher — check the board.</li>
-            <li>4-day tourist ticket <strong>HK$50</strong>.</li>
-            <li>Treat it as an attraction. For rush hour, use the MTR.</li>
-          </ul>
-          <a class="btn teal" href="https://www.starferry.com.hk/" rel="noopener">starferry.com.hk</a>
-        </article>
-        <p class="source-line">Taxi colours, tram, minibus: <a href="https://www.discoverhongkong.com/eng/travel-guide/traveller-essentials/getting-around.html">Discover Hong Kong</a>. Ferry: <a href="https://www.starferry.com.hk/">starferry.com.hk</a>. MTR: <a href="https://www.mtr.com.hk/">mtr.com.hk</a>. Cityflyer A21 fare: check live on Citybus — do not use an old screenshot.</p>
-      </div>
-    </section>
-
-    <section class="section" id="last-mile" style="padding-top:0;">
-      <div class="wrap">
-        <div class="section-head"><h2>Last mile — two ifs</h2></div>
-        <div class="how-grid">
-          <article class="how">
-            <h3>If the venue is TST</h3>
-            <ul>
-              <li>Walk, or MTR Tsim Sha Tsui / East Tsim Sha Tsui. They are different stations.</li>
-              <li>Airport Express Kowloon Station is not TST. Budget a hop with bags.</li>
-            </ul>
-          </article>
-          <article class="how">
-            <h3>If the venue is HKUST</h3>
-            <ul>
-              <li>MTR <strong>Choi Hung, Hang Hau, or Po Lam</strong>, then green minibus <strong>11 / 11M</strong>.</li>
-              <li>Alight North Gate / campus roundabout (north entrance).</li>
-              <li>Peak hours: the minibus queues. Conference shuttle <span class="tbd">TBD</span>.</li>
-              <li>Signal 8 / Black Rain: minibuses may stop. Check HKO + HKeMobility.</li>
-            </ul>
-          </article>
-        </div>
-        <p class="source-line">HKUST visit page: <a href="https://hkust.edu.hk/visit" rel="noopener">hkust.edu.hk/visit</a> — 11 from Choi Hung Exit C1; 11M from Hang Hau Exit B1. Times: check <a href="https://hkemobility.gov.hk/">HKeMobility</a>, not a blog clock.</p>
-        <p class="also">Sleep choice: <a href="stay.html">Stay</a> · campus teaser: <a href="around-venue.html">See</a> · <a href="arrive.html">Arrive</a></p>
-      </div>
-    </section>
-
-    <section class="section" id="taxi-cards" style="padding-top:0;">
-      <div class="wrap">
-        <div class="section-head"><h2>Show the driver this</h2></div>
-        <p class="also" style="margin-top:0;">Meter + tolls / luggage. Ask for a receipt: <strong>唔該要單</strong>. No taxi dollar on this page.</p>
-        <div class="taxi-grid" style="margin-top:0.8rem;">
-          <article class="taxi">
-            <p class="zh">香港國際機場一號客運大樓</p>
-            <p class="en">Hong Kong International Airport, Terminal 1</p>
-            <p class="hint">HKG T1</p>
-          </article>
-          <article class="taxi">
-            <p class="zh">尖沙咀酒店（請填酒店名稱）</p>
-            <p class="en">Tsim Sha Tsui hotel — write your hotel name here</p>
-            <p class="hint">Placeholder</p>
-          </article>
-          <article class="taxi">
-            <p class="zh">清水灣 香港科技大學 北閘</p>
-            <p class="en">HKUST North Gate, Clear Water Bay</p>
-            <p class="hint">If venue = HKUST</p>
-          </article>
-          <article class="taxi">
-            <p class="zh">香港科技大學高等研究院</p>
-            <p class="en">HKUST Institute for Advanced Study (IAS)</p>
-            <p class="hint">If that building is on your badge</p>
+          <article class="card">
+            <h3>Uber &amp; Taxi Payments</h3>
+            <p>Uber and Uber Taxi work cleanly with foreign credit cards. For street taxis, carry cash (small bills) as backup even where e-payment is displayed.</p>
           </article>
         </div>
       </div>
     </section>
   </main>
-    <footer class="site-footer">
-    <div class="wrap footer-inner">
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
       <div>
         <strong>ConfInfoHKG</strong>
-        <p>Visitor notes for ConfInHK. Not ImmD, MTR, or Discover Hong Kong.</p>
+        <p>Practical, non-scientific visitor guide for international guests attending conferences at HKUST Jockey Club Institute for Advanced Study (IAS) in Hong Kong.</p>
       </div>
       <div>
-        <strong>Also</strong>
+        <strong>Quick Pages</strong>
         <ul>
-          <li><a href="arrive.html">Arrive</a></li>
-          <li><a href="stay.html">Stay</a></li>
-          <li><a href="around-venue.html">See</a></li>
+          <li><a href="before-you-fly.html#apps">Essential HK Apps &amp; QR Codes</a></li>
+          <li><a href="arrive.html#taxi-cards">Bilingual Taxi Cards</a></li>
+          <li><a href="online.html">Wi-Fi, eSIM &amp; eduroam</a></li>
+          <li><a href="attractions.html">Explore &amp; Half-Day Trips</a></li>
+          <li><a href="conference.html">Conference &amp; Indico</a></li>
         </ul>
       </div>
-      <div class="conf-card">
-        <strong>Conference</strong>
+      <div>
+        <strong>Conference Status</strong>
         <ul>
-          <li>Name <span class="tbd">TBD</span></li>
-          <li>Dates <span class="tbd">TBD</span></li>
-          <li>Venue <span class="tbd">TBD</span> — TST or HKUST</li>
-          <li>Indico <span class="tbd">TBD</span></li>
+          <li>Venue: HKUST IAS (Lo Ka Chung Building)</li>
+          <li>Dates: <span class="tbd">TBD</span></li>
+          <li>Program &amp; Registration: <a href="conference.html">Via Indico</a></li>
+          <li>Emergency (HK): <strong>999</strong> · HKUST Security: <strong>+852 2358 8999</strong></li>
         </ul>
       </div>
     </div>
-    <div class="wrap credits">Photos: LN9267 / Wikimedia CC BY-SA · Unsplash. Check live fares on MTR and Citybus.</div>
+    <div class="wrap footer-meta">
+      <span>Last reviewed: November 2026 · Independent visitor guide (not an official ImmD, MTR, or HKTB portal).</span>
+      <span>Tip: Press Print on Arrive or Eat pages for clean pocket taxi &amp; dietary cards.</span>
+    </div>
   </footer>
-  <nav class="dock" aria-label="Quick">
+
+  <nav class="dock" aria-label="Quick actions">
     <a href="arrive.html">Arrive</a>
-    <a href="get-around.html" aria-current="page">Ride</a>
-    <a href="conference.html">Conf</a>
-    <a href="eat.html">Eat</a>
+    <a href="get-around.html" aria-current="page">Transit</a>
+    <a href="before-you-fly.html#apps">Apps & QR</a>
+    <a href="arrive.html#taxi-cards">Taxi Cards</a>
   </nav>
   <script src="js/nav.js"></script>
 </body>

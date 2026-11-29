@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eat · ConfInfoHKG</title>
-  <meta name="description" content="Dim sum, cha chaan teng, street snacks, OpenRice. Short food notes for HK visitors.">
+  <title>Food & Bilingual Dietary Cards · ConfInfoHKG</title>
+  <meta name="description" content="HKUST campus canteens, Sai Kung seafood, Hong Kong dining etiquette, and bilingual allergy/vegetarian cards.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -16,116 +16,146 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <img src="assets/mark.svg" width="38" height="38" alt="">
-        <span><strong>ConfInfoHKG</strong><em>Hong Kong · ConfInHK</em></span>
+        <span class="brand-mark" aria-hidden="true">HK</span>
+        <span><strong>ConfInfoHKG</strong><em>Hong Kong · HKUST IAS Visitor Guide</em></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="conference.html">Conf</a></li>
-          <li><a href="before-you-fly.html">Fly</a></li>
+          <li><a href="before-you-fly.html">Prepare</a></li>
+          <li><a href="arrive.html">Arrive</a></li>
+          <li><a href="get-around.html">Transit</a></li>
+          <li><a href="currency.html">Currency</a></li>
           <li><a href="stay.html">Stay</a></li>
-          <li><a href="get-around.html">Ride</a></li>
-          <li><a href="attractions.html" aria-current="page">Explore</a></li>
-          <li><a href="practical.html">Help</a></li>
+          <li><a href="around-venue.html">Campus</a></li>
+          <li><a href="eat.html" aria-current="page">Eat</a></li>
+          <li><a href="practical.html">Practical</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
   <main id="main">
-    <section class="photo-hero page">
-      <img class="bg" src="assets/photo-food.jpg" width="1400" height="934" alt="Dim sum in bamboo steamers.">
-      <div class="wrap copy">
-        <p class="chip">OpenRice first</p>
-        <h1>Point. Eat. Pay.</h1>
-        <p class="lead">No tasting-menu homework required.</p>
+    <section class="hero compact">
+      <img class="hero-bg" src="assets/photo-hk-dining.jpg" alt="" aria-hidden="true">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="chip">Campus · Sai Kung · City Dining</p>
+        <h1>Food &amp; Dietary Cards</h1>
+        <p class="lead">From quick HKUST campus lunches and Sai Kung waterfront seafood to classic Cantonese dim sum—plus bilingual dietary cards you can show directly to staff.</p>
+        <div class="actions">
+          <a class="btn primary" href="#dietary-cards">Jump to Bilingual Dietary Cards</a>
+          <a class="btn ghost" href="attractions.html">Explore &amp; Half-Day Trips</a>
+        </div>
       </div>
     </section>
+
     <section class="section">
-      <div class="wrap tile-grid">
-        <article class="tile wide">
-          <img src="assets/photo-dumplings.jpg" alt="Dumplings." loading="lazy">
-          <span><strong>Dim sum $$</strong><em>Share plates. Two people. Check the menu — not a fare table.</em></span>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Where to Eat: Near Campus vs. In Town</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>On HKUST Campus ($)</h3>
+            <p>Quick, affordable meals (HK$45–80) at <strong>LG1, LG5, and LG7 canteens</strong>, UniBistro, and campus cafés. Most accept Octopus, contactless cards, or AlipayHK.</p>
+          </article>
+          <article class="card">
+            <h3>Near HKUST: Hang Hau &amp; Sai Kung ($–$$$)</h3>
+            <p><strong>Hang Hau / Tseung Kwan O</strong> malls offer casual Cantonese, Japanese, and Western dining 10 minutes away. For a memorable dinner, take a 15-minute green taxi to <strong>Sai Kung waterfront</strong> for fresh seafood.</p>
+          </article>
+          <article class="card">
+            <h3>City Classics: Dim Sum &amp; Cha Chaan Teng</h3>
+            <p>Try milk tea, pineapple buns, shrimp dumplings (<em>har gow</em>), and roast meats (<em>siu mei</em>). Sit-down restaurants typically add a <strong>10% service charge</strong> (no extra tipping expected).</p>
+          </article>
+        </div>
+        <div style="margin-top:1.15rem;">
+          <div class="qr-grid">
+        <article class="qr-card">
+          <div>
+            <h3>OpenRice (Hong Kong Dining Guide)</h3>
+            <p>Filter by district, cuisine, vegetarian/Halal options, and recent photos.</p>
+            <div class="qr-meta">
+              <span class="pill">iOS / Android / Web</span>
+              <a class="btn outline" href="https://www.openrice.com/download-app" target="_blank" rel="noopener noreferrer">Official link</a>
+            </div>
+          </div>
+          <div class="qr-box"><svg class="qr-svg" viewBox="0 0 33 33" width="104" height="104" role="img" aria-label="QR code for openrice"><rect width="33" height="33" fill="#fff"/><path d="M2,2h7v1h-7zM10,2h2v1h-2zM16,2h1v1h-1zM18,2h5v1h-5zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM16,3h1v1h-1zM20,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h1v1h-1zM13,4h3v1h-3zM18,4h1v1h-1zM20,4h1v1h-1zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h2v1h-2zM13,5h1v1h-1zM17,5h3v1h-3zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h4v1h-4zM15,6h4v1h-4zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM14,7h1v1h-1zM16,7h1v1h-1zM20,7h2v1h-2zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h2v1h-2zM19,9h3v1h-3zM2,10h4v1h-4zM8,10h1v1h-1zM10,10h1v1h-1zM15,10h2v1h-2zM18,10h2v1h-2zM23,10h1v1h-1zM26,10h3v1h-3zM30,10h1v1h-1zM2,11h2v1h-2zM5,11h3v1h-3zM9,11h1v1h-1zM11,11h1v1h-1zM18,11h4v1h-4zM23,11h4v1h-4zM30,11h1v1h-1zM2,12h1v1h-1zM4,12h1v1h-1zM6,12h3v1h-3zM16,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM23,12h4v1h-4zM28,12h2v1h-2zM4,13h1v1h-1zM9,13h2v1h-2zM13,13h4v1h-4zM20,13h4v1h-4zM25,13h2v1h-2zM30,13h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM7,14h3v1h-3zM11,14h1v1h-1zM13,14h1v1h-1zM19,14h1v1h-1zM27,14h2v1h-2zM3,15h1v1h-1zM9,15h1v1h-1zM11,15h3v1h-3zM15,15h1v1h-1zM17,15h1v1h-1zM19,15h1v1h-1zM21,15h1v1h-1zM23,15h3v1h-3zM28,15h3v1h-3zM2,16h3v1h-3zM6,16h7v1h-7zM14,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM20,16h3v1h-3zM24,16h3v1h-3zM28,16h3v1h-3zM4,17h4v1h-4zM9,17h3v1h-3zM14,17h2v1h-2zM17,17h2v1h-2zM20,17h2v1h-2zM23,17h1v1h-1zM25,17h2v1h-2zM29,17h1v1h-1zM2,18h3v1h-3zM6,18h1v1h-1zM8,18h2v1h-2zM12,18h2v1h-2zM20,18h1v1h-1zM22,18h2v1h-2zM26,18h2v1h-2zM29,18h1v1h-1zM6,19h2v1h-2zM11,19h2v1h-2zM14,19h2v1h-2zM17,19h1v1h-1zM19,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM27,19h3v1h-3zM2,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM12,20h3v1h-3zM17,20h3v1h-3zM22,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM4,21h1v1h-1zM11,21h1v1h-1zM14,21h1v1h-1zM19,21h2v1h-2zM22,21h2v1h-2zM28,21h1v1h-1zM3,22h1v1h-1zM7,22h2v1h-2zM12,22h4v1h-4zM18,22h3v1h-3zM22,22h7v1h-7zM10,23h1v1h-1zM12,23h1v1h-1zM14,23h3v1h-3zM18,23h1v1h-1zM22,23h1v1h-1zM26,23h5v1h-5zM2,24h7v1h-7zM11,24h1v1h-1zM13,24h3v1h-3zM18,24h1v1h-1zM20,24h3v1h-3zM24,24h1v1h-1zM26,24h2v1h-2zM29,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM11,25h1v1h-1zM17,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM26,25h2v1h-2zM29,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM19,26h1v1h-1zM22,26h5v1h-5zM28,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h1v1h-1zM12,27h3v1h-3zM16,27h3v1h-3zM23,27h1v1h-1zM26,27h2v1h-2zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h2v1h-2zM13,28h1v1h-1zM15,28h1v1h-1zM18,28h4v1h-4zM25,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h2v1h-2zM13,29h1v1h-1zM16,29h3v1h-3zM20,29h3v1h-3zM24,29h2v1h-2zM27,29h1v1h-1zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h2v1h-2zM14,30h1v1h-1zM16,30h2v1h-2zM20,30h3v1h-3zM24,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
         </article>
-        <article class="tile">
-          <img src="assets/photo-food.jpg" alt="Steamers." loading="lazy">
-          <span><strong>Cha chaan teng $</strong><em>Milk tea + toast. Cheap. Check the menu.</em></span>
-        </article>
-        <article class="tile">
-          <img src="assets/photo-tst.jpg" alt="TST street." loading="lazy">
-          <span><strong>Street $</strong><em>Egg waffle, siu mei rice</em></span>
-        </article>
-        <article class="tile wide">
-          <img src="assets/photo-ferry.jpg" alt="Harbour." loading="lazy">
-          <span><strong>Nice dinner $$$</strong><em>Book it. Fish runs the bill up</em></span>
-        </article>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="section" style="padding-top:0;">
-      <div class="wrap how-grid">
-        <article class="how">
-          <h3>How to use OpenRice</h3>
-          <ul>
-            <li>Install before you fly. Filter district (TST, Jordan) + cuisine + price.</li>
-            <li>Recent photos beat star ratings. “Wait 30 min” at 13:00 is real.</li>
-            <li>Google Maps finds the door. OpenRice tells you if it’s still good.</li>
-            <li>Many sit-down places add <strong>10% service</strong>. Some also add a tea charge. Extra tip is optional. See <a href="practical.html">Help</a>.</li>
-            <li>No restaurant prices on this page. Check the menu / OpenRice.</li>
-          </ul>
-        </article>
-        <article class="how">
-          <h3>What to order first</h3>
-          <ul>
-            <li>Cha chaan teng: milk tea, toast, instant noodles, baked pork-chop rice.</li>
-            <li>Dim sum: har gow, siu mai, cheung fun, char siu bao. Go 09:00–11:00.</li>
-            <li>Street: egg waffle, fish balls, siu mei over rice. Stand, eat, move.</li>
-            <li>Water from 7-Eleven if the table only has tea.</li>
-          </ul>
-        </article>
+
+    <section class="section alt" id="dietary-cards">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Bilingual Dietary &amp; Allergy Cards (Show to Server)</h2>
+            <p>Note that many Cantonese vegetable dishes use oyster sauce or meat broth by default—showing these cards avoids misunderstandings.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="show-card">
+            <div class="zh">我食素，唔食肉、海鮮、蠔油或雞粉。</div>
+            <div class="en">Vegetarian — No meat, seafood, oyster sauce, or chicken powder</div>
+            <button class="copy-btn" type="button" data-copy="我食素，唔食肉、海鮮、蠔油或雞粉。">Copy Chinese</button>
+          </article>
+          <article class="show-card">
+            <div class="zh">我對花生同堅果嚴重過敏。</div>
+            <div class="en">Severe peanut &amp; tree nut allergy</div>
+            <button class="copy-btn" type="button" data-copy="我對花生同堅果嚴重過敏。">Copy Chinese</button>
+          </article>
+          <article class="show-card">
+            <div class="zh">我食清真（Halal），唔食豬肉同酒精。</div>
+            <div class="en">Halal diet — No pork or alcohol</div>
+            <button class="copy-btn" type="button" data-copy="我食清真，唔食豬肉同酒精。">Copy Chinese</button>
+          </article>
+        </div>
       </div>
     </section>
-    <section class="section">
-      <div class="wrap icon-row">
-        <article class="icon-card"><div class="glyph">📱</div><h3>OpenRice</h3><p>Filter TST + price. Photos beat stars.</p></article>
-        <article class="icon-card"><div class="glyph">⚠️</div><h3>Allergies</h3><p>Peanut, shrimp, sesame. Carry a Chinese card.</p></article>
-        <article class="icon-card"><div class="glyph">🕌</div><h3>Halal</h3><p>Look for the mark. Don’t assume “no pork” is halal. Kowloon Mosque area is a start — verify.</p></article>
-        <article class="icon-card"><div class="glyph">🥬</div><h3>Veg</h3><p>Look for 素. Ask: no meat, fish, or oyster sauce. Broth is often meat. Don’t trust a photo.</p></article>
-      </div>
-    </section>
-    <div class="wrap" style="padding-bottom:1.5rem;"><p class="also">Sights: <a href="attractions.html">Explore</a> · around hall: <a href="around-venue.html">See</a> · Stay: <a href="stay.html">Stay</a></p></div>
   </main>
-    <footer class="site-footer">
-    <div class="wrap footer-inner">
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
       <div>
         <strong>ConfInfoHKG</strong>
-        <p>Visitor notes for ConfInHK. Not ImmD, MTR, or Discover Hong Kong.</p>
+        <p>Practical, non-scientific visitor guide for international guests attending conferences at HKUST Jockey Club Institute for Advanced Study (IAS) in Hong Kong.</p>
       </div>
       <div>
-        <strong>Also</strong>
+        <strong>Quick Pages</strong>
         <ul>
-          <li><a href="attractions.html">Explore</a></li>
-          <li><a href="around-venue.html">See</a></li>
-          <li><a href="stay.html">Stay</a></li>
+          <li><a href="before-you-fly.html#apps">Essential HK Apps &amp; QR Codes</a></li>
+          <li><a href="arrive.html#taxi-cards">Bilingual Taxi Cards</a></li>
+          <li><a href="online.html">Wi-Fi, eSIM &amp; eduroam</a></li>
+          <li><a href="attractions.html">Explore &amp; Half-Day Trips</a></li>
+          <li><a href="conference.html">Conference &amp; Indico</a></li>
         </ul>
       </div>
-      <div class="conf-card">
-        <strong>Conference</strong>
+      <div>
+        <strong>Conference Status</strong>
         <ul>
-          <li>Name <span class="tbd">TBD</span></li>
-          <li>Dates <span class="tbd">TBD</span></li>
-          <li>Venue <span class="tbd">TBD</span> — TST or HKUST</li>
-          <li>Indico <span class="tbd">TBD</span></li>
+          <li>Venue: HKUST IAS (Lo Ka Chung Building)</li>
+          <li>Dates: <span class="tbd">TBD</span></li>
+          <li>Program &amp; Registration: <a href="conference.html">Via Indico</a></li>
+          <li>Emergency (HK): <strong>999</strong> · HKUST Security: <strong>+852 2358 8999</strong></li>
         </ul>
       </div>
     </div>
-    <div class="wrap credits">Photos: Unsplash (dim sum). 10% service is often already on the bill.</div>
+    <div class="wrap footer-meta">
+      <span>Last reviewed: November 2026 · Independent visitor guide (not an official ImmD, MTR, or HKTB portal).</span>
+      <span>Tip: Press Print on Arrive or Eat pages for clean pocket taxi &amp; dietary cards.</span>
+    </div>
   </footer>
-  <nav class="dock" aria-label="Quick">
+
+  <nav class="dock" aria-label="Quick actions">
     <a href="arrive.html">Arrive</a>
-    <a href="get-around.html">Ride</a>
-    <a href="conference.html">Conf</a>
-    <a href="eat.html" aria-current="page">Eat</a>
+    <a href="get-around.html">Transit</a>
+    <a href="before-you-fly.html#apps">Apps & QR</a>
+    <a href="arrive.html#taxi-cards">Taxi Cards</a>
   </nav>
   <script src="js/nav.js"></script>
 </body>
