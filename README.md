@@ -3,7 +3,7 @@
 Firebase Hosting repository for https://confinhkg.web.app/ (project ID: `confinhkg`), accompanying ATLAS Week 2027 at the HKUST Jockey Club Institute for Advanced Study (IAS), June 14–18, 2027.
 
 ## Repository Structure
-- `public/index.html` — Deployed static site root (add CSS, JS, and images under `public/`).
+- `public/` — Multi-page tourist guide served by Hosting: `index.html` plus arrive, stay, get-around, attractions, and the other visitor pages, with `css/`, `js/`, `assets/`, `robots.txt`, and `sitemap.xml`. Clean URLs keep live paths such as `/` and `/attractions`.
 - `firebase.json` — Firebase Hosting configuration (`public` directory, clean URLs).
 - `.firebaserc` — Default Firebase project binding (`confinhkg`).
 - `.github/workflows/firebase-hosting-merge.yml` — Auto-deploys to live Firebase Hosting on every push to `main`.

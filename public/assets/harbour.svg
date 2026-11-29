@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none" role="img" aria-labelledby="harbourTitle harbourDesc">
+  <title id="harbourTitle">Victoria Harbour sketch</title>
+  <desc id="harbourDesc">Simple line drawing of Hong Kongs harbour and Kowloon waterfront.</desc>
+  <rect width="960" height="420" fill="#ecfdf8"/>
+  <rect x="0" y="248" width="960" height="172" fill="#d1fae5"/>
+  <path d="M0 268c80-18 140-8 210 6 90 18 140-22 230-10 80 10 120 28 200 8 70-18 130-6 200 10 50 12 90 4 120-8" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#0f766e">
+    <rect x="70" y="168" width="28" height="90" rx="2"/>
+    <rect x="108" y="128" width="36" height="130" rx="2"/>
+    <rect x="152" y="150" width="22" height="108" rx="2"/>
+    <rect x="186" y="110" width="48" height="148" rx="2"/>
+    <rect x="244" y="158" width="26" height="100" rx="2"/>
+    <rect x="620" y="140" width="30" height="118" rx="2"/>
+    <rect x="658" y="88" width="42" height="170" rx="2"/>
+    <rect x="708" y="120" width="24" height="138" rx="2"/>
+    <rect x="742" y="70" width="56" height="188" rx="2"/>
+    <rect x="808" y="132" width="32" height="126" rx="2"/>
+    <rect x="848" y="108" width="22" height="150" rx="2"/>
+    <rect x="878" y="150" width="40" height="108" rx="2"/>
+  </g>
+  <g fill="#115e59" opacity="0.85">
+    <rect x="300" y="198" width="70" height="58" rx="2"/>
+    <rect x="380" y="184" width="90" height="72" rx="2"/>
+    <rect x="478" y="206" width="54" height="50" rx="2"/>
+    <rect x="540" y="190" width="48" height="66" rx="2"/>
+  </g>
+  <path d="M40 318h120M200 338h80M320 312h160M540 328h90M700 318h180" stroke="#0f766e" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+  <circle cx="430" cy="300" r="7" fill="#1d4ed8"/>
+  <text x="446" y="305" fill="#111827" font-family="DM Sans, sans-serif" font-size="18">TST waterfront</text>
+</svg>
