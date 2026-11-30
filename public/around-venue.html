@@ -50,7 +50,8 @@
       <div class="wrap subnav-inner">
         <div class="subnav-pills">
           <span>On this page:</span>
-          <a href="#wayfinding">Campus Wayfinding</a>
+          <a href="#campus-map">Schematic Campus Map</a>
+          <a href="#wayfinding">3 Arrival Options</a>
           <a href="#ias-rooms">Lecture Hall &amp; Rooms</a>
           <a href="#amenities">Coffee, ATMs &amp; Clinic</a>
         </div>
@@ -82,8 +83,63 @@
           <article class="stat-card">
             <div class="k">Campus 24h Security</div>
             <div class="v">+852 2358 8999</div>
-            <p>24-hour HKUST Security Control Centre for any urgent campus assistance.</p>
+            <p>24h Emergency Line (General Control Centre at Entrance Piazza: <strong>+852 2358 6565</strong>).</p>
           </article>
+        </div>
+
+                <div class="map-card" id="campus-map">
+          <h2>HKUST Clear Water Bay → IAS (Lo Ka Chung Building) Schematic Map</h2>
+          <p style="margin-bottom:.3rem;">Visual layout from North Gate Bus/Minibus Interchange to the IAS Lecture Theater (G001) on the upper Lee Shau Kee (LSK) Campus—or direct drop-off by taxi at the IAS Forecourt.</p>
+          <div class="map-svg-wrap">
+            <svg viewBox="0 0 860 300" role="img" aria-label="HKUST North Gate to IAS Lo Ka Chung Building campus wayfinding diagram">
+              <rect width="860" height="300" fill="#eef6f7"/>
+              <!-- Clear Water Bay coastline at right -->
+              <path d="M740,0 C715,75 755,145 725,220 C710,255 735,280 720,300 L860,300 L860,0 Z" fill="#cde7ec"/>
+              <text x="795" y="152" text-anchor="middle" font-family="Outfit, sans-serif" font-size="13" font-weight="700" fill="#0d4f5c">CLEAR WATER BAY</text>
+              <text x="795" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#0d4f5c">Sea View</text>
+
+              <!-- Clear Water Bay Road along left/bottom -->
+              <path d="M40,260 L650,260" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+              <text x="345" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569">Clear Water Bay Road → Direct Taxi Driveway to IAS Forecourt (0 min uphill walk)</text>
+              <!-- Direct Taxi Arrow -->
+              <path d="M165,252 C290,248 470,242 560,182" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-dasharray="7 5"/>
+              <polygon points="565,178 553,180 560,189" fill="#c2410c"/>
+
+              <!-- Walking / Covered Lift Path -->
+              <path d="M246,130 L274,130 M508,130 L535,130" fill="none" stroke="#0d4f5c" stroke-width="4"/>
+              <polygon points="540,130 529,124 529,136" fill="#0d4f5c"/>
+
+              <!-- Node 1: North Gate -->
+              <rect x="34" y="84" width="212" height="92" rx="12" fill="#ffffff" stroke="#0d4f5c" stroke-width="2.5"/>
+              <text x="58" y="108" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#0d4f5c">STEP 1 · ARRIVAL</text>
+              <text x="58" y="128" font-family="Outfit, sans-serif" font-size="15" font-weight="700" fill="#111827">HKUST North Gate</text>
+              <text x="58" y="147" font-family="Inter, sans-serif" font-size="12" fill="#475569">Minibus 11 / 11M</text>
+              <text x="58" y="163" font-family="Inter, sans-serif" font-size="12" fill="#475569">KMB Bus 91 / 91M · Piazza Banks</text>
+
+              <!-- Node 2: Academic Concourse & LSK Lifts -->
+              <rect x="274" y="84" width="234" height="92" rx="12" fill="#ffffff" stroke="#0d4f5c" stroke-width="2"/>
+              <text x="298" y="108" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#0d4f5c">STEP 2 · COVERED ROUTE</text>
+              <text x="298" y="128" font-family="Outfit, sans-serif" font-size="15" font-weight="700" fill="#111827">Academic Concourse</text>
+              <text x="292" y="147" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">LG1/5/7 Canteens · 7-Eleven (LG5)</text>
+              <text x="292" y="163" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">Covered Lifts &amp; Footbridge → LSK</text>
+
+              <!-- Node 3: HKUST IAS Lo Ka Chung Building -->
+              <rect x="540" y="74" width="182" height="112" rx="12" fill="#0d4f5c"/>
+              <text x="572" y="99" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#99f6e4">CONFERENCE VENUE</text>
+              <text x="572" y="120" font-family="Outfit, sans-serif" font-size="16" font-weight="800" fill="#ffffff">HKUST IAS</text>
+              <text x="572" y="138" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Lo Ka Chung Building</text>
+              <text x="572" y="156" font-family="Inter, sans-serif" font-size="11.5" fill="#e6f2f4">盧家驄薈賢樓 · G001 Hall</text>
+              <text x="572" y="173" font-family="Inter, sans-serif" font-size="11" fill="#fed7aa">★ Direct Taxi Drop-Off</text>
+
+              <!-- Walk time label -->
+              <rect x="224" y="42" width="320" height="26" rx="13" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="384" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0d4f5c">Walking from North Gate: ~12–15 min (use LSK indoor lifts)</text>
+            </svg>
+          </div>
+          <div class="map-legend">
+            <span><strong>Solid Teal Line:</strong> Pedestrian &amp; covered lift walkway from North Gate (~12–15 min)</span>
+            <span><strong>Dashed Terracotta Line:</strong> Direct taxi road access to IAS Forecourt (0 min climb)</span>
+          </div>
         </div>
 
         <div class="wayfind-box" id="wayfinding">
@@ -116,44 +172,44 @@
         </div>
         <div class="room-grid">
           <article class="room-card">
-            <span class="room-badge">200 Seats · Ground Floor</span>
-            <h3>Kaisa Group Lecture Theater (G001)</h3>
-            <p>Main plenary auditorium with dual projection, lecture capture / Zoom integration, and wireless lapel &amp; handheld microphones. Speakers should bring a USB-C to HDMI adapter if using a personal laptop.</p>
+            <span class="room-badge">200 Seats · G/F (G001) + Lobby (300)</span>
+            <h3>Kaisa Group Lecture Theater (G001) &amp; G/F Spaces</h3>
+            <p>200-seat plenary theater with single/dual projection, Visualizer document camera, Remote Video Capture (RVC) for Zoom, and 2 handheld + 2 belt-clip wireless mics (up to 10 channels). Outside G001 sits the <strong>300-capacity G/F Lobby</strong> and <strong>90-seat Open Auditorium</strong> for posters and registration.</p>
           </article>
           <article class="room-card">
-            <span class="room-badge">60 Seats Each · Flexible</span>
-            <h3>IAS Seminar Rooms (1032, 2042, 4042)</h3>
-            <p>Bright parallel-session and workshop rooms equipped with HDMI projection, glass/whiteboards for theoretical discussions, and full eduroam coverage.</p>
+            <span class="room-badge">60 Seats Each · 1/F, 2/F &amp; 4/F</span>
+            <h3>IAS Seminar Rooms 1–3 (1038, 2042, 4042)</h3>
+            <p><strong>Room 1038 (1/F)</strong> and <strong>Room 4042 (4/F)</strong> offer dual projection; <strong>Room 2042 (2/F)</strong> offers single projection. Each seats 60 with HDMI input, whiteboards, RVC + ceiling microphone for Zoom, and 2 handheld + 2 belt-clip mics.</p>
           </article>
           <article class="room-card">
-            <span class="room-badge">22 Seats · 5th Floor</span>
-            <h3>IAS Meeting Room (5007) &amp; Lounges</h3>
-            <p>Boardroom-style discussion room plus open ocean-view coffee lounges across floors for informal collaboration between talks.</p>
+            <span class="room-badge">22 Seats (5007) + Breakout Rooms</span>
+            <h3>Meeting Room (5007), Discussion Rooms &amp; Lounges</h3>
+            <p><strong>Room 5007 (5/F, 22 seats, dual projection)</strong>, <strong>3/F Meeting Room (9 seats)</strong>, <strong>2/F &amp; 4/F Discussion Rooms (6 seats each)</strong>, plus the <strong>5/F Lounge</strong> and 1/F &amp; 4/F open collaboration areas.</p>
           </article>
         </div>
 
         <div class="grid-3" id="amenities">
           <article class="card">
-            <h3>Coffee, Snacks &amp; Groceries</h3>
+            <h3>Coffee, 24h 7-Eleven &amp; Supermarket</h3>
             <ul>
-              <li><strong>IAS Lounge &amp; Café:</strong> Coffee and light refreshments outside the lecture theater.</li>
-              <li><strong>Fusion Supermarket (LG7):</strong> Groceries, fruit, umbrellas, and toiletries.</li>
-              <li><strong>7-Eleven (G/F):</strong> Octopus cash top-ups, water, SIM cards, and quick snacks.</li>
+              <li><strong>IAS Coffee Break Areas:</strong> G/F Lobby, 1/F &amp; 4/F Open Areas, and 5/F Lounge inside Lo Ka Chung Building.</li>
+              <li><strong>7-Eleven (LG5, Academic Building):</strong> Open <strong>24 hours daily</strong> (including public holidays) for Octopus cash top-ups, water, SIMs, and snacks.</li>
+              <li><strong>Fusion Supermarket (LG7, Lift 10–12):</strong> Open 08:30–23:59 (Sun–Fri) and 08:30–21:00 (Sat &amp; public holidays).</li>
             </ul>
           </article>
           <article class="card">
-            <h3>ATMs, Banking &amp; Water</h3>
+            <h3>ATMs, Water &amp; Medical Care</h3>
             <ul>
-              <li><strong>Campus ATMs:</strong> Bank of China, Hang Seng Bank, and BEA ATMs on the main academic concourse.</li>
-              <li><strong>Refillable Water:</strong> Filtered water fountains throughout IAS—bring a reusable bottle.</li>
-              <li><strong>Medical Clinic:</strong> On-campus weekday clinic; nearest 24h A&amp;E is Tseung Kwan O Hospital (~10 min by taxi).</li>
+              <li><strong>Banks &amp; ATMs:</strong> <strong>Bank of China</strong> and <strong>Hang Seng Bank</strong> at the Entrance Piazza (branches Mon–Fri 09:00–17:00 + 24h ATMs); <strong>BEA ATM</strong> at G/F near Lift 4.</li>
+              <li><strong>Refillable Water:</strong> Filtered water dispensers across IAS &amp; campus—bring a reusable bottle.</li>
+              <li><strong>Medical Care:</strong> Campus Medical Clinic (LG1, Lift 4, <code>+852 2358 6670</code>) serves HKUST cardholders (Security <code>+852 2358 8999</code> assists emergencies); external visitors use <strong>Tseung Kwan O Hospital 24h A&amp;E</strong> (No. 2 Po Ning Lane, Hang Hau, <code>+852 2208 0111</code>, ~10 min taxi).</li>
             </ul>
           </article>
           <article class="card">
             <h3>Peak Commute &amp; Weather</h3>
             <ul>
-              <li><strong>Morning/Evening Queues:</strong> Minibuses 11 and 11M queue around 08:15–09:15 and 17:30–18:30; allow 10–15 min buffer.</li>
-              <li><strong>Typhoon Signal 8 / Black Rain:</strong> Campus buses suspend; stay indoors and check organizer updates.</li>
+              <li><strong>Morning/Evening Queues:</strong> Minibuses 11 (HK$8.8) and 11M (HK$6.5) queue around 08:15–09:15 and 17:30–18:30; allow a 10–15 min buffer.</li>
+              <li><strong>Typhoon Signal 8 / Black Rain:</strong> Campus buses and sessions suspend; stay indoors and monitor <a href="practical.html">HKO MyObservatory</a> &amp; Indico announcements.</li>
             </ul>
           </article>
         </div>
