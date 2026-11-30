@@ -164,6 +164,7 @@ a:hover { color: var(--accent); }
   display: flex; align-items: baseline; justify-content: space-between;
   flex-wrap: wrap; gap: .6rem; margin-bottom: 1.4rem;
 }
+.section-head > div { flex: 1; min-width: 280px; }
 .section-head p { margin: 0; color: var(--mute); max-width: 44rem; }
 
 /* At-a-Glance Strip */
@@ -521,6 +522,78 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 }
 @media (max-width: 960px) {
   .wayfind-steps, .room-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Round 2B Panel Consultant Upgrades: Schematic SVG Campus Map, App Tiers, Reimbursement Card */
+.map-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow); margin-bottom: 1.45rem;
+}
+.map-svg-wrap {
+  margin-top: .85rem; border-radius: var(--radius-sm);
+  overflow: hidden; border: 1px solid #d1e3e6; background: #f3f8f9;
+}
+.map-svg-wrap svg { display: block; width: 100%; height: auto; }
+.map-legend {
+  display: flex; flex-wrap: wrap; gap: .9rem 1.5rem;
+  margin-top: .75rem; font-size: .83rem; color: var(--mute);
+}
+.map-legend strong { color: var(--ink); }
+
+.tier-head {
+  display: flex; align-items: center; gap: .65rem;
+  margin: 1.5rem 0 .85rem; padding-bottom: .45rem;
+  border-bottom: 2px solid var(--border);
+}
+.tier-head:first-of-type { margin-top: .4rem; }
+.tier-badge {
+  display: inline-block; white-space: nowrap; flex-shrink: 0; font-family: "Outfit", sans-serif;
+  font-size: .75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; padding: .22rem .65rem; border-radius: 999px;
+  background: var(--brand); color: #fff;
+}
+.tier-badge.alt { background: var(--accent); }
+.tier-badge.soft { background: var(--surface-soft); color: var(--brand-dark); border: 1px solid var(--border); }
+.tier-head h3 { margin: 0; font-size: 1.08rem; }
+
+
+/* Round 3 Panel Consultant Upgrades: Boutique Hospitality, Dish Grid, Curated Half-Day Itineraries */
+.dish-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .95rem; margin-top: 1rem;
+}
+.dish-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: var(--radius-sm);
+  padding: .95rem 1.05rem; box-shadow: var(--shadow);
+}
+.dish-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
+  margin-bottom: .25rem;
+}
+.dish-top strong { font-family: "Outfit", sans-serif; font-size: 1.02rem; color: var(--ink); }
+.dish-zh { font-size: 1.05rem; font-weight: 700; color: var(--brand); white-space: nowrap; }
+.dish-card p { font-size: .85rem; color: var(--mute); margin: 0; }
+
+.itin-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.05rem; margin-bottom: 1.45rem;
+}
+.itin-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-top: 3px solid var(--brand); border-radius: var(--radius);
+  padding: 1.2rem 1.3rem; box-shadow: var(--shadow);
+}
+.itin-time {
+  display: inline-block; font-size: .74rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+  background: var(--brand-soft); color: var(--brand);
+  padding: .2rem .6rem; border-radius: 999px; margin-bottom: .5rem;
+}
+@media (max-width: 960px) {
+  .dish-grid, .itin-grid { grid-template-columns: 1fr; }
 }
 
 /* Clean Print Mode for Taxi Cards & Arrival Checklists */

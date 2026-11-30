@@ -41,22 +41,83 @@
       <img class="hero-bg" src="assets/photo-hk-transit.jpg" alt="" aria-hidden="true">
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="chip">HKG Airport → Hotel or HKUST</p>
-        <h1>Airport Arrival</h1>
-        <p class="lead">Smooth, step-by-step landing at Hong Kong International Airport (Terminal 1), with direct routes to both HKUST / Tseung Kwan O and Tsim Sha Tsui.</p>
+        <p class="chip">HKG Terminal 1 → HKUST IAS, Tseung Kwan O or Tsim Sha Tsui</p>
+        <h1>Airport Arrival &amp; Taxi Cards</h1>
+        <p class="lead">Step out of Customs Hall A or B knowing exactly which ramp to take, how late trains and buses run, and which bilingual card to show your driver.</p>
         <div class="actions">
-          <a class="btn primary" href="#taxi-cards">Jump to Bilingual Taxi Cards</a>
+          <a class="btn primary" href="#taxi-cards">Bilingual Taxi Cards</a>
+          <a class="btn" href="#t1-map">T1 Exit Wayfinding Map</a>
           <a class="btn ghost" href="get-around.html">Octopus &amp; Daily Transit</a>
         </div>
       </div>
     </section>
+    <nav class="subnav-bar" aria-label="On this page">
+      <div class="wrap subnav-inner">
+        <div class="subnav-pills">
+          <span>On this page:</span>
+          <a href="#t1-map">T1 Arrivals Wayfinding</a>
+          <a href="#routes">Routes, Fares &amp; Hours</a>
+          <a href="#first-15">First 15 Min Checklist</a>
+          <a href="#taxi-cards">Bilingual Taxi Cards</a>
+        </div>
+        <a class="subnav-offline" href="confinhkg-pocket-guide.pdf" download>↓ Save Pocket PDF</a>
+      </div>
+    </nav>
 
-    <section class="section">
+    <section class="section" id="t1-map">
       <div class="wrap">
-        <div class="section-head">
+        <div class="map-card" style="margin-top:0;">
+          <h2>Exiting HKG Terminal 1 Customs (Hall A / B): Three Zero-Confusion Paths</h2>
+          <p style="margin-bottom:.35rem;">Hong Kong International Airport has a single main Arrivals Hall (Level 5). As soon as you walk through the glass doors after baggage claim:</p>
+          <div class="map-svg-wrap">
+            <svg viewBox="0 0 860 250" role="img" aria-label="HKG Terminal 1 Arrivals Hall wayfinding diagram to Taxi Station, Airport Express, and Bus Terminus">
+              <rect width="860" height="250" fill="#eef6f7"/>
+              <!-- Customs Exit Center Top -->
+              <rect x="305" y="18" width="250" height="54" rx="10" fill="#111827"/>
+              <text x="430" y="40" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#99f6e4">BAGGAGE CLAIM &amp; CUSTOMS EXIT</text>
+              <text x="430" y="58" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Arrivals Hall A / B (Level 5) · ATMs &amp; 7-Eleven</text>
+
+              <!-- 3 Arrows: Left, Center, Right -->
+              <path d="M335,72 C245,96 175,105 145,124" fill="none" stroke="#c2410c" stroke-width="3.5"/>
+              <polygon points="140,128 152,125 146,116" fill="#c2410c"/>
+
+              <path d="M430,72 L430,122" fill="none" stroke="#0d4f5c" stroke-width="4"/>
+              <polygon points="430,128 424,118 436,118" fill="#0d4f5c"/>
+
+              <path d="M525,72 C615,96 685,105 715,124" fill="none" stroke="#0d4f5c" stroke-width="3.5"/>
+              <polygon points="720,128 714,116 708,125" fill="#0d4f5c"/>
+
+              <!-- Left Box: Taxi Station -->
+              <rect x="24" y="130" width="250" height="102" rx="12" fill="#ffffff" stroke="#c2410c" stroke-width="2.5"/>
+              <text x="44" y="152" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#c2410c">LEFT RAMP · 24/7 DOOR-TO-DOOR</text>
+              <text x="44" y="172" font-family="Outfit, sans-serif" font-size="15" font-weight="800" fill="#111827">Taxi Station (Red Queue)</text>
+              <text x="44" y="191" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">Follow RED (Urban) Taxi signs</text>
+              <text x="44" y="207" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">45–60 min to HKUST IAS (~HK$350–430)</text>
+              <text x="44" y="222" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#c2410c">★ Keep printed license-plate queue slip</text>
+
+              <!-- Center Box: Airport Express -->
+              <rect x="298" y="130" width="264" height="102" rx="12" fill="#0d4f5c"/>
+              <text x="318" y="152" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#99f6e4">STRAIGHT AHEAD 50M · SAME LEVEL</text>
+              <text x="318" y="172" font-family="Outfit, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Airport Express Train (AEL)</text>
+              <text x="318" y="191" font-family="Inter, sans-serif" font-size="11.5" fill="#e6f2f4">Zero entry gates at airport — walk right on!</text>
+              <text x="318" y="207" font-family="Inter, sans-serif" font-size="11.5" fill="#e6f2f4">Kowloon 22m (HK$105) · HK Island 24m ($120)</text>
+              <text x="318" y="222" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#fed7aa">Runs 05:54 – 00:48 daily (every ~10 min)</text>
+
+              <!-- Right Box: Bus Terminus -->
+              <rect x="586" y="130" width="250" height="102" rx="12" fill="#ffffff" stroke="#0d4f5c" stroke-width="2.5"/>
+              <text x="606" y="152" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#0d4f5c">RIGHT RAMP · GTC BUS TERMINUS</text>
+              <text x="606" y="172" font-family="Outfit, sans-serif" font-size="15" font-weight="800" fill="#111827">Cityflyer Buses A29 &amp; A21</text>
+              <text x="606" y="191" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">A29 → Hang Hau / Po Lam (HK$44 exact)</text>
+              <text x="606" y="207" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">A21 → Jordan / TST Nathan Rd (HK$34.6)</text>
+              <text x="606" y="222" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0d4f5c">Tap Visa/MC or Octopus · 05:30–00:10</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="section-head" id="routes" style="margin-top:1.5rem;">
           <div>
-            <h2>Best Routes from HKG Airport</h2>
-            <p>Choose based on where you are staying. All times are typical off-peak estimates; allow extra time during weekday rush hours (08:00–09:30, 17:30–19:30).</p>
+            <h2>Best Routes from HKG Airport (Fares, Hours &amp; Boarding)</h2>
+            <p>Choose based on your hotel district and arrival time. Allow +15–20 min during weekday rush hours (08:00–09:30, 17:30–19:30).</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -64,47 +125,47 @@
             <thead>
               <tr>
                 <th>Destination</th>
-                <th>Best Option</th>
-                <th>Typical Time</th>
-                <th>Approx. Fare</th>
-                <th>Notes</th>
+                <th>Recommended Mode</th>
+                <th>Time &amp; Exact Fare</th>
+                <th>Operating Hours &amp; Frequency</th>
+                <th>Exact Boarding &amp; Transfer Tips</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>HKUST IAS / Clear Water Bay</td>
+                <td><strong>HKUST IAS / Clear Water Bay</strong><br><span class="room-badge" style="margin-top:.25rem;">Zero-Transfer Door-to-Door</span></td>
                 <td><strong>Red (Urban) Taxi</strong> or Uber</td>
-                <td>45–60 min</td>
-                <td>~HK$350–430 (incl. tolls)</td>
-                <td>Easiest with luggage; ask for <em>HKUST IAS (Lo Ka Chung Building)</em> or North Gate.</td>
+                <td><strong>45–60 min</strong><br>~HK$350–430 (incl. tolls)</td>
+                <td><strong>24 Hours</strong><br>Immediate queue</td>
+                <td>Take <strong>Left Ramp → Red (Urban) Taxi queue</strong>. Flagfall HK$29 (first 2 km) + HK$6/trunk bag + Lantau Link/tunnel tolls. Show our <a href="#taxi-cards">IAS Lo Ka Chung Building taxi card</a>.</td>
               </tr>
               <tr>
-                <td>Tseung Kwan O / Hang Hau Hotels</td>
-                <td><strong>Cityflyer Bus A29</strong></td>
-                <td>65–75 min</td>
-                <td>~HK$44</td>
-                <td>Direct from Airport Ground Transportation Centre (GTC) to Hang Hau / TKO; contactless card or Octopus accepted.</td>
+                <td><strong>Tseung Kwan O / Hang Hau</strong><br><span class="room-badge" style="margin-top:.25rem;">Best Value for HKUST</span></td>
+                <td><strong>Cityflyer Bus A29</strong> (or A29P / E22A)</td>
+                <td><strong>65–75 min</strong><br><strong>HK$44</strong> (exact)</td>
+                <td><strong>05:30 – 00:10</strong><br>Every 20–30 min<br><em>(Night: N29 / NA29)</em></td>
+                <td>Take <strong>Right Ramp → GTC Bus Terminus</strong>. Tap contactless Visa/MC or Octopus when boarding. Alight at <strong>Nan Fung Plaza (Hang Hau MTR)</strong> for Minibus 11M (HK$6.5) to HKUST, or ride 1 MTR stop / short taxi to Crowne Plaza &amp; Holiday Inn Express TKO.</td>
               </tr>
               <tr>
-                <td>Tsim Sha Tsui / Kowloon</td>
-                <td><strong>Airport Express</strong> → Kowloon</td>
-                <td>22 min + 10 min taxi</td>
-                <td>HK$105 (Octopus)</td>
-                <td>Fastest rail link into urban Kowloon; short taxi ride from Kowloon Station to TST hotels.</td>
+                <td><strong>Tsim Sha Tsui / Kowloon</strong><br><span class="room-badge" style="margin-top:.25rem;">Fastest Rail + Taxi</span></td>
+                <td><strong>Airport Express</strong> → Kowloon Station</td>
+                <td><strong>22 min</strong> train + 10 min taxi<br><strong>HK$105</strong> (Octopus)</td>
+                <td><strong>05:54 – 00:48</strong><br>Every ~10 min</td>
+                <td>Walk <strong>Straight Ahead 50m</strong> onto the train (no entry gate at airport; tap Octopus/card when exiting Kowloon Station), then take a 10-min taxi or MTR to your TST hotel.</td>
               </tr>
               <tr>
-                <td>Tsim Sha Tsui (Budget)</td>
+                <td><strong>Tsim Sha Tsui / Jordan</strong><br><span class="room-badge" style="margin-top:.25rem;">Direct Budget Bus</span></td>
                 <td><strong>Cityflyer Bus A21</strong></td>
-                <td>55–70 min</td>
-                <td>~HK$34.6</td>
-                <td>Stops directly along Nathan Road in Jordan and Tsim Sha Tsui.</td>
+                <td><strong>55–70 min</strong><br><strong>HK$34.6</strong> (exact)</td>
+                <td><strong>05:30 – 00:00</strong><br>Every 10–20 min<br><em>(Night: N21 / NA20)</em></td>
+                <td>Take <strong>Right Ramp → GTC Bus Terminus</strong>. Drops directly along Nathan Road in Sham Shui Po, Mong Kok, Jordan, and Tsim Sha Tsui. Free luggage racks &amp; Wi-Fi onboard.</td>
               </tr>
               <tr>
-                <td>Hong Kong Island (Central / Wan Chai)</td>
-                <td><strong>Airport Express</strong> → Hong Kong</td>
-                <td>24 min</td>
-                <td>HK$120 (Octopus)</td>
-                <td>Direct to Central; connect to Island Line MTR or short taxi.</td>
+                <td><strong>Hong Kong Island (Central / Wan Chai)</strong><br><span class="room-badge" style="margin-top:.25rem;">24 Min Non-Stop</span></td>
+                <td><strong>Airport Express</strong> → Hong Kong Station</td>
+                <td><strong>24 min</strong><br><strong>HK$120</strong> (Octopus)</td>
+                <td><strong>05:54 – 00:48</strong><br>Every ~10 min</td>
+                <td>Walk <strong>Straight Ahead 50m</strong> onto the train. Hong Kong Station connects indoors to Central MTR Station (Island Line) and has a covered taxi rank.</td>
               </tr>
             </tbody>
           </table>
@@ -112,7 +173,7 @@
       </div>
     </section>
 
-    <section class="section alt">
+    <section class="section alt" id="first-15">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -122,19 +183,19 @@
         <div class="grid-4">
           <article class="card">
             <h3>1. Free Airport Wi-Fi</h3>
-            <p>Connect to <code>#HKAirport Free WiFi</code>. If the sign-in screen doesn't pop up, open <code>http://neverssl.com</code>.</p>
+            <p>Connect to <code>#HKAirport Free WiFi</code>. If the captive login screen does not open automatically, browse to <code>http://neverssl.com</code>.</p>
           </article>
           <article class="card">
-            <h3>2. Octopus Card</h3>
-            <p>Buy a refundable <strong>On-Loan Octopus</strong> (HK$50 deposit + HK$150 value) at the Airport Express Customer Service Centre, or top up a HK$39 Sold card at 7-Eleven.</p>
+            <h3>2. Octopus or Contactless</h3>
+            <p>Tap foreign <strong>contactless Visa/Mastercard</strong> directly on Airport Express &amp; buses, or buy a refundable <strong>On-Loan Octopus</strong> (HK$50 deposit + HK$150 value) at the Airport Express Customer Service Centre.</p>
           </article>
           <article class="card">
             <h3>3. Cash &amp; Small Notes</h3>
-            <p>Withdraw HK$500–800 at airport ATMs. Break HK$500/HK$1,000 notes at 7-Eleven—many taxis cannot change large bills.</p>
+            <p>Withdraw <strong>HK$400–600</strong> at airport bank ATMs (HSBC, Hang Seng, BOC). Buy water at 7-Eleven to break HK$500/HK$1,000 notes—taxis rarely change large bills.</p>
           </article>
-          <article class="card">
-            <h3>4. Taxi Station Note</h3>
-            <p>Follow signs to <strong>Urban (Red) Taxis</strong> for HKUST, TKO, Kowloon, and HK Island. Remember: <em>Tsim Sha Tsui</em> and <em>East Tsim Sha Tsui</em> are separate MTR stations.</p>
+          <article class="card warn">
+            <h3>4. Official Taxi Queue Slip</h3>
+            <p>Only board taxis at the official <strong>Left Ramp Taxi Station</strong> (never follow touts in the terminal). Keep the attendant's printed <strong>license-plate &amp; fare chart slip</strong>, and ensure the meter starts at <strong>HK$29</strong>.</p>
           </article>
         </div>
       </div>
@@ -152,13 +213,13 @@
           <article class="show-card">
             <div class="zh">香港科技大學高等研究院<br>盧家驄薈賢樓（清水灣道）</div>
             <div class="en">HKUST Jockey Club Institute for Advanced Study (IAS) · Lo Ka Chung Building</div>
-            <p class="hint">Main conference venue on Lee Shau Kee Campus (Clear Water Bay Road).</p>
+            <p class="hint">Main conference venue on upper Lee Shau Kee Campus (taxis can drive directly to the IAS building forecourt).</p>
             <button class="copy-btn" type="button" data-copy="香港科技大學高等研究院 盧家驄薈賢樓（清水灣道）">Copy Chinese Address</button>
           </article>
           <article class="show-card">
             <div class="zh">香港科技大學北閘（清水灣道）</div>
             <div class="en">HKUST North Gate (Clear Water Bay Road)</div>
-            <p class="hint">Main campus entrance and bus/minibus interchange.</p>
+            <p class="hint">Main campus entrance, Security Control Centre (+852 2358 6565), and bus/minibus interchange.</p>
             <button class="copy-btn" type="button" data-copy="香港科技大學北閘（清水灣道）">Copy Chinese Address</button>
           </article>
           <article class="show-card">
@@ -170,7 +231,7 @@
           <article class="show-card">
             <div class="zh">唔該要單（收據）</div>
             <div class="en">"Receipt, please" (for university reimbursement)</div>
-            <p class="hint">Pronounced roughly <em>m-goi yiu daan</em>. Ask before paying so the driver prints the meter receipt.</p>
+            <p class="hint">Pronounced roughly <em>m-goi yiu daan</em>. Ask before paying so the driver prints the official meter receipt.</p>
             <button class="copy-btn" type="button" data-copy="唔該要單">Copy Phrase</button>
           </article>
         </div>
