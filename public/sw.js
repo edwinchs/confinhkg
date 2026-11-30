@@ -1,4 +1,4 @@
-const CACHE = 'confinhkg-v2-r2';
+const CACHE = 'confinhkg-v2-r3';
 const ASSETS = [
   './',
   './before-you-fly',
@@ -17,6 +17,12 @@ const ASSETS = [
   './js/nav.js'
 ];
 
+function cleanPath(pathname) {
+  if (pathname === '/index.html' || pathname === '/index') return '/';
+  if (pathname.endsWith('.html')) return pathname.replace(/\.html$/, '') || '/';
+  return pathname;
+}
+
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -32,14 +38,18 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith((async () => {
+    const url = new URL(e.request.url);
+    if (url.origin === self.location.origin) {
+      const cleaned = cleanPath(url.pathname);
+      if (cleaned !== url.pathname) {
+        const cleanUrl = url.origin + cleaned + url.search;
+        const cleanCached = await caches.match(cleanUrl);
+        if (cleanCached) return cleanCached;
+        return fetch(cleanUrl, { redirect: 'follow' });
+      }
+    }
     const cached = await caches.match(e.request);
     if (cached) return cached;
-    const url = new URL(e.request.url);
-    if (url.pathname.endsWith('.html')) {
-      const cleanPath = url.pathname.replace(/\.html$/, '') || '/';
-      const cleanCached = await caches.match(url.origin + cleanPath + url.search);
-      if (cleanCached) return cleanCached;
-    }
     return fetch(new Request(e.request, { redirect: 'follow' }));
   })());
 });

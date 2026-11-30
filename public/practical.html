@@ -15,22 +15,25 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">HK</span>
         <span><strong>ConfInfoHKG</strong><em>HKUST IAS · FP 2027 (Jan 18–22, 2027)</em></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="before-you-fly.html">Prepare</a></li>
-          <li><a href="arrive.html">Arrive</a></li>
-          <li><a href="get-around.html">Transit</a></li>
-          <li><a href="currency.html">Currency</a></li>
-          <li><a href="stay.html">Stay</a></li>
-          <li><a href="around-venue.html">Campus</a></li>
-          <li><a href="eat.html">Eat</a></li>
-          <li><a href="practical.html" aria-current="page">Practical</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/before-you-fly">Prepare</a></li>
+          <li><a href="/arrive">Arrive</a></li>
+          <li><a href="/get-around">Transit</a></li>
+          <li><a href="/currency">Currency</a></li>
+          <li><a href="/stay">Stay</a></li>
+          <li><a href="/around-venue">Campus</a></li>
+          <li><a href="/eat">Eat</a></li>
+          <li><a href="/attractions">Explore</a></li>
+          <li><a href="/online">Wi-Fi</a></li>
+          <li><a href="/practical" aria-current="page">Practical</a></li>
+          <li><a href="/conference">FP 2027</a></li>
         </ul>
       </nav>
     </div>
@@ -46,15 +49,28 @@
         <p class="lead">Emergency numbers near HKUST, typhoon and rainstorm rules, currency basics, and the few local regulations with strict fines.</p>
       </div>
     </section>
+    <nav class="subnav-bar" aria-label="On this page">
+      <div class="wrap subnav-inner">
+        <div class="subnav-pills">
+          <span>On this page:</span>
+          <a href="#emergency">999 &amp; Hospital</a>
+          <a href="#emergency-cards">Emergency Taxi Cards</a>
+          <a href="#weather-rules">Typhoon &amp; Local Rules</a>
+          <a href="#practical-qr">Weather &amp; Transit QR</a>
+        </div>
+        <a class="subnav-offline" href="confinhkg-pocket-guide.pdf" download>↓ Save Pocket PDF</a>
+      </div>
+    </nav>
 
-    <section class="section">
+    <section class="section" id="emergency">
       <div class="wrap">
+        <div class="section-head"><div><h2>24-Hour Emergency Contacts, Hospital &amp; Weather Rules</h2><p>Direct emergency numbers, bilingual hospital and campus security taxi cards, and Hong Kong Observatory alerts.</p></div></div>
         <div class="stat-strip">
           <article class="stat-card"><div class="k">Emergency (Police / Ambulance / Fire)</div><div class="v">999</div><p>Free 24/7 English, Cantonese &amp; Mandarin operators. Local country code: <code>+852</code>.</p></article>
           <article class="stat-card"><div class="k">Nearest 24h A&amp;E Hospital to HKUST</div><div class="v">Tseung Kwan O Hospital</div><p>No. 2 Po Ning Lane, Hang Hau · Tel: <strong>+852 2208 0111</strong> (~10 min taxi from HKUST; <a href="https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=101326" target="_blank" rel="noopener noreferrer">HA TKOH</a>).</p></article>
           <article class="stat-card"><div class="k">HKUST 24h Security Control Centre</div><div class="v">+852 2358 8999</div><p>24h Emergency Line · General Control Centre (Entrance Piazza): <strong>+852 2358 6565</strong> (<a href="https://hseo.hkust.edu.hk/sm_03" target="_blank" rel="noopener noreferrer">HKUST HSEO</a>).</p></article>
         </div>
-        <div class="grid-2" style="margin-bottom:1.15rem;">
+        <div class="grid-2" id="emergency-cards" style="margin-bottom:1.15rem;">
           <article class="show-card">
             <div class="zh">將軍澳醫院急症室（坑口寶寧里2號）</div>
             <div class="en">Tseung Kwan O Hospital · 24h Accident &amp; Emergency (No. 2 Po Ning Lane, Hang Hau · +852 2208 0111)</div>
@@ -67,7 +83,7 @@
           </article>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-2" id="weather-rules">
           <article class="card">
             <h3>Typhoons &amp; Heavy Rain (Signal 8 / Black Rain)</h3>
             <p>Hong Kong uses clear, official weather alerts from the Hong Kong Observatory:</p>
@@ -81,13 +97,13 @@
             <ul>
               <li><strong>HKD Peg:</strong> Linked to USD at 7.75–7.85 HKD per US$1 (<a href="https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/" target="_blank" rel="noopener noreferrer">HKMA LERS</a>).</li>
               <li><strong>Tap Water:</strong> Safe at the source, though locals boil/filter it—use campus filtered water dispensers or bottled water.</li>
-              <li><strong>Strict Fines (2026 Rules):</strong> HK$3,000 fixed penalty for littering, smoking in non-smoking areas, or <strong>smoking while queuing</strong>; e-cigarette/vape import and public possession are banned.</li>
-              <li><strong>Departure Tax (APDT):</strong> HK$200 (included in air tickets since 1 Oct 2025). Same-/next-calendar-day transit passengers can claim a refund within 28 days via <a href="https://www.cad.gov.hk/english/departure_tax.html" target="_blank" rel="noopener noreferrer">CAD / APDTRefund.hk</a>.</li>
+              <li><strong>Strict Fines (2026):</strong> HK$3,000 penalty for littering, illegal smoking, or <strong>smoking while queuing</strong>; vape import &amp; public possession are banned.</li>
+              <li><strong>Departure Tax (APDT):</strong> HK$200 (in air tickets). Same-/next-day transit passengers can claim a 28-day refund at <a href="https://www.cad.gov.hk/english/departure_tax.html" target="_blank" rel="noopener noreferrer">CAD / APDTRefund.hk</a>.</li>
             </ul>
           </article>
         </div>
 
-        <div style="margin-top:1.15rem;">
+        <div style="margin-top:1.15rem;" id="practical-qr">
           <div class="qr-grid">
         <article class="qr-card">
           <div>
@@ -126,11 +142,11 @@
       <div>
         <strong>Quick Pages</strong>
         <ul>
-          <li><a href="before-you-fly.html#apps">Essential HK Apps &amp; QR Codes</a></li>
-          <li><a href="arrive.html#taxi-cards">Bilingual Taxi Cards</a></li>
-          <li><a href="online.html">Wi-Fi, eSIM &amp; eduroam</a></li>
-          <li><a href="attractions.html">Explore &amp; Half-Day Trips</a></li>
-          <li><a href="conference.html">Conference &amp; Indico</a></li>
+          <li><a href="/before-you-fly#apps">Essential HK Apps &amp; QR Codes</a></li>
+          <li><a href="/arrive#taxi-cards">Bilingual Taxi Cards</a></li>
+          <li><a href="/online">Wi-Fi, eSIM &amp; eduroam</a></li>
+          <li><a href="/attractions">Explore &amp; Half-Day Trips</a></li>
+          <li><a href="/conference">Conference &amp; Indico</a></li>
         </ul>
       </div>
       <div>
@@ -139,7 +155,7 @@
           <li>Venue: HKUST IAS (Lo Ka Chung Building)</li>
           <li>Event: <strong>IAS Program on Fundamental Physics (FP 2027)</strong></li>
           <li>Dates: <span class="tbd">Jan 18–22, 2027</span></li>
-          <li>Program &amp; Registration: <a href="conference.html">Via Indico</a></li>
+          <li>Program &amp; Registration: <a href="/conference">Via Indico</a></li>
           <li>Emergency (HK): <strong>999</strong></li>
           <li>HKUST 24h Security: <strong>+852 2358 8999</strong></li>
         </ul>
@@ -147,15 +163,15 @@
     </div>
     <div class="wrap footer-meta">
       <span>Last reviewed: November 2026 · Independent visitor guide (not an official ImmD, MTR, or HKTB portal).</span>
-      <span>Offline access: <a href="confinhkg-pocket-guide.pdf" download>Download Pocket PDF</a> · <a href="confinhkg-offline.html" download>Save All-in-One HTML</a></span>
+      <span>Offline access: <a href="confinhkg-pocket-guide.pdf" download>Download Pocket PDF</a> · <a href="/confinhkg-offline" download>Save All-in-One HTML</a></span>
     </div>
   </footer>
 
   <nav class="dock" aria-label="Quick actions">
-    <a href="arrive.html">Arrive</a>
-    <a href="get-around.html">Transit</a>
-    <a href="before-you-fly.html#apps">Apps & QR</a>
-    <a href="arrive.html#taxi-cards">Taxi Cards</a>
+    <a href="/arrive">Arrive</a>
+    <a href="/get-around">Transit</a>
+    <a href="/before-you-fly#apps">Apps & QR</a>
+    <a href="/arrive#taxi-cards">Taxi Cards</a>
   </nav>
   <script src="js/nav.js"></script>
 </body>

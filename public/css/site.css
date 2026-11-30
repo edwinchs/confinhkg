@@ -324,7 +324,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 }
 .dock a:hover, .dock a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .grid-4, .grid-5, .qr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-strip, .grid-3, .footer-grid { grid-template-columns: 1fr; }
   .nav-toggle { display: inline-block; }
@@ -342,6 +342,8 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   .dock { display: grid; }
   body { padding-bottom: 4.5rem; }
   .subnav-inner { flex-direction: column; align-items: flex-start; gap: .45rem; }
+  .feature-split .copy { padding: 1.1rem 1.15rem; }
+  .wrap { width: calc(100% - 1.5rem); }
   table.clean-table, table.clean-table tbody, table.clean-table tr, table.clean-table td { display: block; width: 100%; }
   table.clean-table thead { display: none; }
   table.clean-table tr { padding: .75rem .9rem; border-bottom: 2px solid var(--border); }
@@ -378,7 +380,8 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   margin-bottom: 1.5rem;
 }
 .feature-split img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
-.feature-split .copy { padding: 1.5rem 1.6rem; }
+.feature-split > * { min-width: 0; }
+.feature-split .copy { padding: 1.5rem 1.6rem; overflow-wrap: break-word; }
 .feature-split .copy h2 { margin-bottom: .5rem; }
 
 /* Currency Peg Range Visual */
@@ -404,7 +407,8 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   background: #fff; border: 4px solid var(--accent);
 }
 @media (max-width: 860px) {
-  .feature-split { grid-template-columns: 1fr; }
+  .feature-split { display: block; }
+  .feature-split img { height: 220px; min-height: 0; }
 }
 
 
@@ -457,7 +461,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   border-radius: var(--radius); padding: 1.05rem 1.2rem; font-size: .86rem; color: rgba(255, 255, 255, .9);
 }
 .offline-meta strong { color: #fff; display: block; margin-bottom: .35rem; }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .hero-grid, .offline-grid { grid-template-columns: 1fr; }
 }
 
@@ -507,7 +511,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   font-size: .74rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: .05em; color: var(--brand); margin-bottom: .2rem;
 }
-.wayfind-step strong {
+.wayfind-step > strong {
   font-family: "Outfit", sans-serif; font-size: 1.04rem;
   display: block; color: var(--ink); margin-bottom: .25rem;
 }
@@ -603,12 +607,146 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   .dish-grid, .itin-grid { grid-template-columns: 1fr; }
 }
 
-/* Clean Print Mode for Taxi Cards & Arrival Checklists */
+
+/* Cycle 8 Visual Rhythm, HKUST Architectural Framing & Anti-Boring Polish */
+.hero {
+  border-bottom: 2px solid rgba(204, 153, 0, .55);
+}
+.hero h1 { font-weight: 800; letter-spacing: -0.025em; }
+.stat-card {
+  border-top: 3px solid var(--brand);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.stat-card:nth-child(3) { border-top-color: var(--accent); }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 18px rgba(0, 51, 102, .09); }
+.card, .step-card, .qr-card, .itin-card {
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.step-card:hover, .qr-card:hover, .itin-card:hover {
+  transform: translateY(-2px);
+  border-color: #93b4d4;
+  box-shadow: 0 4px 18px rgba(0, 51, 102, .08);
+}
+table.clean-table {
+  border-top: 3px solid var(--brand);
+  box-shadow: var(--shadow);
+}
+table.clean-table th {
+  color: var(--brand-dark);
+  background: #edf2f7;
+  font-weight: 700;
+}
+table.clean-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.clean-table tbody tr:hover { background: var(--brand-soft); }
+.copy-btn {
+  background: var(--brand-soft);
+  border: 1.5px solid #bfd5eb;
+  color: var(--brand-dark);
+  padding: .38rem .85rem;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.copy-btn:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.show-card {
+  border-left: 5px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.nav-toggle {
+  line-height: 1.2;
+  padding: .42rem .9rem;
+  border-color: #cbd5e1;
+}
+@media (max-width: 1180px) {
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+
+/* Cycle 9 Mobile Jet-Lag Ergonomics, >=44px Tap Targets & Data-Labeled Mobile Cards */
+.copy-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; line-height: 1.25;
+  padding: .5rem 1.05rem; font-size: .84rem;
+}
+.nav-toggle {
+  min-height: 44px; padding: .48rem 1rem;
+}
+.dock a {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: .45rem .3rem;
+}
+.subnav-pills a {
+  display: inline-flex; align-items: center;
+  min-height: 38px; padding: .35rem .82rem;
+}
+.subnav-offline {
+  display: inline-flex; align-items: center; min-height: 38px;
+}
+.qr-card .actions {
+  margin-top: .45rem;
+}
+@media (max-width: 680px) {
+  .chip {
+    border-radius: 14px; line-height: 1.4; padding: .38rem .75rem;
+  }
+  .tier-head {
+    flex-direction: column; align-items: flex-start; gap: .38rem;
+  }
+  .subnav-pills a, .subnav-offline {
+    min-height: 44px; padding: .42rem .88rem;
+  }
+  table.clean-table td[data-label]:not(:first-child)::before {
+    content: attr(data-label) ": ";
+    font-weight: 700; color: var(--brand);
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;
+    margin-right: .35rem;
+  }
+}
+
+/* Clean Print Mode for Taxi Cards, Tables & Arrival Checklists */
 @media print {
-  .site-header, .dock, .actions, .copy-btn, .hero-bg, .hero-scrim { display: none !important; }
-  body { background: #fff; color: #000; padding: 0; font-size: 11pt; }
-  .hero { background: #fff !important; color: #000 !important; padding: 0 0 1rem !important; border-bottom: 2px solid #000; }
-  .hero h1, .hero .lead { color: #000 !important; }
-  .card, .show-card, .qr-card { box-shadow: none !important; break-inside: avoid; }
-  .site-footer { display: none; }
+  @page { size: A4; margin: 11mm; }
+  .site-header, .dock, .subnav-bar, .actions, .copy-btn, .btn, .hero-bg, .hero-scrim, .site-footer, .skip { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 9.2pt !important; line-height: 1.38 !important; }
+  .wrap { width: 100% !important; max-width: none !important; }
+  .hero, .hero.compact {
+    background: #fff !important; color: #000 !important;
+    padding: 0 0 7pt !important; border-bottom: 2px solid #003366 !important; margin-bottom: 8pt !important;
+  }
+  .hero h1 { color: #003366 !important; font-size: 17pt !important; margin: 0 0 3pt !important; }
+  .hero .lead { color: #334155 !important; font-size: 9.5pt !important; margin: 0 !important; }
+  .chip {
+    color: #003366 !important; background: #eaf1f8 !important;
+    border: 1px solid #003366 !important; padding: 2pt 6pt !important;
+    font-size: 7.8pt !important; margin-bottom: 4pt !important;
+  }
+  .chip .tbd { color: #996600 !important; background: transparent !important; padding: 0 !important; }
+  .section { padding: 7pt 0 !important; background: #fff !important; border: none !important; }
+  .section-head { margin-bottom: 6pt !important; }
+  h2 { font-size: 12.5pt !important; color: #002244 !important; margin: 0 0 3pt !important; break-after: avoid; }
+  h3 { font-size: 10pt !important; margin: 0 0 2pt !important; break-after: avoid; }
+  .grid-2, .grid-3, .grid-4, .grid-5, .dish-grid, .itin-grid, .qr-grid, .stat-strip, .feature-split, .wayfind-steps {
+    display: block !important;
+  }
+  .card, .show-card, .qr-card, .stat-card, .dish-card, .itin-card, .step-card, .wayfind-box, .map-card, .wayfind-step {
+    break-inside: avoid; page-break-inside: avoid; box-shadow: none !important;
+    margin-bottom: 6pt !important; padding: 6pt 8pt !important;
+  }
+  .show-card { border: 1.5pt solid #003366 !important; border-left: 4.5pt solid #996600 !important; }
+  .show-card .zh { font-size: 12.5pt !important; color: #000 !important; }
+  .show-card .en { font-size: 8.8pt !important; color: #003366 !important; }
+  .feature-split img, .photo-tile .thumb { display: none !important; }
+  .table-wrap { overflow: visible !important; }
+  table.clean-table {
+    font-size: 7.8pt !important; width: 100% !important;
+    table-layout: fixed !important; box-shadow: none !important;
+  }
+  table.clean-table th, table.clean-table td {
+    padding: 3.5pt 4.5pt !important; white-space: normal !important;
+    word-break: break-word !important; overflow-wrap: anywhere !important;
+  }
+  table.clean-table td:first-child { white-space: normal !important; width: 18% !important; }
+  table.clean-table tr { break-inside: avoid; page-break-inside: avoid; }
 }

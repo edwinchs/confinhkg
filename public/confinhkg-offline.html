@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ConfInfoHKG — All-in-One Offline Pocket Guide (HKUST IAS)</title>
+<title>ConfInfoHKG — All-in-One Offline Pocket Guide (HKUST IAS · FP 2027)</title>
 <style>
 /* ConfInfoHKG v2 · Editorial Academic-Hospitality Design System */
 :root {
@@ -331,7 +331,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 }
 .dock a:hover, .dock a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .grid-4, .grid-5, .qr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-strip, .grid-3, .footer-grid { grid-template-columns: 1fr; }
   .nav-toggle { display: inline-block; }
@@ -349,6 +349,8 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   .dock { display: grid; }
   body { padding-bottom: 4.5rem; }
   .subnav-inner { flex-direction: column; align-items: flex-start; gap: .45rem; }
+  .feature-split .copy { padding: 1.1rem 1.15rem; }
+  .wrap { width: calc(100% - 1.5rem); }
   table.clean-table, table.clean-table tbody, table.clean-table tr, table.clean-table td { display: block; width: 100%; }
   table.clean-table thead { display: none; }
   table.clean-table tr { padding: .75rem .9rem; border-bottom: 2px solid var(--border); }
@@ -385,7 +387,8 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   margin-bottom: 1.5rem;
 }
 .feature-split img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
-.feature-split .copy { padding: 1.5rem 1.6rem; }
+.feature-split > * { min-width: 0; }
+.feature-split .copy { padding: 1.5rem 1.6rem; overflow-wrap: break-word; }
 .feature-split .copy h2 { margin-bottom: .5rem; }
 
 /* Currency Peg Range Visual */
@@ -411,7 +414,8 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   background: #fff; border: 4px solid var(--accent);
 }
 @media (max-width: 860px) {
-  .feature-split { grid-template-columns: 1fr; }
+  .feature-split { display: block; }
+  .feature-split img { height: 220px; min-height: 0; }
 }
 
 
@@ -464,7 +468,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   border-radius: var(--radius); padding: 1.05rem 1.2rem; font-size: .86rem; color: rgba(255, 255, 255, .9);
 }
 .offline-meta strong { color: #fff; display: block; margin-bottom: .35rem; }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .hero-grid, .offline-grid { grid-template-columns: 1fr; }
 }
 
@@ -514,7 +518,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   font-size: .74rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: .05em; color: var(--brand); margin-bottom: .2rem;
 }
-.wayfind-step strong {
+.wayfind-step > strong {
   font-family: "Outfit", sans-serif; font-size: 1.04rem;
   display: block; color: var(--ink); margin-bottom: .25rem;
 }
@@ -610,139 +614,334 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   .dish-grid, .itin-grid { grid-template-columns: 1fr; }
 }
 
-/* Clean Print Mode for Taxi Cards & Arrival Checklists */
+
+/* Cycle 8 Visual Rhythm, HKUST Architectural Framing & Anti-Boring Polish */
+.hero {
+  border-bottom: 2px solid rgba(204, 153, 0, .55);
+}
+.hero h1 { font-weight: 800; letter-spacing: -0.025em; }
+.stat-card {
+  border-top: 3px solid var(--brand);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.stat-card:nth-child(3) { border-top-color: var(--accent); }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 18px rgba(0, 51, 102, .09); }
+.card, .step-card, .qr-card, .itin-card {
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.step-card:hover, .qr-card:hover, .itin-card:hover {
+  transform: translateY(-2px);
+  border-color: #93b4d4;
+  box-shadow: 0 4px 18px rgba(0, 51, 102, .08);
+}
+table.clean-table {
+  border-top: 3px solid var(--brand);
+  box-shadow: var(--shadow);
+}
+table.clean-table th {
+  color: var(--brand-dark);
+  background: #edf2f7;
+  font-weight: 700;
+}
+table.clean-table tbody tr:nth-child(even) { background: #f8fafc; }
+table.clean-table tbody tr:hover { background: var(--brand-soft); }
+.copy-btn {
+  background: var(--brand-soft);
+  border: 1.5px solid #bfd5eb;
+  color: var(--brand-dark);
+  padding: .38rem .85rem;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.copy-btn:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.show-card {
+  border-left: 5px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.nav-toggle {
+  line-height: 1.2;
+  padding: .42rem .9rem;
+  border-color: #cbd5e1;
+}
+@media (max-width: 1180px) {
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+
+/* Cycle 9 Mobile Jet-Lag Ergonomics, >=44px Tap Targets & Data-Labeled Mobile Cards */
+.copy-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; line-height: 1.25;
+  padding: .5rem 1.05rem; font-size: .84rem;
+}
+.nav-toggle {
+  min-height: 44px; padding: .48rem 1rem;
+}
+.dock a {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: .45rem .3rem;
+}
+.subnav-pills a {
+  display: inline-flex; align-items: center;
+  min-height: 38px; padding: .35rem .82rem;
+}
+.subnav-offline {
+  display: inline-flex; align-items: center; min-height: 38px;
+}
+.qr-card .actions {
+  margin-top: .45rem;
+}
+@media (max-width: 680px) {
+  .chip {
+    border-radius: 14px; line-height: 1.4; padding: .38rem .75rem;
+  }
+  .tier-head {
+    flex-direction: column; align-items: flex-start; gap: .38rem;
+  }
+  .subnav-pills a, .subnav-offline {
+    min-height: 44px; padding: .42rem .88rem;
+  }
+  table.clean-table td[data-label]:not(:first-child)::before {
+    content: attr(data-label) ": ";
+    font-weight: 700; color: var(--brand);
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;
+    margin-right: .35rem;
+  }
+}
+
+/* Clean Print Mode for Taxi Cards, Tables & Arrival Checklists */
 @media print {
-  .site-header, .dock, .actions, .copy-btn, .hero-bg, .hero-scrim { display: none !important; }
-  body { background: #fff; color: #000; padding: 0; font-size: 11pt; }
-  .hero { background: #fff !important; color: #000 !important; padding: 0 0 1rem !important; border-bottom: 2px solid #000; }
-  .hero h1, .hero .lead { color: #000 !important; }
-  .card, .show-card, .qr-card { box-shadow: none !important; break-inside: avoid; }
-  .site-footer { display: none; }
+  @page { size: A4; margin: 11mm; }
+  .site-header, .dock, .subnav-bar, .actions, .copy-btn, .btn, .hero-bg, .hero-scrim, .site-footer, .skip { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 9.2pt !important; line-height: 1.38 !important; }
+  .wrap { width: 100% !important; max-width: none !important; }
+  .hero, .hero.compact {
+    background: #fff !important; color: #000 !important;
+    padding: 0 0 7pt !important; border-bottom: 2px solid #003366 !important; margin-bottom: 8pt !important;
+  }
+  .hero h1 { color: #003366 !important; font-size: 17pt !important; margin: 0 0 3pt !important; }
+  .hero .lead { color: #334155 !important; font-size: 9.5pt !important; margin: 0 !important; }
+  .chip {
+    color: #003366 !important; background: #eaf1f8 !important;
+    border: 1px solid #003366 !important; padding: 2pt 6pt !important;
+    font-size: 7.8pt !important; margin-bottom: 4pt !important;
+  }
+  .chip .tbd { color: #996600 !important; background: transparent !important; padding: 0 !important; }
+  .section { padding: 7pt 0 !important; background: #fff !important; border: none !important; }
+  .section-head { margin-bottom: 6pt !important; }
+  h2 { font-size: 12.5pt !important; color: #002244 !important; margin: 0 0 3pt !important; break-after: avoid; }
+  h3 { font-size: 10pt !important; margin: 0 0 2pt !important; break-after: avoid; }
+  .grid-2, .grid-3, .grid-4, .grid-5, .dish-grid, .itin-grid, .qr-grid, .stat-strip, .feature-split, .wayfind-steps {
+    display: block !important;
+  }
+  .card, .show-card, .qr-card, .stat-card, .dish-card, .itin-card, .step-card, .wayfind-box, .map-card, .wayfind-step {
+    break-inside: avoid; page-break-inside: avoid; box-shadow: none !important;
+    margin-bottom: 6pt !important; padding: 6pt 8pt !important;
+  }
+  .show-card { border: 1.5pt solid #003366 !important; border-left: 4.5pt solid #996600 !important; }
+  .show-card .zh { font-size: 12.5pt !important; color: #000 !important; }
+  .show-card .en { font-size: 8.8pt !important; color: #003366 !important; }
+  .feature-split img, .photo-tile .thumb { display: none !important; }
+  .table-wrap { overflow: visible !important; }
+  table.clean-table {
+    font-size: 7.8pt !important; width: 100% !important;
+    table-layout: fixed !important; box-shadow: none !important;
+  }
+  table.clean-table th, table.clean-table td {
+    padding: 3.5pt 4.5pt !important; white-space: normal !important;
+    word-break: break-word !important; overflow-wrap: anywhere !important;
+  }
+  table.clean-table td:first-child { white-space: normal !important; width: 18% !important; }
+  table.clean-table tr { break-inside: avoid; page-break-inside: avoid; }
 }
 
 .site-header, .dock { display: none !important; }
 body { padding-bottom: 2rem; }
-.offline-bar { background: #003366; color: #fff; padding: 1.6rem 0; }
-.offline-bar h1 { color: #fff; font-size: 2rem; margin: 0 0 .35rem; }
-.offline-bar p { color: rgba(255,255,255,.88); margin: 0; }
-.toc-pills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
-.toc-pills a { background: rgba(255,255,255,.15); color: #fff; padding: .32rem .75rem; border-radius: 999px; font-size: .82rem; font-weight: 600; text-decoration: none; }
+.offline-bar { background: linear-gradient(135deg, #001a35 0%, #003366 65%, #002b54 100%); color: #fff; padding: 1.5rem 0; border-top: 3px solid #996600; border-bottom: 2px solid #cc9900; }
+.offline-bar h1 { color: #fff; font-size: 1.85rem; margin: 0 0 .3rem; }
+.offline-bar p { color: rgba(255,255,255,.9); margin: 0; font-size: .92rem; }
+.toc-pills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .95rem; }
+.toc-pills a { background: rgba(255,255,255,.15); color: #fff; padding: .35rem .78rem; border-radius: 999px; font-size: .82rem; font-weight: 600; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+.toc-pills a:hover { background: #996600; color: #fff; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="offline-bar">
   <div class="wrap">
     <h1>ConfInfoHKG · All-in-One Offline Pocket Guide</h1>
-    <p>IAS Program on Fundamental Physics (FP 2027) · Jan 18–22, 2027 · HKUST IAS (Lo Ka Chung Building) · Works 100% offline</p>
-    <nav class="toc-pills">
-      <a href="#taxi">Bilingual Taxi Cards</a>
-      <a href="#airport">Airport Routes</a>
-      <a href="#transit">HKUST Transit &amp; Octopus</a>
-      <a href="#currency">HKD 7.75–7.85 Range</a>
-      <a href="#visa">Visa &amp; Packing</a>
-      <a href="#dietary">Dietary Cards</a>
-      <a href="#emergency">999 &amp; Weather</a>
-      <a href="#apps">10 App QR Codes</a>
+    <p>IAS Program on Fundamental Physics (FP 2027) · Jan 18–22, 2027 · HKUST IAS (Lo Ka Chung Building / 盧家驄薈賢樓) · Works 100% offline</p>
+    <nav class="toc-pills" aria-label="Offline sections">
+      <a href="#taxi">1. Taxi Cards (8)</a>
+      <a href="#airport">2. Airport Routes</a>
+      <a href="#transit">3. HKUST Transit &amp; 4 Tap Rules</a>
+      <a href="#campus">4. IAS Rooms (G/F–5/F) &amp; Amenities</a>
+      <a href="#currency">5. HKD 7.75–7.85 &amp; Visa</a>
+      <a href="#dietary">6. Dietary Cards &amp; Dining</a>
+      <a href="#emergency">7. 999, Hospital &amp; Security</a>
+      <a href="#apps">8. 10 App QR Codes</a>
     </nav>
   </div>
 </header>
-<main class="wrap" style="padding-top:1.8rem;">
-  <section id="taxi" style="margin-bottom:2rem;">
-    <h2>1. Bilingual Taxi Cards (Show to Driver)</h2>
+<main id="main" class="wrap" style="padding-top:1.5rem;">
+  <section id="taxi" style="margin-bottom:1.6rem;">
+    <h2>1. Bilingual Taxi Cards (Show to Driver or Tap Copy)</h2>
     <div class="grid-2">
-      <article class="show-card"><div class="zh">香港科技大學高等研究院<br>盧家驄薈賢樓（清水灣道）</div><div class="en">HKUST IAS · Lo Ka Chung Building (Clear Water Bay Rd)</div></article>
-      <article class="show-card"><div class="zh">香港科技大學北閘（清水灣道）</div><div class="en">HKUST North Gate (Main bus/minibus interchange)</div></article>
-      <article class="show-card"><div class="zh">香港國際機場一號客運大樓（離境大堂）</div><div class="en">HK International Airport · Terminal 1 (Departures)</div></article>
-      <article class="show-card"><div class="zh">將軍澳醫院急症室（坑口寶寧里2號）</div><div class="en">Tseung Kwan O Hospital 24h A&amp;E (No. 2 Po Ning Lane · +852 2208 0111)</div></article>
+      <article class="show-card">
+        <div class="zh">香港科技大學高等研究院<br>盧家驄薈賢樓（清水灣道）</div>
+        <div class="en">HKUST IAS · Lo Ka Chung Building (Direct forecourt drop-off)</div>
+        <button class="copy-btn" type="button" data-copy="香港科技大學高等研究院 盧家驄薈賢樓（清水灣道）">Copy Chinese Address</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">香港科技大學北閘（清水灣道）</div>
+        <div class="en">HKUST North Gate (Bus/minibus interchange &amp; Security Control Centre)</div>
+        <button class="copy-btn" type="button" data-copy="香港科技大學北閘（清水灣道）">Copy Chinese Address</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">香港九龍東皇冠假日／智選假日酒店<br>（將軍澳唐德街3號 · 將軍澳站C出口）</div>
+        <div class="en">Crowne Plaza / Holiday Inn Express Kowloon East (Tseung Kwan O MTR Exit C)</div>
+        <button class="copy-btn" type="button" data-copy="香港九龍東皇冠假日酒店（將軍澳唐德街3號 · 將軍澳站C出口）">Copy Hotel Address</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">香港科技大學會議大樓（清水灣校園）</div>
+        <div class="en">HKUST Conference Lodge (On-Campus Accommodation · Check-in 14:00)</div>
+        <button class="copy-btn" type="button" data-copy="香港科技大學會議大樓（清水灣校園）">Copy Hotel Address</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">尖沙咀／尖東站酒店區（梳士巴利道／彌敦道）</div>
+        <div class="en">Tsim Sha Tsui Hotel Zone (Salisbury Rd / Nathan Rd — use Red Taxi)</div>
+        <button class="copy-btn" type="button" data-copy="尖沙咀／尖東站酒店區（梳士巴利道／彌敦道）">Copy District Name</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">香港國際機場一號客運大樓（離境大堂）</div>
+        <div class="en">HK International Airport · Terminal 1 (Departures · HK$200 APDT refund if &lt;28d transit)</div>
+        <button class="copy-btn" type="button" data-copy="香港國際機場一號客運大樓（離境大堂）">Copy Chinese Address</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">將軍澳醫院急症室（坑口寶寧里2號）</div>
+        <div class="en">Tseung Kwan O Hospital 24h A&amp;E (No. 2 Po Ning Lane · +852 2208 0111)</div>
+        <button class="copy-btn" type="button" data-copy="將軍澳醫院急症室（坑口寶寧里2號）">Copy Hospital Address</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">唔該要單（收據）</div>
+        <div class="en">"Receipt, please" (m-goi yiu daan — ask before paying for reimbursement)</div>
+        <button class="copy-btn" type="button" data-copy="唔該要單">Copy Phrase</button>
+      </article>
     </div>
   </section>
 
-  <section id="airport" style="margin-bottom:2rem;">
-    <h2>2. Best Routes from HKG Airport</h2>
+  <section id="airport" style="margin-bottom:1.6rem;">
+    <h2>2. Best Routes from HKG Airport (Terminal 1 Level 5 Arrivals)</h2>
     <div class="table-wrap">
       <table class="clean-table">
-        <thead><tr><th>Destination</th><th>Best Option</th><th>Time</th><th>Approx. Fare</th></tr></thead>
+        <thead><tr><th>Destination</th><th>Best Mode &amp; T1 Ramp</th><th>Time &amp; Hours</th><th>Exact Fare</th></tr></thead>
         <tbody>
-          <tr><td>HKUST IAS / Clear Water Bay</td><td>Red (Urban) Taxi or Uber</td><td>45–60 min</td><td>~HK$350–430 (incl. tolls)</td></tr>
-          <tr><td>Tseung Kwan O / Hang Hau Hotels</td><td>Cityflyer Bus A29 (Right Ramp GTC, 05:30–00:10)</td><td>65–75 min</td><td>HK$44 (exact)</td></tr>
-          <tr><td>Tsim Sha Tsui / Kowloon</td><td>Airport Express (Straight 50m, 05:54–00:48) → Kowloon</td><td>22m + 10m taxi</td><td>HK$105 (Octopus)</td></tr>
-          <tr><td>Tsim Sha Tsui (Budget)</td><td>Cityflyer Bus A21 (Nathan Rd)</td><td>55–70 min</td><td>~HK$34.6</td></tr>
-          <tr><td>Hong Kong Island (Central)</td><td>Airport Express → Hong Kong</td><td>24 min</td><td>HK$120 (Octopus)</td></tr>
+          <tr><td data-label="Destination">HKUST IAS / Clear Water Bay</td><td data-label="Best Mode &amp; T1 Ramp">Red (Urban) Taxi (Left Ramp queue slip) or Uber</td><td data-label="Time &amp; Hours">45–60 min · 24h</td><td data-label="Exact Fare">~HK$350–430 (incl. tolls)</td></tr>
+          <tr><td data-label="Destination">Tseung Kwan O / Hang Hau</td><td data-label="Best Mode &amp; T1 Ramp">Cityflyer Bus A29 (Right Ramp GTC; alight Nan Fung Plaza)</td><td data-label="Time &amp; Hours">65–75 min · 05:30–00:10 (Night N29/NA29)</td><td data-label="Exact Fare">HK$44 (tap Visa/MC/Octopus)</td></tr>
+          <tr><td data-label="Destination">Tsim Sha Tsui / Kowloon</td><td data-label="Best Mode &amp; T1 Ramp">Airport Express (Straight 50m, no gate at HKG) → Kowloon</td><td data-label="Time &amp; Hours">22m + 10m taxi · 05:54–00:48 (q10m)</td><td data-label="Exact Fare">HK$105 (Octopus / QR)</td></tr>
+          <tr><td data-label="Destination">Tsim Sha Tsui (Budget)</td><td data-label="Best Mode &amp; T1 Ramp">Cityflyer Bus A21 (Right Ramp GTC → Nathan Rd)</td><td data-label="Time &amp; Hours">55–70 min · 05:30–00:00 (Night N21)</td><td data-label="Exact Fare">HK$34.6</td></tr>
+          <tr><td data-label="Destination">Hong Kong Island (Central)</td><td data-label="Best Mode &amp; T1 Ramp">Airport Express → Hong Kong Station</td><td data-label="Time &amp; Hours">24 min · 05:54–00:48 (q10m)</td><td data-label="Exact Fare">HK$120 (Octopus / QR)</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section id="transit" style="margin-bottom:2rem;">
-    <h2>3. HKUST Commute, Octopus &amp; Taxi Rule</h2>
+  <section id="transit" class="pdf-page-break" style="margin-bottom:1.6rem;">
+    <h2>3. HKUST Commute, 4 Tap Rules &amp; Red vs. Green Taxi Rule</h2>
     <div class="grid-2">
       <article class="card">
-        <h3>Public Transport to HKUST North Gate</h3>
+        <h3>MTR &amp; Sai Kung Routes to HKUST</h3>
         <ul>
-          <li><strong>Hang Hau MTR (Exit B1):</strong> Green Minibus <strong>11M</strong> (HK$6.5, 10–12 min, fastest from TKO).</li>
-          <li><strong>Choi Hung MTR:</strong> <strong>Exit C1</strong> for Green Minibus <strong>11</strong> (HK$8.8); <strong>Exit C2</strong> for KMB Bus <strong>91 / 91M</strong> (HK$7.1), 15–20 min.</li>
-          <li><strong>Diamond Hill MTR (Exit C2):</strong> KMB Bus <strong>91 / 91M</strong> (HK$7.1, 20–25 min). Overnight: Minibus <strong>11S</strong> (HK$10.7).</li>
-          <li><strong>North Gate → IAS:</strong> ~12–15 min walk (uphill) or campus shuttle / taxi to Lo Ka Chung Building.</li>
+          <li><strong>Hang Hau MTR (Exit B1):</strong> Green Minibus <strong>11M</strong> (<strong>HK$6.5</strong>, 10–12 min, q4–8m, fastest from TKO hotels).</li>
+          <li><strong>Choi Hung MTR:</strong> <strong>Exit C1</strong> Green Minibus <strong>11</strong> (<strong>HK$8.8</strong>, 15–18 min); <strong>Exit C2</strong> KMB Bus <strong>91 / 91M</strong> (<strong>HK$7.1</strong>, 20–25 min).</li>
+          <li><strong>Diamond Hill MTR (Exit C2):</strong> KMB Bus <strong>91 / 91M</strong> (<strong>HK$7.1</strong>). Overnight: Minibus <strong>11S</strong> (<strong>HK$10.7</strong>).</li>
+          <li><strong>Sai Kung Town Pier:</strong> Green Minibus <strong>101M</strong> (<strong>HK$6.9</strong> section fare from HKUST; <strong>HK$10.9</strong> full fare from Hang Hau).</li>
         </ul>
       </article>
       <article class="card warn">
-        <h3>Octopus &amp; Red vs. Green Taxi Rule</h3>
+        <h3>4 Transport Tap Rules &amp; Taxi Colors</h3>
         <ul>
-          <li><strong>iPhone / Huawei:</strong> Octopus App for Tourists (foreign cards). <strong>Android:</strong> Google Wallet Octopus requires a HK card/device—foreign visitors should tap contactless Visa/MC or buy physical On-Loan Octopus (HK$50 deposit + HK$150 value).</li>
-          <li><strong>Red Taxis:</strong> Go everywhere (HKUST ↔ Kowloon/TST/HK Island/Airport).</li>
-          <li><strong>Green Taxis:</strong> HKUST, Hang Hau, TKO, Sai Kung only — <strong>cannot</strong> enter urban Kowloon/TST.</li>
+          <li><strong>4 Tap Rules:</strong> (1) <strong>MTR</strong> = tap IN + tap OUT; (2) <strong>KMB / Citybus / GMB 11 &amp; 11M</strong> = tap ONCE on entry (press <strong>Section</strong> button first on two-way routes like 101M); (3) <strong>Star Ferry</strong> = tap at turnstile (Upper deck <strong>HK$5.0</strong> Mon–Fri / <strong>HK$6.5</strong> Sat–Sun during FP 2027; rises to HK$6.0/HK$8.3 on Jan 25, 2027); (4) <strong>HK Island Tram</strong> = board rear, tap HK$3.30 at front exit.</li>
+          <li><strong>Octopus:</strong> iPhone/Huawei use <strong>Octopus App for Tourists</strong>; foreign Android phones cannot add Google Wallet Octopus (tap contactless Visa/MC on MTR/buses or buy an On-Loan Octopus for GMB minibuses &amp; canteens).</li>
+          <li><strong>Red Taxis</strong> go everywhere (TKO &amp; TKO–Lam Tin Tunnels are <strong>HK$0 toll-free</strong>); <strong>Green Taxis</strong> serve HKUST/TKO/Sai Kung only (cannot enter Kowloon/TST).</li>
         </ul>
       </article>
     </div>
   </section>
 
-  <section id="currency" style="margin-bottom:2rem;">
-    <h2>4. Currency: Always Inside HK$7.75 – HK$7.85 per US$1</h2>
-    <div class="card info">
-      <p><strong>Linked Exchange Rate System (HKMA):</strong> HKD is legally pegged within <strong>HK$7.75–7.85 per US$1</strong>. Divide HKD by <strong>~7.8</strong> (or ~8) for quick USD math (HK$80 ≈ US$10.25). Banknotes are issued by 3 banks (HSBC, Standard Chartered, Bank of China) so bills of the same value look different. Keep HK$300–500 in small notes (HK$20–100) for taxis; always choose <strong>HKD</strong> on card terminals.</p>
-    </div>
-  </section>
-
-  <section id="visa" style="margin-bottom:2rem;">
-    <h2>5. Visa, Wi-Fi &amp; Essentials</h2>
+  <section id="campus" style="margin-bottom:1.6rem;">
+    <h2>4. HKUST IAS Venue Directory (G/F–5/F) &amp; Campus Amenities</h2>
     <div class="grid-2">
       <article class="card">
-        <h3>Visa &amp; Connectivity</h3>
+        <h3>Lo Ka Chung Building (盧家驄薈賢樓)</h3>
         <ul>
-          <li>Many travellers from Europe, the Americas, Asia-Pacific, and other continents do not need a visa in advance for short stays (separate from Mainland China visas).</li>
-          <li><strong>Open Internet:</strong> Google, Gmail, WhatsApp, Slack work without a VPN. Join <code>#HKAirport Free WiFi</code> on landing (open <code>http://neverssl.com</code> if needed) and <strong>eduroam</strong> on campus.</li>
+          <li><strong>G/F:</strong> <strong>G001 Kaisa Group Lecture Theater</strong> (200 seats, dual proj, 10-ch mics, RVC Zoom), <strong>G/F Lobby</strong> (300, registration/coffee), <strong>Open Auditorium</strong> (90).</li>
+          <li><strong>1/F–4/F Seminar Rooms:</strong> <strong>Room 1038</strong> (1/F, 60 seats, dual proj), <strong>Room 2042</strong> (2/F, 60 seats, single proj), <strong>Room 4042</strong> (4/F, 60 seats, dual proj), plus 2/F &amp; 4/F Discussion Rooms (6 seats) and 3/F Meeting Room (9 seats).</li>
+          <li><strong>5/F:</strong> <strong>Room 5007 Meeting Room</strong> (22 seats, dual proj, RVC Zoom) &amp; 5/F Common Lounge.</li>
         </ul>
       </article>
       <article class="card">
-        <h3>Packing &amp; Local Rules</h3>
+        <h3>Campus Supermarkets, ATMs &amp; Weather</h3>
         <ul>
-          <li><strong>Power:</strong> Type G (UK 3-pin), 220V / 50Hz. Pack a light layer for strong indoor AC.</li>
-          <li><strong>Strict fines (2026):</strong> HK$3,000 for littering, illegal smoking, or smoking while queuing; e-cigarette/vape import &amp; public possession are banned.</li>
+          <li><strong>Shops &amp; Canteens:</strong> <strong>7-Eleven (LG5, 24h daily)</strong>; <strong>Fusion Supermarket (LG7, Lift 10–12</strong>, Sun–Fri 08:30–23:59, Sat 08:30–21:00); LG1/LG7 canteens &amp; <strong>Ebeneezer's Kebabs (Halal)</strong>.</li>
+          <li><strong>Banks &amp; ATMs:</strong> <strong>Bank of China &amp; Hang Seng Bank</strong> (Entrance Piazza, Mon–Fri 09:00–17:00 + 24h ATMs); <strong>BEA ATM</strong> at G/F Lift 4.</li>
+          <li><strong>Mid-Jan Climate (Jan 18–22, 2027):</strong> Cool &amp; dry <strong>14–20°C (57–68°F)</strong>, sunset ~18:02 HKT; bring a warm layer for strong lecture hall AC.</li>
         </ul>
       </article>
     </div>
   </section>
 
-  <section id="dietary" style="margin-bottom:2rem;">
-    <h2>6. Bilingual Dietary &amp; Allergy Cards</h2>
-    <div class="grid-3">
-      <article class="show-card"><div class="zh">我食素，唔食肉、海鮮、蠔油或雞粉。</div><div class="en">Vegetarian — No meat, seafood, oyster sauce, chicken powder</div></article>
-      <article class="show-card"><div class="zh">我對花生同堅果嚴重過敏。</div><div class="en">Severe peanut &amp; tree nut allergy</div></article>
-      <article class="show-card"><div class="zh">我食清真（Halal），唔食豬肉同酒精。</div><div class="en">Halal — No pork or alcohol</div></article>
+  <section id="currency" style="margin-bottom:1.6rem;">
+    <h2>5. Currency (HK$7.75–7.85 / US$1), Connectivity &amp; Local Laws</h2>
+    <div class="card info">
+      <p style="margin-bottom:.45rem;"><strong>Linked Exchange Rate System (HKMA):</strong> HKD is legally pegged within <strong>HK$7.75–7.85 per US$1</strong>. Divide HKD by <strong>~7.8</strong> (HK$80 ≈ US$10.25; HK$400 ≈ US$51.30). Bills from 3 note-issuing banks (HSBC, Standard Chartered, Bank of China) look different at the same value. Keep <strong>HK$300–500 in small notes (HK$20–100)</strong> for taxis; always decline DCC and pay in <strong>HKD</strong> on card terminals (watch Revolut 1% weekend FX markup Fri 17:00–Sun 18:00 ET).</p>
+      <p style="margin:0;"><strong>Open Internet &amp; 2026 Laws:</strong> Google, Gmail, WhatsApp, GitHub &amp; Zoom work without VPN (<code>#HKAirport Free WiFi</code> at HKG; <strong>eduroam</strong> on campus). Mainland China iPhones lack eSIM hardware (<code>support.apple.com/en-hk/118227</code>). Power is <strong>Type G (UK 3-pin, 220V/50Hz)</strong>. Fixed <strong>HK$3,000 fines</strong> for littering/illegal smoking; vape import &amp; public possession are banned; 3% Hotel Accommodation Tax applies.</p>
     </div>
   </section>
 
-  <section id="emergency" style="margin-bottom:2rem;">
-    <h2>7. Emergency &amp; Typhoon Rules</h2>
+  <section id="dietary" style="margin-bottom:1.6rem;">
+    <h2>6. Bilingual Dietary &amp; Allergy Cards (4 Cards + Dining Quick List)</h2>
+    <div class="grid-2" style="margin-bottom:.85rem;">
+      <article class="show-card">
+        <div class="zh">我食素，唔食肉、海鮮、蠔油或雞粉。</div>
+        <div class="en">Vegetarian — No meat, seafood, oyster sauce, or chicken powder</div>
+        <button class="copy-btn" type="button" data-copy="我食素，唔食肉、海鮮、蠔油或雞粉。">Copy Chinese</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">我對花生同堅果嚴重過敏。</div>
+        <div class="en">Severe peanut &amp; tree nut allergy</div>
+        <button class="copy-btn" type="button" data-copy="我對花生同堅果嚴重過敏。">Copy Chinese</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">我食清真（Halal），唔食豬肉同酒精。</div>
+        <div class="en">Halal diet — No pork, lard, or alcohol</div>
+        <button class="copy-btn" type="button" data-copy="我食清真（Halal），唔食豬肉同酒精。">Copy Chinese</button>
+      </article>
+      <article class="show-card">
+        <div class="zh">我對麩質（小麥／醬油）或甲殼類海鮮過敏。</div>
+        <div class="en">Gluten (wheat / soy sauce) or shellfish allergy</div>
+        <button class="copy-btn" type="button" data-copy="我對麩質（小麥／醬油）或甲殼類海鮮過敏。">Copy Chinese</button>
+      </article>
+    </div>
+    <div class="card">
+      <p style="margin:0;font-size:.88rem;"><strong>Top Verified Dining Near HKUST &amp; City:</strong> <strong>Loaf On (六福菜館)</strong> &amp; <strong>Chuen Kee (全記海鮮)</strong> in Sai Kung (15m via GMB 101M HK$6.9; takes Visa/MC); <strong>Sai Kung Cafe &amp; Bakery (西貢咖啡餅店)</strong> (cash/Octopus); <strong>Maxim's Palace (美心皇宮)</strong> City Hall pushcart dim sum (Central MTR Exit K, card); <strong>Mak's Noodle (麥奀雲吞麵世家)</strong> Central (cash/Octopus). Note: <strong>M+</strong> is closed Mon Jan 18 (open Fri Jan 22 until 22:00); <strong>HK Palace Museum</strong> is closed Tue Jan 19 (open Fri/Sat until 20:00).</p>
+    </div>
+  </section>
+
+  <section id="emergency" class="pdf-page-break" style="margin-bottom:1.4rem;">
+    <h2>7. Emergency, 24h Hospital &amp; HKUST Campus Security</h2>
     <div class="stat-strip">
       <article class="stat-card"><div class="k">HK Emergency</div><div class="v">999</div><p>Police / Ambulance / Fire (English 24/7)</p></article>
-      <article class="stat-card"><div class="k">Nearest 24h A&amp;E Hospital</div><div class="v">Tseung Kwan O Hospital</div><p>No. 2 Po Ning Lane, Hang Hau · Tel: +852 2208 0111 (~10 min taxi)</p></article>
-      <article class="stat-card"><div class="k">HKUST 24h Security</div><div class="v">+852 2358 8999</div><p>General Control Centre: +852 2358 6565 · IAS Rooms: G001, 1038, 2042, 4042, 5007</p></article>
+      <article class="stat-card"><div class="k">Nearest 24h A&amp;E Hospital</div><div class="v">Tseung Kwan O Hospital</div><p>No. 2 Po Ning Lane, Hang Hau · Tel: +852 2208 0111 (~10 min taxi; campus clinic LG1 is for HKUST cardholders only)</p></article>
+      <article class="stat-card"><div class="k">HKUST 24h Security</div><div class="v">+852 2358 8999</div><p>General Control Centre (North Gate): +852 2358 6565 · IAS Rooms: G001, 1038, 2042, 4042, 5007</p></article>
     </div>
   </section>
 
-  <section id="apps" style="margin-bottom:2rem;">
-    <h2>8. Essential Hong Kong Apps (Scannable Offline QR Codes)</h2>
+  <section id="apps" style="margin-bottom:1.5rem;">
+    <h2>8. Essential Hong Kong Apps (10 Scannable Offline QR Codes)</h2>
     <div class="qr-grid">
         <article class="qr-card">
           <div>
@@ -871,5 +1070,69 @@ body { padding-bottom: 2rem; }
         
   </section>
 </main>
+<script>
+// Mobile navigation toggle, Escape/outside-tap close & resilient one-tap copy for bilingual cards
+(function () {
+  var btn = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  function copyText(txt, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+    } else {
+      fallbackCopy(txt, done);
+    }
+  }
+  function fallbackCopy(txt, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    } catch (err) {}
+  }
+  document.querySelectorAll('.copy-btn').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var txt = el.getAttribute('data-copy') || '';
+      if (!txt) return;
+      copyText(txt, function () {
+        var orig = el.textContent;
+        el.textContent = 'Copied ✓';
+        setTimeout(function () { el.textContent = orig; }, 1400);
+      });
+    });
+  });
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+
+</script>
 </body>
 </html>
