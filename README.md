@@ -14,7 +14,7 @@ Static Firebase Hosting site for **https://confinhkg.web.app/** (Firebase projec
 - `public/attractions.html` — Sai Kung Geopark, Victoria Harbour, Hong Kong Island & museum closure tips
 - `public/online.html` — Open Hong Kong internet, eSIM/SIM & eduroam setup
 - `public/practical.html` — 999, Tseung Kwan O Hospital, HKUST 24h Security, Typhoon Signal 8 SOP, HKD & local rules
-- `public/conference.html` — Scientific program / Indico handoff (dates & event link kept flexible / TBD)
+- `public/conference.html` — Scientific program & Indico handoff for IAS Program on Fundamental Physics (FP 2027), Jan 18–22, 2027
 - `public/css/site.css` & `public/js/nav.js` — Responsive editorial styling, accessibility focus rings, one-tap copy & clean print mode
 
 ## Automatic Deployment

@@ -2,16 +2,16 @@
 :root {
   --bg: #faf9f6;
   --surface: #ffffff;
-  --surface-soft: #f2f5f6;
+  --surface-soft: #f1f5f9;
   --ink: #111827;
   --ink-2: #374151;
   --mute: #5b6472;
   --border: #e5e7eb;
-  --brand: #0d4f5c;
-  --brand-dark: #083741;
-  --brand-soft: #e6f2f4;
-  --accent: #c2410c;
-  --accent-soft: #fff1eb;
+  --brand: #003366;
+  --brand-dark: #002244;
+  --brand-soft: #eaf1f8;
+  --accent: #996600;
+  --accent-soft: #fdf6e7;
   --radius: 14px;
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(17, 24, 39, .05), 0 8px 24px rgba(17, 24, 39, .05);
@@ -61,6 +61,7 @@ a:hover { color: var(--accent); }
   position: sticky; top: 0; z-index: 100;
   background: rgba(250, 249, 246, .94);
   backdrop-filter: blur(10px);
+  border-top: 3px solid var(--accent);
   border-bottom: 1px solid var(--border);
 }
 .header-inner {
@@ -103,7 +104,7 @@ a:hover { color: var(--accent); }
 /* Editorial Hero (works cleanly with or without background photo) */
 .hero {
   position: relative; overflow: hidden;
-  background: linear-gradient(135deg, #0b2d38 0%, #0d4f5c 55%, #16324f 100%);
+  background: linear-gradient(135deg, #001a35 0%, #003366 55%, #0a4275 100%);
   color: #fff; padding: clamp(3.2rem, 6vw, 5.2rem) 0 clamp(2.8rem, 5vw, 4.4rem);
 }
 .hero.compact { padding: clamp(2.4rem, 4.5vw, 3.6rem) 0 clamp(2.2rem, 4vw, 3.1rem); }
@@ -113,7 +114,7 @@ a:hover { color: var(--accent); }
 }
 .hero-scrim {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(11, 29, 38, .48) 0%, rgba(11, 29, 38, .76) 100%);
+  background: linear-gradient(180deg, rgba(0, 26, 53, .48) 0%, rgba(0, 26, 53, .78) 100%);
   pointer-events: none;
 }
 .hero-inner { position: relative; z-index: 2; }
@@ -126,12 +127,12 @@ a:hover { color: var(--accent); }
 .chip {
   display: inline-block;
   font-size: .8rem; font-weight: 600; letter-spacing: .02em;
-  color: #e6f2f4; background: rgba(255, 255, 255, .14);
+  color: #eaf1f8; background: rgba(255, 255, 255, .14);
   border: 1px solid rgba(255, 255, 255, .24);
   padding: .3rem .85rem; border-radius: 999px; margin-bottom: 1rem;
 }
 .tbd {
-  background: rgba(255, 237, 213, .22); color: #fed7aa;
+  background: rgba(204, 153, 0, .24); color: #e6cf99;
   padding: .05rem .4rem; border-radius: 5px; font-weight: 700;
 }
 .tbd-inline {
@@ -148,7 +149,7 @@ a:hover { color: var(--accent); }
 }
 .btn:hover { background: #f1f5f9; color: var(--brand-dark); }
 .btn.primary { background: var(--accent); color: #fff; }
-.btn.primary:hover { background: #9a3412; color: #fff; }
+.btn.primary:hover { background: #7a5200; color: #fff; }
 .btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .42); }
 .btn.ghost:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 .btn.outline {
@@ -193,8 +194,8 @@ a:hover { color: var(--accent); }
   box-shadow: var(--shadow);
 }
 .card.soft { background: var(--surface-soft); box-shadow: none; }
-.card.warn { background: var(--accent-soft); border-color: #fed7aa; box-shadow: none; }
-.card.info { background: var(--brand-soft); border-color: #bae6fd; box-shadow: none; }
+.card.warn { background: var(--accent-soft); border-color: #e6cf99; box-shadow: none; }
+.card.info { background: var(--brand-soft); border-color: #bfd5eb; box-shadow: none; }
 .card ul { margin: .45rem 0 0; padding-left: 1.15rem; color: var(--ink-2); }
 .card li { margin-bottom: .4rem; }
 .card p:last-child, .card ul:last-child { margin-bottom: 0; }
@@ -340,6 +341,12 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
   .grid-2, .grid-4, .grid-5, .qr-grid { grid-template-columns: 1fr; }
   .dock { display: grid; }
   body { padding-bottom: 4.5rem; }
+  .subnav-inner { flex-direction: column; align-items: flex-start; gap: .45rem; }
+  table.clean-table, table.clean-table tbody, table.clean-table tr, table.clean-table td { display: block; width: 100%; }
+  table.clean-table thead { display: none; }
+  table.clean-table tr { padding: .75rem .9rem; border-bottom: 2px solid var(--border); }
+  table.clean-table td { padding: .22rem 0; border-bottom: none; white-space: normal !important; }
+  table.clean-table td:first-child { font-size: 1rem; color: var(--brand-dark); margin-bottom: .15rem; }
 }
 
 
@@ -376,7 +383,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 
 /* Currency Peg Range Visual */
 .range-box {
-  background: var(--brand-soft); border: 1px solid #bae6fd;
+  background: var(--brand-soft); border: 1px solid #bfd5eb;
   border-radius: var(--radius); padding: 1.35rem 1.5rem; margin-bottom: 1.35rem;
 }
 .range-bar {
@@ -388,7 +395,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 }
 .range-track {
   flex: 1; height: 10px; border-radius: 999px;
-  background: linear-gradient(90deg, #0d4f5c 0%, #14b8a6 50%, #0d4f5c 100%);
+  background: linear-gradient(90deg, #003366 0%, #2b6cb0 50%, #003366 100%);
   position: relative;
 }
 .range-mid {
@@ -415,7 +422,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 }
 .hero-glass-title {
   font-family: "Outfit", sans-serif; font-size: .78rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .08em; color: #99f6e4;
+  text-transform: uppercase; letter-spacing: .08em; color: #f3d27a;
   margin: 0 0 .85rem;
 }
 .glass-row {
@@ -437,7 +444,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 }
 
 .offline-band {
-  background: linear-gradient(135deg, #0b2d38 0%, #0d4f5c 65%, #123c4d 100%);
+  background: linear-gradient(135deg, #001a35 0%, #003366 65%, #002b54 100%);
   color: #fff; padding: clamp(2.4rem, 4.5vw, 3.4rem) 0;
 }
 .offline-band h2 { color: #fff; margin-bottom: .45rem; }
@@ -533,7 +540,7 @@ table.clean-table td:first-child { font-weight: 600; color: var(--ink); white-sp
 }
 .map-svg-wrap {
   margin-top: .85rem; border-radius: var(--radius-sm);
-  overflow: hidden; border: 1px solid #d1e3e6; background: #f3f8f9;
+  overflow: hidden; border: 1px solid #d5e2ef; background: #f4f8fc;
 }
 .map-svg-wrap svg { display: block; width: 100%; height: auto; }
 .map-legend {
