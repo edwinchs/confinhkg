@@ -18,6 +18,15 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "**/*.@(jpg|jpeg|png|svg|webp|pdf)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
       }
     ]
   }

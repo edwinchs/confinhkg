@@ -1,0 +1,16 @@
+{
+  "site_name": "ConfInfoHKG",
+  "event_title": "IAS Program on Fundamental Physics (FP 2027)",
+  "event_short": "FP 2027",
+  "dates": "Jan 18–22, 2027",
+  "season_weather": "14–20°C (57–68°F), cool & dry, sunset ~18:02 HKT",
+  "venue_en": "HKUST Jockey Club Institute for Advanced Study (IAS) · Lo Ka Chung Building",
+  "venue_zh": "香港科技大學高等研究院 盧家驄薈賢樓（清水灣道）",
+  "indico_url": "https://indico.global/event/18670/",
+  "indico_timetable_url": "https://indico.global/event/18670/timetable/",
+  "indico_map_pdf_name": "map_and_useful_information_for_FP2027.pdf",
+  "secretariat_email": "iasfp@ust.hk",
+  "secretariat_phone": "+852 2358 5061",
+  "official_email_domain": "@ust.hk",
+  "sw_cache_version": "confinhkg-v4-clean"
+}
