@@ -1,0 +1,25 @@
+# ConfInfoHKG — Unofficial Visitor Guide for FP 2027 (HKUST IAS)
+
+> Unofficial practical visitor guide independently produced and maintained by the ConfInfoHKG volunteer maintainers for international guests attending the IAS Program on Fundamental Physics (FP 2027, Jan 18–22, 2027) at HKUST Jockey Club Institute for Advanced Study (IAS), Lo Ka Chung Building (盧家驄薈萃樓), Clear Water Bay, Hong Kong.
+>
+> **Disclaimer:** ConfInfoHKG is NOT produced, endorsed, or maintained by the FP 2027 Secretariat or HKUST IAS, neither of which is liable for the factual accuracy of this site. For official schedules, registration, visa letters, and seminar/meeting room requests, use the official FP 2027 Indico page (https://indico.global/event/18670/) or email iasfp@ust.hk (+852 2358 5061). Website corrections/feedback: https://github.com/edwinchs/confinhkg/issues. Last reviewed: December 2026.
+
+## Core Pages
+
+- [Home](https://confinhkg.web.app/): First 24 hours overview, HKD 7.75–7.85 peg, essential apps, offline downloads, and topic directory.
+- [Before You Fly & Apps](https://confinhkg.web.app/before-you-fly): Visa basics (including India PAR print copy & overseas PRC Entry Permit notes), ImmD Go Hong Kong e-Channel app, packing/plugs (Type G), plastic-free hotel toiletries law, CBD & CAD power bank rules, and 10 HK app QR codes.
+- [Airport Arrival & Taxi Cards](https://confinhkg.web.app/arrive): HKG T1 arrival routes to HKUST IAS, Tseung Kwan O, and Tsim Sha Tsui; T1 vs. T2 departures reminder; bilingual show-to-driver taxi cards including Lo Ka Chung Building (盧家驄薈萃樓).
+- [Transit, Octopus & Taxis](https://confinhkg.web.app/get-around): Octopus (iPhone/Huawei vs. Android, HK$200 cash On-Loan, HK$11 90-day refund fee), contactless Visa/MC limits (not accepted on HKUST green minibuses 11/11M), North Gate vs. South Gate, mandatory minibus/taxi seatbelts, and Red vs. Green taxi zone rules.
+- [Currency & Payments](https://confinhkg.web.app/currency): HKMA Linked Exchange Rate System (HK$7.75–7.85/US$1), daily vs. arrival cash guidance, DCC warning, and Octopus refund rules.
+- [Where to Stay](https://confinhkg.web.app/stay): Tseung Kwan O vs. Tsim Sha Tsui vs. On-Campus; bilingual hotel cards for The Royal Garden Kowloon East (九龍東帝苑酒店, formerly Crowne Plaza) and Vega Suites (星峰薈, formerly Holiday Inn Express), Red Taxi requirement, plastic-free toiletries law, and @ust.hk anti-scam notice.
+- [HKUST IAS Campus Essentials](https://confinhkg.web.app/around-venue): Lo Ka Chung Building (盧家驄薈萃樓) campus wayfinding map, IAS Building & Room Access Policy (shared facility; prior request to iasfp@ust.hk required outside official sessions; no pre-session morning lobby coffee or in-building café), 7-Eleven/Fusion, ATMs, and Tseung Kwan O Hospital A&E (HK$2,100 visitor fee).
+- [Food & Dietary Cards](https://confinhkg.web.app/eat): Main campus canteens (Winter Term hours; no restaurant inside IAS), Sai Kung seafood, dim sum, and Cantonese dietary/allergy cards (vegetarian, peanut/peanut oil/tree nut, halal, gluten/shellfish).
+- [Explore Hong Kong](https://confinhkg.web.app/attractions): Sai Kung UNESCO Geopark (note GMB 9A weekends/public holidays only), Victoria Peak, Star Ferry, and West Kowloon museums.
+- [Wi-Fi, eSIM & eduroam](https://confinhkg.web.app/online): HKIA Free Wi-Fi, campus eduroam, local eSIMs, and connectivity notes (no Mainland-style firewall, though ChatGPT, Claude, and TikTok geo-block Hong Kong IPs).
+- [Practical, Weather & Laws](https://confinhkg.web.app/practical): 999 emergency, Tseung Kwan O Hospital 24h A&E (HK$2,100 visitor fee), mid-January climate (14–20°C), strict HK$3,000 fines, CBD/vape/power-bank rules, and APDT HK$200 transit refund (within 28 days).
+- [Conference & Indico](https://confinhkg.web.app/conference): FP 2027 dates, Registration & Badge Pick-Up (no morning lobby coffee), designated halls on Indico only, speaker tips, and Who to Contact split (Secretariat vs. Volunteer Maintainers).
+
+## Offline Downloads
+
+- [All-in-One Offline HTML](https://confinhkg.web.app/confinhkg-offline): Complete single-file offline quick-reference sheet with all bilingual cards and 10 QR codes.
+- [Pocket Guide PDF (3 Pages)](https://confinhkg.web.app/confinhkg-pocket-guide.pdf): Printable 3-page A4 pocket guide matching the offline reference sheet.
