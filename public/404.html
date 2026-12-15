@@ -3,77 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Not found · ConfInfoHKG</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
+  <title>Page Not Found · ConfInfoHKG</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">
-        <img src="assets/mark.svg" width="38" height="38" alt="">
-        <span><strong>ConfInfoHKG</strong><em>Hong Kong · ConfInHK</em></span>
+        <span class="brand-mark" aria-hidden="true">HK</span>
+        <span><strong>ConfInfoHKG</strong><em>Unofficial Visitor Guide · FP 2027 (Jan 18–22, 2027)</em></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/conference">Conf</a></li>
-          <li><a href="/before-you-fly">Fly</a></li>
+          <li><a href="/before-you-fly">Prepare</a></li>
+          <li><a href="/arrive">Arrive</a></li>
+          <li><a href="/get-around">Transit</a></li>
+          <li><a href="/currency">Currency</a></li>
           <li><a href="/stay">Stay</a></li>
-          <li><a href="/get-around">Ride</a></li>
+          <li><a href="/around-venue">Campus</a></li>
+          <li><a href="/eat">Eat</a></li>
           <li><a href="/attractions">Explore</a></li>
-          <li><a href="/practical">Help</a></li>
+          <li><a href="/online">Wi-Fi</a></li>
+          <li><a href="/practical">Practical</a></li>
+          <li><a href="/conference">FP 2027</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
   <main id="main">
-    <section class="photo-hero page">
-      <img class="bg" src="assets/hero-harbour.jpg" alt="Victoria Harbour at night.">
-      <div class="wrap copy">
-        <p class="chip">404</p>
-        <h1>Wrong turn.</h1>
-        <p class="lead">Back to the photos.</p>
-        <div class="actions"><a class="btn" href="/">Home</a></div>
+    <section class="hero compact">
+      <img class="hero-bg" src="/assets/hero-harbour.jpg" alt="" aria-hidden="true">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="chip">404 · Page Not Found</p>
+        <h1>Page not found.</h1>
+        <p class="lead">That link may have moved. Head back to the ConfInfoHKG visitor guide or jump straight to airport routes and taxi cards.</p>
+        <div class="actions">
+          <a class="btn primary" href="/">Back to Home</a>
+          <a class="btn" href="/arrive#taxi-cards">Bilingual Taxi Cards</a>
+          <a class="btn ghost" href="/conference">Conference &amp; Indico</a>
+        </div>
       </div>
     </section>
   </main>
-    <footer class="site-footer">
-    <div class="wrap footer-inner">
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
       <div>
         <strong>ConfInfoHKG</strong>
-        <p>Visitor notes for ConfInHK. Not ImmD, MTR, or Discover Hong Kong.</p>
+        <p>Unofficial practical visitor guide independently produced and maintained by the ConfInfoHKG volunteer maintainers for international guests attending FP 2027 at HKUST IAS.</p>
       </div>
       <div>
-        <strong>Also</strong>
+        <strong>Quick Pages</strong>
         <ul>
-          <li><a href="/arrive">Arrive</a></li>
-          <li><a href="/eat">Eat</a></li>
+          <li><a href="/before-you-fly#apps">Essential HK Apps &amp; QR Codes</a></li>
+          <li><a href="/arrive#taxi-cards">Bilingual Taxi Cards</a></li>
+          <li><a href="/online">Wi-Fi, eSIM &amp; eduroam</a></li>
+          <li><a href="/attractions">Explore &amp; Half-Day Trips</a></li>
+          <li><a href="/conference">Conference &amp; Indico</a></li>
         </ul>
       </div>
-      <div class="conf-card">
-        <strong>Conference</strong>
+      <div>
+        <strong>Conference Status</strong>
         <ul>
-          <li>Name <span class="tbd">TBD</span></li>
-          <li>Dates <span class="tbd">TBD</span></li>
-          <li>Venue <span class="tbd">TBD</span> — TST or HKUST</li>
-          <li>Indico <span class="tbd">TBD</span></li>
+          <li>Venue: HKUST IAS (Lo Ka Chung Building / 盧家驄薈萃樓)</li>
+          <li>Event: <strong>IAS Program on Fundamental Physics (FP 2027)</strong></li>
+          <li>Dates: <span class="tbd">Jan 18–22, 2027</span></li>
+          <li>Program &amp; Registration: <a href="/conference">Via Indico</a></li>
+          <li>Emergency (HK): <strong>999</strong></li>
+          <li>HKUST 24h Security: <strong>+852 2358 8999</strong></li>
         </ul>
       </div>
     </div>
-    <div class="wrap credits">Photo: Hongwei FAN / Unsplash.</div>
+    <div class="wrap footer-disclaimer">
+      <strong>Disclaimer &amp; Maintainers:</strong> ConfInfoHKG is an unofficial visitor guide independently produced and maintained by the ConfInfoHKG volunteer maintainers. It is <strong>NOT</strong> produced, endorsed, or maintained by the FP 2027 Secretariat or HKUST IAS (nor is it an official ImmD, MTR, or HKTB portal). The FP 2027 Secretariat is <strong>not liable</strong> for the factual accuracy, completeness, or timeliness of any information on this website. For authoritative conference schedules, registration, room requests, and official notices, always refer to the <a href="https://indico.global/event/18670/" target="_blank" rel="noopener noreferrer">official FP 2027 Indico page</a> or contact <a href="mailto:iasfp@ust.hk">iasfp@ust.hk</a>. <strong>Feedback &amp; Corrections:</strong> We welcome guest feedback, corrections, and updates — please report issues or suggestions on <a href="https://github.com/edwinchs/confinhkg/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+    </div>
+    <div class="wrap footer-meta">
+      <span>Last reviewed: December 2026 · Unofficial volunteer-maintained visitor guide.</span>
+      <span>Offline access: <a href="/confinhkg-pocket-guide.pdf" download>Download Pocket PDF</a> · <a href="/confinhkg-offline" download>Save All-in-One HTML</a></span>
+    </div>
   </footer>
-  <nav class="dock" aria-label="Quick">
+
+  <nav class="dock" aria-label="Quick actions">
     <a href="/arrive">Arrive</a>
-    <a href="/get-around">Ride</a>
-    <a href="/conference">Conf</a>
-    <a href="/eat">Eat</a>
+    <a href="/get-around">Transit</a>
+    <a href="/before-you-fly#apps">Apps &amp; QR</a>
+    <a href="/arrive#taxi-cards">Taxi Cards</a>
   </nav>
-  <script src="js/nav.js"></script>
+  <script src="/js/nav.js"></script>
 </body>
 </html>

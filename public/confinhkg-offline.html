@@ -799,6 +799,12 @@ body { padding-bottom: 2rem; }
 .toc-pills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .95rem; }
 .toc-pills a { background: rgba(255,255,255,.15); color: #fff; padding: .35rem .78rem; border-radius: 999px; font-size: .82rem; font-weight: 600; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
 .toc-pills a:hover { background: #996600; color: #fff; }
+.offline-disclaimer {
+  margin-top: 1.2rem; padding: .95rem 1.15rem;
+  background: #fdf6e7; border: 1px solid #e6cf99; border-left: 4px solid #996600;
+  border-radius: 10px; font-size: .85rem; line-height: 1.5; color: #374151;
+}
+.offline-disclaimer strong { color: #111827; }
 </style>
 </head>
 <body>
@@ -806,12 +812,12 @@ body { padding-bottom: 2rem; }
 <header class="offline-bar">
   <div class="wrap">
     <h1>ConfInfoHKG · All-in-One Offline Pocket Guide</h1>
-    <p>IAS Program on Fundamental Physics (FP 2027) · Jan 18–22, 2027 · HKUST IAS (Lo Ka Chung Building / 盧家驄薈賢樓) · Secretariat: iasfp@ust.hk (+852 2358 5061) · Works 100% offline</p>
+    <p>Unofficial visitor guide by ConfInfoHKG volunteer maintainers (not FP 2027 Secretariat / HKUST IAS, which are not liable for accuracy) · FP 2027 (Jan 18–22, 2027) · HKUST IAS (Lo Ka Chung Building / 盧家驄薈萃樓) · Official enquiries: iasfp@ust.hk (+852 2358 5061) · Feedback: github.com/edwinchs/confinhkg/issues · Last reviewed: December 2026</p>
     <nav class="toc-pills" aria-label="Offline sections">
       <a href="#taxi">1. Taxi Cards (8)</a>
       <a href="#airport">2. Airport Routes</a>
       <a href="#transit">3. HKUST Transit &amp; 4 Tap Rules</a>
-      <a href="#campus">4. IAS Rooms (G/F–5/F) &amp; Amenities</a>
+      <a href="#campus">4. IAS Access Policy &amp; Amenities</a>
       <a href="#currency">5. HKD 7.75–7.85 &amp; Visa</a>
       <a href="#dietary">6. Dietary Cards &amp; Dining</a>
       <a href="#emergency">7. 999, Hospital &amp; Security</a>
@@ -824,9 +830,9 @@ body { padding-bottom: 2rem; }
     <h2>1. Bilingual Taxi Cards (Show to Driver or Tap Copy)</h2>
     <div class="grid-2">
       <article class="show-card">
-        <div class="zh">香港科技大學高等研究院<br>盧家驄薈賢樓（清水灣道）</div>
-        <div class="en">HKUST IAS · Lo Ka Chung Building (Direct forecourt drop-off)</div>
-        <button class="copy-btn" type="button" data-copy="香港科技大學高等研究院 盧家驄薈賢樓（清水灣道）">Copy Chinese Address</button>
+        <div class="zh">香港科技大學 賽馬會高等研究院<br>盧家驄薈萃樓（九龍清水灣 李兆基校園）</div>
+        <div class="en">HKUST IAS · Lo Ka Chung Building, Lee Shau Kee Campus (Direct forecourt drop-off)</div>
+        <button class="copy-btn" type="button" data-copy="香港科技大學 賽馬會高等研究院 盧家驄薈萃樓（九龍清水灣 李兆基校園）">Copy Chinese Address</button>
       </article>
       <article class="show-card">
         <div class="zh">香港科技大學北閘（清水灣道）</div>
@@ -834,9 +840,9 @@ body { padding-bottom: 2rem; }
         <button class="copy-btn" type="button" data-copy="香港科技大學北閘（清水灣道）">Copy Chinese Address</button>
       </article>
       <article class="show-card">
-        <div class="zh">香港九龍東皇冠假日／智選假日酒店<br>（將軍澳唐德街3號 · 將軍澳站C出口）</div>
-        <div class="en">Crowne Plaza / Holiday Inn Express Kowloon East (Tseung Kwan O MTR Exit C)</div>
-        <button class="copy-btn" type="button" data-copy="香港九龍東皇冠假日酒店（將軍澳唐德街3號 · 將軍澳站C出口）">Copy Hotel Address</button>
+        <div class="zh">九龍東帝苑酒店 ／ 星峰薈 Vega Suites<br>（將軍澳唐德街3號 · 將軍澳站C出口）<br><span style="font-size:.78em;font-weight:600;color:#7c2d12;">前稱皇冠假日／智選假日，並非尖沙咀帝苑酒店</span></div>
+        <div class="en">The Royal Garden Kowloon East / Vega Suites (TKO MTR Exit C · formerly Crowne Plaza / Holiday Inn Express · use Red Taxi, NOT TST)</div>
+        <button class="copy-btn" type="button" data-copy="九龍東帝苑酒店（將軍澳唐德街3號 · 將軍澳站C出口｜前稱九龍東皇冠假日酒店，並非尖沙咀帝苑酒店）">Copy Hotel Address</button>
       </article>
       <article class="show-card">
         <div class="zh">香港科技大學會議大樓（清水灣校園）</div>
@@ -849,9 +855,9 @@ body { padding-bottom: 2rem; }
         <button class="copy-btn" type="button" data-copy="尖沙咀／尖東站酒店區（梳士巴利道／彌敦道）">Copy District Name</button>
       </article>
       <article class="show-card">
-        <div class="zh">香港國際機場一號客運大樓（離境大堂）</div>
-        <div class="en">HK International Airport · Terminal 1 (Departures · HK$200 APDT refund if &lt;28d transit)</div>
-        <button class="copy-btn" type="button" data-copy="香港國際機場一號客運大樓（離境大堂）">Copy Chinese Address</button>
+        <div class="zh">香港國際機場 一號／二號客運大樓（離境大堂）</div>
+        <div class="en">HK International Airport · T1 / T2 Departures (Confirm T1 vs. T2 check-in; HK$200 APDT refund only for same-/next-day transit, claim within 28d)</div>
+        <button class="copy-btn" type="button" data-copy="香港國際機場一號客運大樓（離境大堂）">Copy T1 Chinese Address</button>
       </article>
       <article class="show-card">
         <div class="zh">將軍澳醫院急症室（坑口寶寧里2號）</div>
@@ -872,8 +878,8 @@ body { padding-bottom: 2rem; }
       <table class="clean-table">
         <thead><tr><th>Destination</th><th>Best Mode &amp; T1 Ramp</th><th>Time &amp; Hours</th><th>Exact Fare</th></tr></thead>
         <tbody>
-          <tr><td data-label="Destination">HKUST IAS / Clear Water Bay</td><td data-label="Best Mode &amp; T1 Ramp">Red (Urban) Taxi (Left Ramp queue slip) or Uber</td><td data-label="Time &amp; Hours">45–60 min · 24h</td><td data-label="Exact Fare">~HK$350–430 (incl. tolls)</td></tr>
-          <tr><td data-label="Destination">Tseung Kwan O / Hang Hau</td><td data-label="Best Mode &amp; T1 Ramp">Cityflyer Bus A29 (Right Ramp GTC; alight Nan Fung Plaza)</td><td data-label="Time &amp; Hours">65–75 min · 05:30–00:10 (Night N29/NA29)</td><td data-label="Exact Fare">HK$44 (tap Visa/MC/Octopus)</td></tr>
+          <tr><td data-label="Destination">HKUST IAS / Clear Water Bay</td><td data-label="Best Mode &amp; T1 Ramp">Red (Urban) Taxi (Left Ramp queue slip) or Uber (TKO MTR hotels also need Red Taxi)</td><td data-label="Time &amp; Hours">45–60 min · 24h</td><td data-label="Exact Fare">~HK$350–430 (incl. tolls)</td></tr>
+          <tr><td data-label="Destination">Tseung Kwan O / Hang Hau</td><td data-label="Best Mode &amp; T1 Ramp">Cityflyer Bus A29 (Right Ramp GTC; alight Nan Fung Plaza + ~10m taxi to HKUST; 11M cramped with bags)</td><td data-label="Time &amp; Hours">65–75 min · 05:30–00:10 (Night N29/NA29)</td><td data-label="Exact Fare">HK$44 (tap Visa/MC/Octopus)</td></tr>
           <tr><td data-label="Destination">Tsim Sha Tsui / Kowloon</td><td data-label="Best Mode &amp; T1 Ramp">Airport Express (Straight 50m, no gate at HKG) → Kowloon</td><td data-label="Time &amp; Hours">22m + 10m taxi · 05:54–00:48 (q10m)</td><td data-label="Exact Fare">HK$105 (Octopus / QR)</td></tr>
           <tr><td data-label="Destination">Tsim Sha Tsui (Budget)</td><td data-label="Best Mode &amp; T1 Ramp">Cityflyer Bus A21 (Right Ramp GTC → Nathan Rd)</td><td data-label="Time &amp; Hours">55–70 min · 05:30–00:00 (Night N21)</td><td data-label="Exact Fare">HK$34.6</td></tr>
           <tr><td data-label="Destination">Hong Kong Island (Central)</td><td data-label="Best Mode &amp; T1 Ramp">Airport Express → Hong Kong Station</td><td data-label="Time &amp; Hours">24 min · 05:54–00:48 (q10m)</td><td data-label="Exact Fare">HK$120 (Octopus / QR)</td></tr>
@@ -889,40 +895,40 @@ body { padding-bottom: 2rem; }
       <article class="card">
         <h3>MTR &amp; Sai Kung Routes to HKUST</h3>
         <ul>
-          <li><strong>Hang Hau MTR (Exit B1):</strong> Green Minibus <strong>11M</strong> (<strong>HK$6.5</strong>, 10–12 min, q4–8m, fastest from TKO hotels).</li>
-          <li><strong>Choi Hung MTR:</strong> <strong>Exit C1</strong> Green Minibus <strong>11</strong> (<strong>HK$8.8</strong>, 15–18 min); <strong>Exit C2</strong> KMB Bus <strong>91 / 91M</strong> (<strong>HK$7.1</strong>, 20–25 min).</li>
-          <li><strong>Diamond Hill MTR (Exit C2):</strong> KMB Bus <strong>91 / 91M</strong> (<strong>HK$7.1</strong>). Overnight: Minibus <strong>11S</strong> (<strong>HK$10.7</strong>).</li>
-          <li><strong>Sai Kung Town Pier:</strong> Green Minibus <strong>101M</strong> (<strong>HK$6.9</strong> section fare from HKUST; <strong>HK$10.9</strong> full fare from Hang Hau).</li>
+          <li><strong>Hang Hau MTR (Exit B1):</strong> Green Minibus <strong>11M</strong> (<strong>HK$6.5</strong>, 10–12 min, q3–8m; Octopus or exact cash only—no foreign Visa/MC).</li>
+          <li><strong>Choi Hung MTR:</strong> <strong>Exit C1</strong> Green Minibus <strong>11</strong> (<strong>HK$8.8</strong>, 15–20 min); <strong>Exit C2</strong> KMB Bus <strong>91 / 91M</strong> (<strong>HK$7.1</strong>, 15–20 min).</li>
+          <li><strong>Diamond Hill MTR (Exit C2):</strong> KMB Bus <strong>91 / 91M</strong> (<strong>HK$7.1</strong>, 20–25 min). Overnight: Minibus <strong>11S</strong> (<strong>HK$10.7</strong>).</li>
+          <li><strong>North vs. South Gate:</strong> Arriving routes drop at <strong>North Gate</strong> (~12–15 min walk to IAS); departing Kowloon buses/minibuses (91/91M/11) board at <strong>South Gate</strong>. <strong>Sai Kung Pier:</strong> GMB <strong>101M</strong> (<strong>HK$6.9</strong> section).</li>
         </ul>
       </article>
       <article class="card warn">
         <h3>4 Transport Tap Rules &amp; Taxi Colors</h3>
         <ul>
-          <li><strong>4 Tap Rules:</strong> (1) <strong>MTR</strong> = tap IN + tap OUT; (2) <strong>KMB / Citybus / GMB 11 &amp; 11M</strong> = tap ONCE on entry (press <strong>Section</strong> button first on two-way routes like 101M); (3) <strong>Star Ferry</strong> = tap at turnstile (Upper deck <strong>HK$5.0</strong> Mon–Fri / <strong>HK$6.5</strong> Sat–Sun during FP 2027; rises to HK$6.0/HK$8.3 on Jan 25, 2027); (4) <strong>HK Island Tram</strong> = board rear, tap HK$3.30 at front exit.</li>
-          <li><strong>Octopus:</strong> iPhone/Huawei use <strong>Octopus App for Tourists</strong>; foreign Android phones cannot add Google Wallet Octopus (tap contactless Visa/MC on MTR/buses or buy an On-Loan Octopus for GMB minibuses &amp; canteens).</li>
-          <li><strong>Red Taxis</strong> go everywhere (TKO &amp; TKO–Lam Tin Tunnels are <strong>HK$0 toll-free</strong>); <strong>Green Taxis</strong> serve HKUST/TKO/Sai Kung only (cannot enter Kowloon/TST).</li>
+          <li><strong>4 Tap Rules:</strong> (1) <strong>MTR</strong> = tap IN + tap OUT; (2) <strong>KMB / Citybus / GMB 11 &amp; 11M</strong> = tap ONCE on entry (press <strong>Section</strong> button first on two-way routes like 101M; seatbelts mandatory on minibuses &amp; taxis); (3) <strong>Star Ferry</strong> = tap at turnstile (Upper deck <strong>HK$5.0</strong> Mon–Fri / <strong>HK$6.5</strong> Sat–Sun during FP 2027; rises to HK$6.0/HK$8.3 on Jan 25, 2027); (4) <strong>HK Island Tram</strong> = board rear, tap HK$3.30 at front exit.</li>
+          <li><strong>Octopus:</strong> iPhone/Huawei use <strong>Octopus App for Tourists</strong>; foreign Android phones cannot add Google Wallet Octopus (tap contactless Visa/MC on MTR light-blue gates &amp; franchised buses, or buy a physical On-Loan Octopus for <strong>HK$200 cash</strong>—HK$11/1% fee if refunded within 90 days—for GMB minibuses &amp; canteens).</li>
+          <li><strong>Red Taxis</strong> go everywhere (TKO &amp; TKO–Lam Tin Tunnels are <strong>HK$0 toll-free</strong>); <strong>Green Taxis</strong> serve HKUST/Hang Hau MTR/TKOH A&amp;E/Sai Kung only (<strong>cannot enter Kowloon/TST or TKO MTR hotels</strong>).</li>
         </ul>
       </article>
     </div>
   </section>
 
   <section id="campus" style="margin-bottom:1.6rem;">
-    <h2>4. HKUST IAS Venue Directory (G/F–5/F) &amp; Campus Amenities</h2>
+    <h2>4. HKUST IAS Access Policy &amp; Campus Amenities</h2>
     <div class="grid-2">
-      <article class="card">
-        <h3>Lo Ka Chung Building (盧家驄薈賢樓)</h3>
+      <article class="card warn">
+        <h3>Lo Ka Chung Building (盧家驄薈萃樓) — Access &amp; Coffee</h3>
         <ul>
-          <li><strong>G/F:</strong> <strong>G001 Kaisa Group Lecture Theater</strong> (200 seats, dual proj, 10-ch mics, RVC Zoom), <strong>G/F Lobby</strong> (300, registration/coffee), <strong>Open Auditorium</strong> (90).</li>
-          <li><strong>1/F–4/F Seminar Rooms:</strong> <strong>Room 1038</strong> (1/F, 60 seats, dual proj), <strong>Room 2042</strong> (2/F, 60 seats, single proj), <strong>Room 4042</strong> (4/F, 60 seats, dual proj), plus 2/F &amp; 4/F Discussion Rooms (6 seats) and 3/F Meeting Room (9 seats).</li>
-          <li><strong>5/F:</strong> <strong>Room 5007 Meeting Room</strong> (22 seats, dual proj, RVC Zoom) &amp; 5/F Common Lounge.</li>
+          <li><strong>Shared Facility &amp; Room Access:</strong> Lo Ka Chung Building is a shared IAS facility and is <strong>not</strong> exclusively reserved for FP 2027. Official sessions use designated halls listed on Indico (<code>indico.global/event/18670/</code>) and on-site signage.</li>
+          <li><strong>Prior Request Required:</strong> Other seminar/meeting rooms are <strong>NOT</strong> available for walk-in use—submit prior requests to the FP 2027 Secretariat (<strong>iasfp@ust.hk</strong>).</li>
+          <li><strong>No Morning Lobby Coffee / No In-Building Café:</strong> Pre-session morning coffee is <strong>NOT</strong> provided in the lobby (coffee breaks follow the Indico timetable). Walk 5–8 min to main campus cafés/canteens before 09:00.</li>
         </ul>
       </article>
       <article class="card">
         <h3>Campus Supermarkets, ATMs &amp; Weather</h3>
         <ul>
-          <li><strong>Shops &amp; Canteens:</strong> <strong>7-Eleven (LG5, 24h daily)</strong>; <strong>Fusion Supermarket (LG7, Lift 10–12</strong>, Sun–Fri 08:30–23:59, Sat 08:30–21:00); LG1/LG7 canteens &amp; <strong>Ebeneezer's Kebabs (Halal)</strong>.</li>
+          <li><strong>Shops &amp; Canteens:</strong> <strong>7-Eleven (LG5, 24h daily)</strong>; <strong>Fusion Supermarket (LG7, Lift 10–12</strong>, Sun–Fri 08:30–23:59, Sat 08:30–21:00); LG1/LG7 canteens &amp; <strong>Ebeneezer's Kebabs (Halal)</strong> (check Winter Term hours).</li>
           <li><strong>Banks &amp; ATMs:</strong> <strong>Bank of China &amp; Hang Seng Bank</strong> (Entrance Piazza, Mon–Fri 09:00–17:00 + 24h ATMs); <strong>BEA ATM</strong> at G/F Lift 4.</li>
-          <li><strong>Mid-Jan Climate (Jan 18–22, 2027):</strong> Cool &amp; dry <strong>14–20°C (57–68°F)</strong>, sunset ~18:02 HKT; bring a warm layer for strong lecture hall AC.</li>
+          <li><strong>Mid-Jan Climate (Jan 18–22, 2027):</strong> Cool &amp; dry <strong>14–20°C (57–68°F)</strong>, breezy coast, limited indoor heating, sunset ~18:02 HKT; bring a warm layer for strong lecture hall AC.</li>
         </ul>
       </article>
     </div>
@@ -931,8 +937,8 @@ body { padding-bottom: 2rem; }
   <section id="currency" style="margin-bottom:1.6rem;">
     <h2>5. Currency (HK$7.75–7.85 / US$1), Connectivity &amp; Local Laws</h2>
     <div class="card info">
-      <p style="margin-bottom:.45rem;"><strong>Linked Exchange Rate System (HKMA):</strong> HKD is legally pegged within <strong>HK$7.75–7.85 per US$1</strong>. Divide HKD by <strong>~7.8</strong> (HK$80 ≈ US$10.25; HK$400 ≈ US$51.30). Bills from 3 note-issuing banks (HSBC, Standard Chartered, Bank of China) look different at the same value. Keep <strong>HK$300–500 in small notes (HK$20–100)</strong> for taxis; always decline DCC and pay in <strong>HKD</strong> on card terminals (watch Revolut 1% weekend FX markup). Mainland Alipay, WeChat Pay HK &amp; UnionPay work on MTR QR gates and HKUST canteens (taxis still prefer cash/Octopus).</p>
-      <p style="margin:0;"><strong>Open Internet &amp; 2026 Laws:</strong> Google, Gmail, WhatsApp, GitHub &amp; Zoom work without VPN (<code>#HKAirport Free WiFi</code> at HKG; <strong>eduroam</strong> on campus). Mainland China iPhones lack eSIM hardware (<code>support.apple.com/en-hk/118227</code>). Power is <strong>Type G (UK 3-pin, 220V/50Hz)</strong>. Fixed <strong>HK$3,000 fines</strong> for littering/illegal smoking; vape import &amp; public possession are banned; 3% Hotel Accommodation Tax applies.</p>
+      <p style="margin-bottom:.45rem;"><strong>Linked Exchange Rate System (HKMA):</strong> HKD is legally pegged within <strong>HK$7.75–7.85 per US$1</strong>. Divide HKD by <strong>~7.8</strong> (HK$80 ≈ US$10.25; HK$400 ≈ US$51.30). Bills from 3 note-issuing banks (HSBC, Standard Chartered, Bank of China) look different at the same value. Keep <strong>HK$300–500/day in small notes (HK$20–100)</strong> for local taxis—plus <strong>~HK$400 cash</strong> for an airport taxi and <strong>HK$200 cash</strong> for an On-Loan Octopus (avoid HK$1,000 notes). Always decline DCC and pay in <strong>HKD</strong> on card terminals (watch Revolut 1% weekend FX markup).</p>
+      <p style="margin:0;"><strong>Internet, AI &amp; 2026 Laws:</strong> No Mainland-style firewall: Google, Gmail, WhatsApp, GitHub &amp; Zoom work openly (<code>#HKAirport Free WiFi</code> at HKG; <strong>eduroam</strong> on campus), but <strong>ChatGPT, Claude &amp; TikTok</strong> are geo-blocked by their providers in HK (bring a VPN or foreign roaming SIM if needed). Power is <strong>Type G (UK 3-pin, 220V/50Hz)</strong>. Fixed <strong>HK$3,000 fines</strong> for littering/illegal/queuing smoking; vape import/public possession &amp; <strong>CBD</strong> are banned; HK hotels provide no free disposable plastic toiletries (pack your toothbrush); HK airlines ban in-flight power bank use/overhead-bin storage; 3% Hotel Accommodation Tax applies.</p>
     </div>
   </section>
 
@@ -940,14 +946,14 @@ body { padding-bottom: 2rem; }
     <h2>6. Bilingual Dietary &amp; Allergy Cards (4 Cards + Dining Quick List)</h2>
     <div class="grid-2" style="margin-bottom:.85rem;">
       <article class="show-card">
-        <div class="zh">我食素，唔食肉、海鮮、蠔油或雞粉。</div>
-        <div class="en">Vegetarian — No meat, seafood, oyster sauce, or chicken powder</div>
-        <button class="copy-btn" type="button" data-copy="我食素，唔食肉、海鮮、蠔油或雞粉。">Copy Chinese</button>
+        <div class="zh">我食素，唔食肉、海鮮、蠔油、蝦醬／蝦米、雞粉或葷湯底。</div>
+        <div class="en">Vegetarian — No meat, seafood, oyster sauce, shrimp paste, chicken powder, or meat/seafood stock</div>
+        <button class="copy-btn" type="button" data-copy="我食素，唔食肉、海鮮、蠔油、蝦醬／蝦米、雞粉或葷湯底。">Copy Chinese</button>
       </article>
       <article class="show-card">
-        <div class="zh">我對花生同堅果嚴重過敏。</div>
-        <div class="en">Severe peanut &amp; tree nut allergy</div>
-        <button class="copy-btn" type="button" data-copy="我對花生同堅果嚴重過敏。">Copy Chinese</button>
+        <div class="zh">我對花生、花生油同堅果嚴重過敏。</div>
+        <div class="en">Severe peanut, peanut oil &amp; tree nut allergy</div>
+        <button class="copy-btn" type="button" data-copy="我對花生、花生油同堅果嚴重過敏。">Copy Chinese</button>
       </article>
       <article class="show-card">
         <div class="zh">我食清真（Halal），唔食豬肉同酒精。</div>
@@ -961,7 +967,7 @@ body { padding-bottom: 2rem; }
       </article>
     </div>
     <div class="card">
-      <p style="margin:0;font-size:.88rem;"><strong>Top Verified Dining Near HKUST &amp; City:</strong> <strong>Loaf On (六福菜館)</strong> &amp; <strong>Chuen Kee (全記海鮮)</strong> in Sai Kung (15m via GMB 101M HK$6.9; takes Visa/MC); <strong>Sai Kung Cafe &amp; Bakery (西貢咖啡餅店)</strong> (cash/Octopus); <strong>Maxim's Palace (美心皇宮)</strong> City Hall pushcart dim sum (Central MTR Exit K, card); <strong>Mak's Noodle (麥奀雲吞麵世家)</strong> Central (cash/Octopus). Note: <strong>M+</strong> is closed Mon Jan 18 (open Fri Jan 22 until 22:00); <strong>HK Palace Museum</strong> is closed Tue Jan 19 (open Fri/Sat until 20:00).</p>
+      <p style="margin:0;font-size:.88rem;"><strong>Top Verified Dining &amp; Outings:</strong> <strong>Loaf On (六福菜館)</strong> &amp; <strong>Chuen Kee (全記海鮮)</strong> in Sai Kung (15m via GMB 101M HK$6.9; takes Visa/MC); <strong>Sai Kung Cafe &amp; Bakery (西貢咖啡餅店)</strong> (cash/Octopus); <strong>Maxim's Palace (美心皇宮)</strong> City Hall pushcart dim sum (Central MTR Exit K, card); <strong>Mak's Noodle (麥奀雲吞麵世家)</strong> Central (cash/Octopus). Note: <strong>GMB 9A</strong> to East Dam runs weekends/public holidays only; <strong>M+</strong> closed Mon Jan 18; <strong>HK Palace Museum</strong> closed Tue Jan 19.</p>
     </div>
   </section>
 
@@ -969,8 +975,8 @@ body { padding-bottom: 2rem; }
     <h2>7. Emergency, 24h Hospital &amp; HKUST Campus Security</h2>
     <div class="stat-strip">
       <article class="stat-card"><div class="k">HK Emergency</div><div class="v">999</div><p>Police / Ambulance / Fire (English 24/7)</p></article>
-      <article class="stat-card"><div class="k">Nearest 24h A&amp;E Hospital</div><div class="v">Tseung Kwan O Hospital</div><p>No. 2 Po Ning Lane, Hang Hau · Tel: +852 2208 0111 (~10 min taxi; campus clinic LG1 is for HKUST cardholders only)</p></article>
-      <article class="stat-card"><div class="k">HKUST 24h Security</div><div class="v">+852 2358 8999</div><p>General Control Centre (North Gate): +852 2358 6565 · IAS Rooms: G001, 1038, 2042, 4042, 5007</p></article>
+      <article class="stat-card"><div class="k">Nearest 24h A&amp;E Hospital</div><div class="v">Tseung Kwan O Hospital</div><p>No. 2 Po Ning Lane, Hang Hau · Tel: +852 2208 0111 (~10 min taxi; visitor A&amp;E fee HK$2,100 since Jan 2026; campus clinic LG1 is for HKUST cardholders only)</p></article>
+      <article class="stat-card"><div class="k">HKUST 24h Security</div><div class="v">+852 2358 8999</div><p>General Control Centre (North Gate): +852 2358 6565 · Lo Ka Chung Building (盧家驄薈萃樓)</p></article>
     </div>
   </section>
 
@@ -1101,7 +1107,13 @@ body { padding-bottom: 2rem; }
           </div>
           <div class="qr-box"><svg class="qr-svg" viewBox="0 0 33 33" width="104" height="104" role="img" aria-label="QR code for alipayhk"><rect width="33" height="33" fill="#fff"/><path d="M2,2h7v1h-7zM10,2h2v1h-2zM15,2h1v1h-1zM19,2h4v1h-4zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM15,3h1v1h-1zM18,3h1v1h-1zM20,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h1v1h-1zM13,4h6v1h-6zM20,4h1v1h-1zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h2v1h-2zM13,5h1v1h-1zM17,5h3v1h-3zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h4v1h-4zM15,6h4v1h-4zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM14,7h1v1h-1zM16,7h1v1h-1zM18,7h1v1h-1zM20,7h2v1h-2zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h3v1h-3zM19,9h3v1h-3zM2,10h4v1h-4zM8,10h1v1h-1zM10,10h1v1h-1zM15,10h2v1h-2zM19,10h1v1h-1zM23,10h1v1h-1zM26,10h3v1h-3zM30,10h1v1h-1zM3,11h1v1h-1zM10,11h2v1h-2zM18,11h4v1h-4zM23,11h4v1h-4zM30,11h1v1h-1zM3,12h1v1h-1zM8,12h3v1h-3zM16,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM25,12h2v1h-2zM28,12h2v1h-2zM2,13h1v1h-1zM13,13h4v1h-4zM20,13h1v1h-1zM23,13h4v1h-4zM30,13h1v1h-1zM4,14h2v1h-2zM7,14h2v1h-2zM11,14h1v1h-1zM13,14h1v1h-1zM17,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM27,14h2v1h-2zM4,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM11,15h3v1h-3zM15,15h1v1h-1zM17,15h3v1h-3zM21,15h1v1h-1zM24,15h2v1h-2zM28,15h3v1h-3zM2,16h1v1h-1zM5,16h2v1h-2zM8,16h2v1h-2zM11,16h2v1h-2zM14,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM20,16h2v1h-2zM23,16h1v1h-1zM25,16h2v1h-2zM28,16h3v1h-3zM2,17h2v1h-2zM5,17h2v1h-2zM10,17h1v1h-1zM12,17h1v1h-1zM14,17h2v1h-2zM17,17h1v1h-1zM23,17h1v1h-1zM25,17h2v1h-2zM29,17h1v1h-1zM7,18h2v1h-2zM12,18h2v1h-2zM18,18h1v1h-1zM20,18h4v1h-4zM26,18h2v1h-2zM29,18h1v1h-1zM3,19h3v1h-3zM7,19h1v1h-1zM11,19h1v1h-1zM14,19h2v1h-2zM17,19h1v1h-1zM19,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM27,19h3v1h-3zM2,20h1v1h-1zM5,20h2v1h-2zM8,20h3v1h-3zM13,20h2v1h-2zM17,20h1v1h-1zM19,20h1v1h-1zM22,20h4v1h-4zM28,20h1v1h-1zM5,21h2v1h-2zM10,21h3v1h-3zM14,21h1v1h-1zM19,21h1v1h-1zM22,21h2v1h-2zM28,21h1v1h-1zM3,22h1v1h-1zM6,22h3v1h-3zM10,22h1v1h-1zM12,22h4v1h-4zM19,22h1v1h-1zM22,22h7v1h-7zM10,23h1v1h-1zM12,23h1v1h-1zM14,23h3v1h-3zM18,23h5v1h-5zM26,23h5v1h-5zM2,24h7v1h-7zM11,24h5v1h-5zM18,24h1v1h-1zM20,24h3v1h-3zM24,24h1v1h-1zM26,24h2v1h-2zM29,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM11,25h2v1h-2zM17,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM26,25h2v1h-2zM29,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM11,26h2v1h-2zM14,26h1v1h-1zM16,26h1v1h-1zM19,26h1v1h-1zM22,26h5v1h-5zM28,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h5v1h-5zM16,27h8v1h-8zM26,27h2v1h-2zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h2v1h-2zM13,28h1v1h-1zM15,28h1v1h-1zM18,28h2v1h-2zM21,28h1v1h-1zM23,28h1v1h-1zM25,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h2v1h-2zM13,29h1v1h-1zM16,29h2v1h-2zM22,29h2v1h-2zM25,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h1v1h-1zM12,30h1v1h-1zM14,30h1v1h-1zM16,30h2v1h-2zM20,30h3v1h-3zM27,30h1v1h-1zM29,30h1v1h-1z" fill="#111827"/></svg><span class="qr-cap">Scan</span></div>
         </article>
-        
+      </div>
+  </section>
+
+  <section id="disclaimer">
+    <div class="offline-disclaimer">
+      <strong>About This Guide &amp; Disclaimer:</strong> This quick-reference sheet is produced and maintained by the <strong>ConfInfoHKG volunteer maintainers</strong> as an unofficial visitor guide for FP 2027 (Jan 18–22, 2027). It is <strong>not</strong> an official publication of the FP 2027 Secretariat or HKUST Jockey Club Institute for Advanced Study (IAS), neither of which is liable for the factual accuracy or completeness of this page. For authoritative conference details, room bookings, and schedule updates, consult <a href="https://indico.global/event/18670/">Indico</a> or contact <a href="mailto:iasfp@ust.hk">iasfp@ust.hk</a>. Corrections or guest feedback are welcome at <a href="https://github.com/edwinchs/confinhkg/issues">github.com/edwinchs/confinhkg/issues</a>. <span>Last reviewed: December 2026.</span>
+    </div>
   </section>
 </main>
 <script>
