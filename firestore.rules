@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /feedback/{docId} {
+      // Write-only public intake for ConfInfoHKG guest questionnaire & corrections.
+      // Visitors cannot read, list, modify, or delete submitted entries.
+      allow create: if request.resource.data.keys().hasAll([
+          'rating', 'category', 'topic', 'message',
+          'name', 'email', 'sourcePage', 'submittedAt', 'userAgent'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'rating', 'category', 'topic', 'message',
+          'name', 'email', 'sourcePage', 'submittedAt', 'userAgent'
+        ])
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.category is string
+        && request.resource.data.category.size() >= 1
+        && request.resource.data.category.size() <= 60
+        && request.resource.data.topic is string
+        && request.resource.data.topic.size() >= 1
+        && request.resource.data.topic.size() <= 100
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 3
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.sourcePage is string
+        && request.resource.data.sourcePage.size() <= 120
+        && request.resource.data.userAgent is string
+        && request.resource.data.userAgent.size() <= 300
+        && request.resource.data.submittedAt is timestamp;
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

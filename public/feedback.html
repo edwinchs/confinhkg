@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback &amp; Questionnaire · ConfInfoHKG</title>
+  <meta name="description" content="Share visitor guide feedback, corrections, and suggestions with ConfInfoHKG volunteer maintainer Edwin Chow.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">HK</span>
+        <span><strong>ConfInfoHKG</strong><em>Unofficial Visitor Guide · FP 2027 (Jan 18–22, 2027)</em></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/before-you-fly">Prepare</a></li>
+          <li><a href="/arrive">Arrive</a></li>
+          <li><a href="/get-around">Transit</a></li>
+          <li><a href="/currency">Currency</a></li>
+          <li><a href="/around-venue">Campus</a></li>
+          <li><a href="/eat">Eat</a></li>
+          <li><a href="/attractions">Explore</a></li>
+          <li><a href="/online">Wi-Fi</a></li>
+          <li><a href="/practical">Practical</a></li>
+          <li><a href="/conference">FP 2027</a></li>
+          <li><a href="/feedback" aria-current="page">Feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero compact arch">
+      <div class="hero-arch-grid" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="chip">Volunteer-Maintained Guide · Questionnaire &amp; Corrections</p>
+        <h1>Feedback &amp; Questionnaire</h1>
+        <p class="lead">Information on ConfInfoHKG is compiled and provided by volunteer <strong>Edwin Chow</strong>. Spot an outdated bus fare, missing tip, or have a quick impression to share? Send a note below.</p>
+        <div class="actions">
+          <a class="btn primary" href="#questionnaire">Fill Short Questionnaire</a>
+          <a class="btn" href="mailto:edwinchow@ust.hk">Email edwinchow@ust.hk</a>
+          <a class="btn ghost" href="/conference">FP 2027 &amp; Secretariat</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice-strip" role="note" aria-label="Volunteer maintainer notice">
+      <div class="wrap">
+        <p><strong>Volunteer Guide Notice:</strong> Information on ConfInfoHKG is provided by volunteer <strong>Edwin Chow</strong> (<a href="mailto:edwinchow@ust.hk">edwinchow@ust.hk</a>)—<strong>not</strong> by the FP 2027 Secretariat or HKUST IAS. For official conference registration, visas, or IAS room bookings, always contact <a href="mailto:iasfp@ust.hk">iasfp@ust.hk</a>.</p>
+      </div>
+    </div>
+
+    <section class="section" id="questionnaire">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Visitor Questionnaire &amp; Guide Corrections</h2>
+            <p>Takes under a minute. Feedback goes directly to volunteer maintainer review—no login or account required.</p>
+          </div>
+        </div>
+
+        <div class="feedback-layout">
+          <form id="feedback-form" class="card feedback-form" novalidate>
+            <h3>Share Your Experience or Correction</h3>
+            <p style="font-size:.9rem;color:var(--mute);margin-bottom:1.1rem;">All submissions are write-only and stored for ConfInfoHKG volunteer review. Optional contact details are only used if you ask for a follow-up.</p>
+
+            <div class="field">
+              <span class="field-label" id="fb-rating-label">1. How helpful was this visitor guide? <span aria-hidden="true">*</span></span>
+              <div class="rating-pills" role="group" aria-labelledby="fb-rating-label">
+                <button type="button" class="rating-pill" data-rating="1" aria-pressed="false">1 · Poor</button>
+                <button type="button" class="rating-pill" data-rating="2" aria-pressed="false">2 · Fair</button>
+                <button type="button" class="rating-pill" data-rating="3" aria-pressed="false">3 · Okay</button>
+                <button type="button" class="rating-pill" data-rating="4" aria-pressed="false">4 · Helpful</button>
+                <button type="button" class="rating-pill" data-rating="5" aria-pressed="false">5 · Very helpful</button>
+              </div>
+              <input type="hidden" id="fb-rating" name="rating" value="">
+              <div class="char-count" id="fb-rating-hint">Select 1 to 5</div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fb-category">2. Type of feedback</label>
+                <select id="fb-category" name="category">
+                  <option value="Quick Rating & Experience">Quick Rating &amp; Experience</option>
+                  <option value="Outdated Info or Error">Outdated Info or Error</option>
+                  <option value="Missing Tip or Suggestion">Missing Tip or Suggestion</option>
+                  <option value="Question About HK Logistics">Question About HK Logistics</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fb-topic">3. Which page or topic?</label>
+                <select id="fb-topic" name="topic">
+                  <option value="General / Home Page">General / Home Page</option>
+                  <option value="Apps, Path Advisor & Prepare">Apps, Path Advisor &amp; Prepare</option>
+                  <option value="Airport Arrival & Taxi Cards">Airport Arrival &amp; Taxi Cards</option>
+                  <option value="Transit, Octopus & Minibuses">Transit, Octopus &amp; Minibuses</option>
+                  <option value="Currency & Payments">Currency &amp; Payments</option>
+                  <option value="Campus Essentials & Path Advisor">Campus Essentials &amp; Path Advisor</option>
+                  <option value="Dining & Dietary Cards">Dining &amp; Dietary Cards</option>
+                  <option value="Explore & Sightseeing">Explore &amp; Sightseeing</option>
+                  <option value="Wi-Fi, eSIM & eduroam">Wi-Fi, eSIM &amp; eduroam</option>
+                  <option value="Practical, Adapters & Emergencies">Practical, Adapters &amp; Emergencies</option>
+                  <option value="Conference & Indico (FP 2027)">Conference &amp; Indico (FP 2027)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fb-message">4. What worked well, felt unclear, or needs updating? <span aria-hidden="true">*</span></label>
+              <textarea id="fb-message" name="message" rows="4" maxlength="2000" required placeholder="e.g., Bus fare or schedule changed, taxi card worked well, suggestion for future HKUST IAS visitors..."></textarea>
+              <div class="char-count" id="fb-char-count">0 / 2000 characters</div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fb-name">Your name <span style="font-weight:400;color:var(--mute);">(optional)</span></label>
+                <input type="text" id="fb-name" name="name" maxlength="100" placeholder="Optional" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="fb-email">Your email <span style="font-weight:400;color:var(--mute);">(optional, for reply)</span></label>
+                <input type="email" id="fb-email" name="email" maxlength="160" placeholder="guest@university.edu" autocomplete="email">
+              </div>
+            </div>
+
+            <input type="hidden" id="fb-source" name="sourcePage" value="/feedback">
+            <div class="hp-field" aria-hidden="true">
+              <label for="fb-website">Leave this field empty</label>
+              <input type="text" id="fb-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="actions">
+              <button type="submit" id="fb-submit" class="btn primary">Submit Feedback</button>
+              <a class="btn outline" href="mailto:edwinchow@ust.hk?subject=ConfInfoHKG%20Visitor%20Guide%20Feedback">Or Email Edwin Directly</a>
+            </div>
+
+            <div id="fb-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <aside style="display:flex;flex-direction:column;gap:1.1rem;">
+            <article class="card info">
+              <h3>Volunteer Guide Maintainer</h3>
+              <p><strong>Edwin Chow</strong><br>Email: <a href="mailto:edwinchow@ust.hk">edwinchow@ust.hk</a></p>
+              <p>Information on ConfInfoHKG is independently compiled and provided by volunteer Edwin Chow to help visiting academics settle smoothly in Hong Kong.</p>
+              <p style="font-size:.86rem;color:var(--mute);">If you are writing from a network where database submission does not connect automatically, the form will generate a one-click pre-filled email to Edwin instead.</p>
+            </article>
+
+            <article class="card warn">
+              <h3>Official FP 2027 Matters</h3>
+              <p>Do <strong>not</strong> use this form for official program business, invitations, or room reservations. Contact the <strong>FP 2027 Secretariat</strong> instead:</p>
+              <ul>
+                <li>Email: <a href="mailto:iasfp@ust.hk">iasfp@ust.hk</a></li>
+                <li>Phone: <a href="tel:+85223585061">+852 2358 5061</a></li>
+                <li>Program &amp; Registration: <a href="https://indico.global/event/18670/" target="_blank" rel="noopener noreferrer">Official Indico #18670</a></li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>ConfInfoHKG</strong>
+        <p>Unofficial practical visitor guide compiled and maintained by volunteer <strong>Edwin Chow</strong> (<a href="mailto:edwinchow@ust.hk">edwinchow@ust.hk</a>) for international guests attending FP 2027 at HKUST IAS.</p>
+      </div>
+      <div>
+        <strong>Quick Pages</strong>
+        <ul>
+          <li><a href="/before-you-fly#apps">Essential HK Apps &amp; QR Codes</a></li>
+          <li><a href="/arrive#taxi-cards">Bilingual Taxi Cards</a></li>
+          <li><a href="/online">Wi-Fi, eSIM &amp; eduroam</a></li>
+          <li><a href="/attractions">Explore &amp; Half-Day Trips</a></li>
+          <li><a href="/conference">Conference &amp; Indico</a></li>
+          <li><a href="/feedback">Feedback &amp; Questionnaire</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Conference Status</strong>
+        <ul>
+          <li>Venue: HKUST IAS (Lo Ka Chung Building / 盧家驄薈萃樓)</li>
+          <li>Event: <strong>IAS Program on Fundamental Physics (FP 2027)</strong></li>
+          <li>Dates: <span class="tbd">Jan 18–22, 2027</span></li>
+          <li>Program &amp; Registration: <a href="/conference">Via Indico</a></li>
+          <li>Emergency (HK): <strong>999</strong></li>
+          <li>HKUST 24h Security: <strong>+852 2358 8999</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-disclaimer">
+      <div class="disclaimer-title">Important Notice &amp; Disclaimer</div>
+      <ul class="disclaimer-list">
+        <li><strong>Volunteer Maintainer:</strong> Information on ConfInfoHKG is compiled and provided independently by volunteer <strong>Edwin Chow</strong> (<a href="mailto:edwinchow@ust.hk">edwinchow@ust.hk</a>).</li>
+        <li><strong>Not Official &amp; No Secretariat Liability:</strong> This website is <strong>NOT</strong> produced, endorsed, or maintained by the FP 2027 Secretariat or HKUST IAS (nor is it an official ImmD, MTR, or HKTB portal). The FP 2027 Secretariat is <strong>not liable</strong> for the factual accuracy, completeness, or timeliness of any information on this website.</li>
+        <li><strong>Official FP 2027 Matters:</strong> For authoritative conference schedules, registration, visa letters, and IAS room requests, always refer to the <a href="https://indico.global/event/18670/" target="_blank" rel="noopener noreferrer">official FP 2027 Indico page</a> or contact <a href="mailto:iasfp@ust.hk">iasfp@ust.hk</a>.</li>
+        <li><strong>Feedback &amp; Questionnaire:</strong> Corrections, outdated info reports, and suggestions are warmly welcomed via the <a href="/feedback">Feedback &amp; Questionnaire page</a> or directly at <a href="mailto:edwinchow@ust.hk">edwinchow@ust.hk</a>.</li>
+      </ul>
+    </div>
+    <div class="wrap footer-meta">
+      <span>Last reviewed: December 2026 · Unofficial volunteer guide by Edwin Chow.</span>
+      <span>Offline access: <a href="confinhkg-pocket-guide.pdf" download>Download Pocket PDF</a> · <a href="/confinhkg-offline" download>Save All-in-One HTML</a></span>
+    </div>
+  </footer>
+
+  <nav class="dock" aria-label="Quick actions">
+    <a href="/arrive">Arrive</a>
+    <a href="/get-around">Transit</a>
+    <a href="/before-you-fly#apps">Apps & QR</a>
+    <a href="/arrive#taxi-cards">Taxi Cards</a>
+  </nav>
+  <script src="js/nav.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>

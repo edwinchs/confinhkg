@@ -1,4 +1,4 @@
-const CACHE = 'confinhkg-v6';
+const CACHE = 'confinhkg-v7';
 const ASSETS = [
   './',
   './before-you-fly',
@@ -11,9 +11,11 @@ const ASSETS = [
   './online',
   './practical',
   './conference',
+  './feedback',
   './confinhkg-offline',
   './css/site.css',
-  './js/nav.js'
+  './js/nav.js',
+  './js/feedback.js'
 ];
 
 function cleanPath(pathname) {
