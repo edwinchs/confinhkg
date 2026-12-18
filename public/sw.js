@@ -1,11 +1,10 @@
-const CACHE = 'confinhkg-v5';
+const CACHE = 'confinhkg-v6';
 const ASSETS = [
   './',
   './before-you-fly',
   './arrive',
   './get-around',
   './currency',
-  './stay',
   './around-venue',
   './eat',
   './attractions',

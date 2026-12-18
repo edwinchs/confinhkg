@@ -4,11 +4,11 @@ Static Firebase Hosting site for **https://confinhkg.web.app/** (Firebase projec
 
 ## Structure
 - `public/index.html` — Landing page ("First 24 Hours", 4 key essentials, top 4 app QR codes, topic grid)
-- `public/before-you-fly.html` — Concise visa summary, 10 essential HK apps with verified links & inline SVG QR codes, eduroam, Type G plug & packing
+- `public/before-you-fly.html` — Concise visa summary, 9 essential HK apps with verified links & inline SVG QR codes, eduroam, Type G plug & packing
 - `public/arrive.html` — HKG airport routes to HKUST/TKO and TST, arrivals hall checklist, printable bilingual taxi cards (incl. IAS Lo Ka Chung Building)
 - `public/currency.html` — Dedicated HKD guide explaining the fixed HK$7.75–7.85/USD Linked Exchange Rate band, 3 note-issuing banks, ATM tips & cost table
 - `public/get-around.html` — Octopus comparison (iPhone/Huawei vs. Android), full HKUST bus/minibus table (11M, 11, 91, 91M, 104, 11S), Red vs. Green taxi boundary warning
-- `public/stay.html` — District commute comparison (HKUST Campus / TKO–Hang Hau vs. TST) and anti-scam hotel notice
+- `archive/stay.html` — Archived hotel/district commute comparison page (removed from live navigation & `public/`, preserved for potential future reuse)
 - `public/around-venue.html` — HKUST IAS campus essentials (coffee, LG7 Fusion, 7-Eleven, ATMs, medical clinic, 24h security)
 - `public/eat.html` — Campus, Hang Hau, Sai Kung & city dining + printable bilingual Vegetarian/Halal/Allergy cards
 - `public/attractions.html` — Sai Kung Geopark, Victoria Harbour, Hong Kong Island & museum closure tips
