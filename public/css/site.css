@@ -204,6 +204,7 @@ code { overflow-wrap: anywhere; }
 
 /* Numbered Step Strip */
 .step-card {
+  display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 1.05rem 1.1rem;
 }
@@ -215,6 +216,17 @@ code { overflow-wrap: anywhere; }
 }
 .step-card h3 { font-size: 1rem; margin-bottom: .25rem; }
 .step-card p { font-size: .88rem; margin: 0; color: var(--mute); }
+.step-card .step-list {
+  margin: .35rem 0 0; padding-left: 1.05rem;
+  font-size: .86rem; line-height: 1.45; color: var(--mute);
+}
+.step-card .step-list li { margin-bottom: .28rem; }
+.step-card .step-list li:last-child { margin-bottom: 0; }
+.step-card .step-list strong { color: var(--ink-2); font-weight: 600; }
+.step-card .step-link {
+  margin-top: auto; padding-top: .65rem;
+  font-size: .84rem; font-weight: 600;
+}
 
 /* Navigation Tile Cards */
 .nav-tile {
