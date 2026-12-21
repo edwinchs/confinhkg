@@ -7,7 +7,7 @@ Static Firebase Hosting site for **https://confinhkg.web.app/** (Firebase projec
 - `public/before-you-fly.html` — Concise visa summary, 10 essential HK apps & HKUST Path Advisor web map with verified links & inline SVG QR codes, eduroam, Type G plug & packing
 - `public/arrive.html` — HKG airport routes to HKUST/TKO and TST, arrivals hall checklist, printable bilingual taxi cards (incl. IAS Lo Ka Chung Building)
 - `public/currency.html` — Dedicated HKD guide explaining the fixed HK$7.75–7.85/USD Linked Exchange Rate band, 3 note-issuing banks, ATM tips & cost table
-- `public/get-around.html` — Octopus comparison (iPhone/Huawei vs. Android), full HKUST bus/minibus table (11M, 11, 91, 91M, 104, 11S), Red vs. Green taxi boundary warning
+- `public/get-around.html` — Octopus comparison (iPhone/Huawei vs. Android), full HKUST bus/minibus table (11M, 11, 91, 91M, 12, 101M, 11S), Red vs. Green taxi boundary warning
 - `archive/stay.html` — Archived hotel/district commute comparison page (removed from live navigation & `public/`, preserved for potential future reuse)
 - `public/around-venue.html` — HKUST IAS campus essentials (Path Advisor map link, IAS access policy, LG7 Fusion, 7-Eleven, ATMs, 24h security)
 - `public/eat.html` — Campus, Hang Hau, Sai Kung & city dining + printable bilingual Vegetarian/Halal/Allergy cards

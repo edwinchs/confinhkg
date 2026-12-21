@@ -201,6 +201,20 @@ code { overflow-wrap: anywhere; }
 .card ul { margin: .45rem 0 0; padding-left: 1.15rem; color: var(--ink-2); }
 .card li { margin-bottom: .4rem; }
 .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.card.glance-card {
+  display: flex; flex-direction: column;
+}
+.card.glance-card .card-list {
+  margin: .35rem 0 0; padding-left: 1.1rem;
+  font-size: .89rem; line-height: 1.5; color: var(--ink-2);
+}
+.card.glance-card .card-list li { margin-bottom: .35rem; }
+.card.glance-card .card-list li:last-child { margin-bottom: 0; }
+.card.glance-card .card-list strong { color: var(--ink); font-weight: 600; }
+.card.glance-card .card-link {
+  margin-top: auto; margin-bottom: 0; padding-top: .7rem;
+  font-size: .88rem; font-weight: 600;
+}
 
 /* Numbered Step Strip */
 .step-card {
