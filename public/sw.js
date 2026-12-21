@@ -1,4 +1,4 @@
-const CACHE = 'confinhkg-v14';
+const CACHE = 'confinhkg-v15';
 const ASSETS = [
   './',
   './before-you-fly',
