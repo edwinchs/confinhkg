@@ -15,10 +15,6 @@
   var ratingInput = document.getElementById('fb-rating');
   var ratingHint = document.getElementById('fb-rating-hint');
 
-  var stagePills = Array.prototype.slice.call(document.querySelectorAll('.choice-pill[data-stage]'));
-  var stageInput = document.getElementById('fb-stage');
-  var stageHint = document.getElementById('fb-stage-hint');
-
   var frictionChips = Array.prototype.slice.call(document.querySelectorAll('.choice-chip[data-friction]'));
   var frictionHint = document.getElementById('fb-friction-hint');
 
@@ -37,7 +33,6 @@
   var statusEl = document.getElementById('fb-status');
 
   var selectedRating = 0;
-  var selectedStage = '';
 
   function setRating(val) {
     selectedRating = val;
@@ -57,28 +52,6 @@
       var val = parseInt(btn.getAttribute('data-rating') || '0', 10);
       if (val >= 1 && val <= 5) {
         setRating(val);
-      }
-    });
-  });
-
-  function setStage(val) {
-    selectedStage = val || '';
-    if (stageInput) stageInput.value = selectedStage;
-    stagePills.forEach(function (btn) {
-      var btnVal = btn.getAttribute('data-stage') || '';
-      var active = selectedStage !== '' && btnVal === selectedStage;
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-    if (stageHint) {
-      stageHint.textContent = selectedStage ? 'Selected: ' + selectedStage : 'Select one';
-    }
-  }
-
-  stagePills.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var val = (btn.getAttribute('data-stage') || '').trim();
-      if (val) {
-        setStage(val);
       }
     });
   });
@@ -204,7 +177,6 @@
     form.reset();
     applyFromParam();
     setRating(0);
-    setStage('');
     clearChips(frictionChips, 'data-friction', frictionHint);
     clearChips(improveChips, 'data-improve', improveHint);
     updateCharCount();
@@ -231,9 +203,8 @@
     statusEl.innerHTML = '';
   }
 
-  function formatFirestoreMessage(stage, frictionList, improveList, notes) {
+  function formatFirestoreMessage(frictionList, improveList, notes) {
     var lines = [
-      '[Stage] ' + stage,
       '[Friction] ' + (frictionList.length ? frictionList.join(', ') : 'None selected'),
       '[Improvements] ' + (improveList.length ? improveList.join(', ') : 'None selected'),
       '[Notes] ' + (notes ? notes : '(none)')
@@ -247,7 +218,6 @@
       'ConfInfoHKG Visitor Feedback Submission',
       '-------------------------------------',
       'Rating: ' + payload.rating + ' / 5',
-      'Stage: ' + payload.stage,
       'Friction: ' + (payload.friction.length ? payload.friction.join(', ') : 'None selected'),
       'Improvements: ' + (payload.improvements.length ? payload.improvements.join(', ') : 'None selected'),
       'Category: ' + payload.category,
@@ -267,7 +237,6 @@
   function buildPlainSummary(payload) {
     return [
       'Rating: ' + payload.rating + '/5',
-      'Stage: ' + payload.stage,
       'Friction: ' + (payload.friction.length ? payload.friction.join(', ') : 'None selected'),
       'Improvements: ' + (payload.improvements.length ? payload.improvements.join(', ') : 'None selected'),
       'Category: ' + payload.category,
@@ -354,7 +323,6 @@
     }
 
     var ratingVal = parseInt(ratingInput ? ratingInput.value : '0', 10) || 0;
-    var stageVal = stageInput ? stageInput.value.trim() : selectedStage;
     var frictionList = getSelectedChips(frictionChips, 'data-friction');
     var improveList = getSelectedChips(improveChips, 'data-improve');
     var categoryVal = categoryEl ? categoryEl.value.trim() : 'General Feedback';
@@ -367,12 +335,6 @@
     if (ratingVal < 1 || ratingVal > 5) {
       showStatus('error', '<strong>Please select a rating (1 to 5)</strong> before submitting.');
       if (pills[0]) pills[0].focus();
-      return;
-    }
-
-    if (!stageVal) {
-      showStatus('error', '<strong>Please select when you are using this guide</strong> (Question 2) before submitting.');
-      if (stagePills[0]) stagePills[0].focus();
       return;
     }
 
@@ -394,11 +356,10 @@
       return;
     }
 
-    var formattedMessage = formatFirestoreMessage(stageVal, frictionList, improveList, notesVal);
+    var formattedMessage = formatFirestoreMessage(frictionList, improveList, notesVal);
 
     var payload = {
       rating: ratingVal,
-      stage: stageVal,
       friction: frictionList,
       improvements: improveList,
       notes: notesVal,

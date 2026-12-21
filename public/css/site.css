@@ -891,14 +891,12 @@ table.clean-table, .stat-card .v, .glass-row strong, .range-box {
   color: var(--mute);
 }
 .rating-pills,
-.choice-pills,
 .choice-chips {
   display: flex;
   flex-wrap: wrap;
   gap: .45rem;
 }
 .rating-pill,
-.choice-pill,
 .choice-chip {
   display: inline-flex;
   align-items: center;
@@ -920,8 +918,7 @@ table.clean-table, .stat-card .v, .glass-row strong, .range-box {
   cursor: pointer;
   transition: background .14s ease, border-color .14s ease, color .14s ease;
 }
-.rating-pill,
-.choice-pill {
+.rating-pill {
   justify-content: center;
 }
 .choice-chip {
@@ -932,14 +929,12 @@ table.clean-table, .stat-card .v, .glass-row strong, .range-box {
   border-style: dashed;
 }
 .rating-pill:hover,
-.choice-pill:hover,
 .choice-chip:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--brand-dark);
 }
 .rating-pill[aria-pressed="true"],
-.choice-pill[aria-pressed="true"],
 .choice-chip[aria-pressed="true"] {
   background: var(--brand);
   border-color: var(--brand);
@@ -947,7 +942,6 @@ table.clean-table, .stat-card .v, .glass-row strong, .range-box {
   color: #fff;
 }
 .rating-pill[aria-pressed="true"]:hover,
-.choice-pill[aria-pressed="true"]:hover,
 .choice-chip[aria-pressed="true"]:hover {
   background: var(--brand-dark);
   border-color: var(--brand-dark);
@@ -1003,9 +997,7 @@ table.clean-table, .stat-card .v, .glass-row strong, .range-box {
 }
 @media (max-width: 680px) {
   .field-row { grid-template-columns: 1fr; }
-  .choice-pills,
   .choice-chips { gap: .4rem; }
-  .choice-pill,
   .choice-chip {
     padding: .48rem .8rem;
     font-size: .84rem;
