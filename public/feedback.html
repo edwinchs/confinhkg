@@ -84,9 +84,49 @@
               <div class="char-count" id="fb-rating-hint">Select 1 to 5</div>
             </div>
 
+            <div class="field">
+              <span class="field-label" id="fb-stage-label">2. When are you using this guide? <span aria-hidden="true">*</span></span>
+              <div class="choice-pills" role="group" aria-labelledby="fb-stage-label">
+                <button type="button" class="choice-pill" data-stage="Planning before flying" aria-pressed="false">Planning before flying</button>
+                <button type="button" class="choice-pill" data-stage="Just arrived at HKG" aria-pressed="false">Just arrived at HKG</button>
+                <button type="button" class="choice-pill" data-stage="During FP 2027" aria-pressed="false">During FP 2027</button>
+                <button type="button" class="choice-pill" data-stage="After the conference" aria-pressed="false">After the conference</button>
+              </div>
+              <input type="hidden" id="fb-stage" name="stage" value="">
+              <div class="char-count" id="fb-stage-hint">Select one</div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="fb-friction-label">3. Where did you hit the most confusion or friction? <span class="field-hint">(select all that apply)</span></span>
+              <div class="choice-chips" role="group" aria-labelledby="fb-friction-label">
+                <button type="button" class="choice-chip" data-friction="Airport arrival / taxi / bus" aria-pressed="false">Airport arrival / taxi / bus</button>
+                <button type="button" class="choice-chip" data-friction="Octopus / contactless / cash" aria-pressed="false">Octopus / contactless / cash</button>
+                <button type="button" class="choice-chip" data-friction="Getting to HKUST / finding IAS" aria-pressed="false">Getting to HKUST / finding IAS</button>
+                <button type="button" class="choice-chip" data-friction="Wi-Fi / eSIM / eduroam" aria-pressed="false">Wi-Fi / eSIM / eduroam</button>
+                <button type="button" class="choice-chip" data-friction="Food / dietary / campus hours" aria-pressed="false">Food / dietary / campus hours</button>
+                <button type="button" class="choice-chip" data-friction="Apps / Path Advisor QR" aria-pressed="false">Apps / Path Advisor QR</button>
+                <button type="button" class="choice-chip" data-friction="No major friction" data-exclusive="true" aria-pressed="false">No major friction</button>
+              </div>
+              <div class="char-count" id="fb-friction-hint">Optional — tap any that apply</div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="fb-improve-label">4. What would most improve this guide for the next visitor? <span class="field-hint">(select all that apply)</span></span>
+              <div class="choice-chips" role="group" aria-labelledby="fb-improve-label">
+                <button type="button" class="choice-chip" data-improve="Update outdated fares, hours, or routes" aria-pressed="false">Update outdated fares, hours, or routes</button>
+                <button type="button" class="choice-chip" data-improve="Add more photos or step-by-step maps" aria-pressed="false">Add more photos or step-by-step maps</button>
+                <button type="button" class="choice-chip" data-improve="Make pages shorter / easier to scan on phone" aria-pressed="false">Make pages shorter / easier to scan on phone</button>
+                <button type="button" class="choice-chip" data-improve="Add more bilingual Cantonese show-cards" aria-pressed="false">Add more bilingual Cantonese show-cards</button>
+                <button type="button" class="choice-chip" data-improve="Add more visa / e-Channel / Mainland tips" aria-pressed="false">Add more visa / e-Channel / Mainland tips</button>
+                <button type="button" class="choice-chip" data-improve="Add nearby hotel / neighborhood guidance" aria-pressed="false">Add nearby hotel / neighborhood guidance</button>
+                <button type="button" class="choice-chip" data-improve="Nothing missing" data-exclusive="true" aria-pressed="false">Nothing missing</button>
+              </div>
+              <div class="char-count" id="fb-improve-hint">Optional — tap any that apply</div>
+            </div>
+
             <div class="field-row">
               <div class="field">
-                <label for="fb-category">2. Type of feedback</label>
+                <label for="fb-category">5. Type of feedback</label>
                 <select id="fb-category" name="category">
                   <option value="Quick Rating & Experience">Quick Rating &amp; Experience</option>
                   <option value="Outdated Info or Error">Outdated Info or Error</option>
@@ -95,7 +135,7 @@
                 </select>
               </div>
               <div class="field">
-                <label for="fb-topic">3. Which page or topic?</label>
+                <label for="fb-topic">Which page or topic?</label>
                 <select id="fb-topic" name="topic">
                   <option value="General / Home Page">General / Home Page</option>
                   <option value="Apps, Path Advisor & Prepare">Apps, Path Advisor &amp; Prepare</option>
@@ -113,18 +153,18 @@
             </div>
 
             <div class="field">
-              <label for="fb-message">4. What worked well, felt unclear, or needs updating? <span aria-hidden="true">*</span></label>
-              <textarea id="fb-message" name="message" rows="4" maxlength="2000" required placeholder="e.g., Bus fare or schedule changed, taxi card worked well, suggestion for future HKUST IAS visitors..."></textarea>
-              <div class="char-count" id="fb-char-count">0 / 2000 characters</div>
+              <label for="fb-message">6. Specific details, outdated info, or suggestions <span class="field-hint">(optional if you selected choices above)</span></label>
+              <textarea id="fb-message" name="message" rows="4" maxlength="1400" placeholder="e.g., Bus fare or schedule changed, taxi card worked well, suggestion for future HKUST IAS visitors..."></textarea>
+              <div class="char-count" id="fb-char-count">0 / 1400 characters</div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="fb-name">Your name <span style="font-weight:400;color:var(--mute);">(optional)</span></label>
+                <label for="fb-name">7. Your name <span class="field-hint">(optional)</span></label>
                 <input type="text" id="fb-name" name="name" maxlength="100" placeholder="Optional" autocomplete="name">
               </div>
               <div class="field">
-                <label for="fb-email">Your email <span style="font-weight:400;color:var(--mute);">(optional, for reply)</span></label>
+                <label for="fb-email">Your email <span class="field-hint">(optional, for reply)</span></label>
                 <input type="email" id="fb-email" name="email" maxlength="160" placeholder="guest@university.edu" autocomplete="email">
               </div>
             </div>

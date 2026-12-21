@@ -5,6 +5,8 @@
     apiKey: 'AIzaSyADPWM8IGaOEqgWGtBJP3XrLweCQhDfW28'
   };
   var MAINTAINER_EMAIL = 'edwinchow@ust.hk';
+  var MAX_NOTES_LEN = 1400;
+  var MAX_FIRESTORE_MSG_LEN = 2000;
 
   var form = document.getElementById('feedback-form');
   if (!form) return;
@@ -12,6 +14,17 @@
   var pills = Array.prototype.slice.call(document.querySelectorAll('.rating-pill'));
   var ratingInput = document.getElementById('fb-rating');
   var ratingHint = document.getElementById('fb-rating-hint');
+
+  var stagePills = Array.prototype.slice.call(document.querySelectorAll('.choice-pill[data-stage]'));
+  var stageInput = document.getElementById('fb-stage');
+  var stageHint = document.getElementById('fb-stage-hint');
+
+  var frictionChips = Array.prototype.slice.call(document.querySelectorAll('.choice-chip[data-friction]'));
+  var frictionHint = document.getElementById('fb-friction-hint');
+
+  var improveChips = Array.prototype.slice.call(document.querySelectorAll('.choice-chip[data-improve]'));
+  var improveHint = document.getElementById('fb-improve-hint');
+
   var categoryEl = document.getElementById('fb-category');
   var topicEl = document.getElementById('fb-topic');
   var messageEl = document.getElementById('fb-message');
@@ -24,10 +37,11 @@
   var statusEl = document.getElementById('fb-status');
 
   var selectedRating = 0;
+  var selectedStage = '';
 
   function setRating(val) {
     selectedRating = val;
-    ratingInput.value = val > 0 ? String(val) : '';
+    if (ratingInput) ratingInput.value = val > 0 ? String(val) : '';
     pills.forEach(function (btn) {
       var btnVal = parseInt(btn.getAttribute('data-rating') || '0', 10);
       var active = btnVal === val;
@@ -47,10 +61,96 @@
     });
   });
 
+  function setStage(val) {
+    selectedStage = val || '';
+    if (stageInput) stageInput.value = selectedStage;
+    stagePills.forEach(function (btn) {
+      var btnVal = btn.getAttribute('data-stage') || '';
+      var active = selectedStage !== '' && btnVal === selectedStage;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (stageHint) {
+      stageHint.textContent = selectedStage ? 'Selected: ' + selectedStage : 'Select one';
+    }
+  }
+
+  stagePills.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = (btn.getAttribute('data-stage') || '').trim();
+      if (val) {
+        setStage(val);
+      }
+    });
+  });
+
+  function getSelectedChips(chips, attrName) {
+    var selected = [];
+    chips.forEach(function (btn) {
+      if (btn.getAttribute('aria-pressed') === 'true') {
+        var val = (btn.getAttribute(attrName) || '').trim();
+        if (val) selected.push(val);
+      }
+    });
+    return selected;
+  }
+
+  function updateChipHint(chips, attrName, hintEl) {
+    if (!hintEl) return;
+    var selected = getSelectedChips(chips, attrName);
+    if (selected.length === 0) {
+      hintEl.textContent = 'Optional — tap any that apply';
+    } else if (selected.length === 1) {
+      hintEl.textContent = '1 selected';
+    } else {
+      hintEl.textContent = selected.length + ' selected';
+    }
+  }
+
+  function clearChips(chips, attrName, hintEl) {
+    chips.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', 'false');
+    });
+    updateChipHint(chips, attrName, hintEl);
+  }
+
+  function bindChipGroup(chips, attrName, hintEl) {
+    chips.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isPressed = btn.getAttribute('aria-pressed') === 'true';
+        var isExclusive = btn.getAttribute('data-exclusive') === 'true';
+
+        if (isExclusive) {
+          if (!isPressed) {
+            chips.forEach(function (other) {
+              other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+            });
+          } else {
+            btn.setAttribute('aria-pressed', 'false');
+          }
+        } else {
+          var nextPressed = !isPressed;
+          btn.setAttribute('aria-pressed', nextPressed ? 'true' : 'false');
+          if (nextPressed) {
+            chips.forEach(function (other) {
+              if (other.getAttribute('data-exclusive') === 'true') {
+                other.setAttribute('aria-pressed', 'false');
+              }
+            });
+          }
+        }
+        updateChipHint(chips, attrName, hintEl);
+      });
+    });
+    updateChipHint(chips, attrName, hintEl);
+  }
+
+  bindChipGroup(frictionChips, 'data-friction', frictionHint);
+  bindChipGroup(improveChips, 'data-improve', improveHint);
+
   function updateCharCount() {
     if (!messageEl || !charCountEl) return;
     var len = messageEl.value.length;
-    charCountEl.textContent = len + ' / 2000 characters';
+    charCountEl.textContent = len + ' / ' + MAX_NOTES_LEN + ' characters';
   }
 
   if (messageEl) {
@@ -100,6 +200,16 @@
   }
   applyFromParam();
 
+  function resetFormState() {
+    form.reset();
+    applyFromParam();
+    setRating(0);
+    setStage('');
+    clearChips(frictionChips, 'data-friction', frictionHint);
+    clearChips(improveChips, 'data-improve', improveHint);
+    updateCharCount();
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -121,20 +231,33 @@
     statusEl.innerHTML = '';
   }
 
+  function formatFirestoreMessage(stage, frictionList, improveList, notes) {
+    var lines = [
+      '[Stage] ' + stage,
+      '[Friction] ' + (frictionList.length ? frictionList.join(', ') : 'None selected'),
+      '[Improvements] ' + (improveList.length ? improveList.join(', ') : 'None selected'),
+      '[Notes] ' + (notes ? notes : '(none)')
+    ];
+    return lines.join('\n').slice(0, MAX_FIRESTORE_MSG_LEN);
+  }
+
   function buildMailtoHref(payload) {
     var subject = '[ConfInfoHKG Feedback] ' + payload.category + ' — ' + payload.topic + ' (' + payload.rating + '/5)';
     var lines = [
       'ConfInfoHKG Visitor Feedback Submission',
       '-------------------------------------',
       'Rating: ' + payload.rating + ' / 5',
+      'Stage: ' + payload.stage,
+      'Friction: ' + (payload.friction.length ? payload.friction.join(', ') : 'None selected'),
+      'Improvements: ' + (payload.improvements.length ? payload.improvements.join(', ') : 'None selected'),
       'Category: ' + payload.category,
       'Page / Topic: ' + payload.topic,
       'Source Page: ' + (payload.sourcePage || '/feedback'),
       'Name: ' + (payload.name || '(not provided)'),
       'Reply Email: ' + (payload.email || '(not provided)'),
       '',
-      'Message / Suggestions:',
-      payload.message
+      'Notes / Suggestions:',
+      payload.notes || '(none)'
     ];
     return 'mailto:' + MAINTAINER_EMAIL +
       '?subject=' + encodeURIComponent(subject) +
@@ -144,11 +267,14 @@
   function buildPlainSummary(payload) {
     return [
       'Rating: ' + payload.rating + '/5',
+      'Stage: ' + payload.stage,
+      'Friction: ' + (payload.friction.length ? payload.friction.join(', ') : 'None selected'),
+      'Improvements: ' + (payload.improvements.length ? payload.improvements.join(', ') : 'None selected'),
       'Category: ' + payload.category,
       'Topic: ' + payload.topic,
       'Name: ' + (payload.name || '-'),
       'Email: ' + (payload.email || '-'),
-      'Message: ' + payload.message
+      'Notes: ' + (payload.notes || '(none)')
     ].join('\n');
   }
 
@@ -223,17 +349,17 @@
     // Silent honeypot drop for automated spam bots
     if (honeypotEl && honeypotEl.value.trim() !== '') {
       showStatus('success', '<strong>Thank you!</strong> Your feedback has been recorded for volunteer review.');
-      form.reset();
-      applyFromParam();
-      setRating(0);
-      updateCharCount();
+      resetFormState();
       return;
     }
 
     var ratingVal = parseInt(ratingInput ? ratingInput.value : '0', 10) || 0;
+    var stageVal = stageInput ? stageInput.value.trim() : selectedStage;
+    var frictionList = getSelectedChips(frictionChips, 'data-friction');
+    var improveList = getSelectedChips(improveChips, 'data-improve');
     var categoryVal = categoryEl ? categoryEl.value.trim() : 'General Feedback';
     var topicVal = topicEl ? topicEl.value.trim() : 'General / Home Page';
-    var messageVal = messageEl ? messageEl.value.trim() : '';
+    var notesVal = messageEl ? messageEl.value.trim() : '';
     var nameVal = nameEl ? nameEl.value.trim().slice(0, 100) : '';
     var emailVal = emailEl ? emailEl.value.trim().slice(0, 160) : '';
     var sourceVal = sourceEl ? sourceEl.value.trim().slice(0, 120) : '/feedback';
@@ -244,14 +370,20 @@
       return;
     }
 
-    if (messageVal.length < 3) {
-      showStatus('error', '<strong>Please enter a short note or suggestion</strong> (at least 3 characters) so Edwin knows what to review or update.');
+    if (!stageVal) {
+      showStatus('error', '<strong>Please select when you are using this guide</strong> (Question 2) before submitting.');
+      if (stagePills[0]) stagePills[0].focus();
+      return;
+    }
+
+    if (frictionList.length === 0 && improveList.length === 0 && notesVal.length < 3) {
+      showStatus('error', '<strong>Please select at least one Friction or Improvement option above, or write a short note</strong> (at least 3 characters) so Edwin knows what to review or improve.');
       if (messageEl) messageEl.focus();
       return;
     }
 
-    if (messageVal.length > 2000) {
-      showStatus('error', '<strong>Your message is too long</strong> (maximum 2000 characters).');
+    if (notesVal.length > MAX_NOTES_LEN) {
+      showStatus('error', '<strong>Your details note is too long</strong> (maximum ' + MAX_NOTES_LEN + ' characters).');
       if (messageEl) messageEl.focus();
       return;
     }
@@ -262,11 +394,17 @@
       return;
     }
 
+    var formattedMessage = formatFirestoreMessage(stageVal, frictionList, improveList, notesVal);
+
     var payload = {
       rating: ratingVal,
+      stage: stageVal,
+      friction: frictionList,
+      improvements: improveList,
+      notes: notesVal,
       category: categoryVal.slice(0, 60),
       topic: topicVal.slice(0, 100),
-      message: messageVal,
+      message: formattedMessage,
       name: nameVal,
       email: emailVal,
       sourcePage: sourceVal
@@ -285,10 +423,7 @@
         '/5 note on <em>' + escapeHtml(payload.topic) + '</em> has been recorded for volunteer maintainer <strong>Edwin Chow</strong>. ' +
         'For urgent corrections or time-sensitive replies, you can also email <a href="mailto:' + MAINTAINER_EMAIL + '">' + MAINTAINER_EMAIL + '</a>.'
       );
-      form.reset();
-      applyFromParam();
-      setRating(0);
-      updateCharCount();
+      resetFormState();
     } catch (err) {
       var mailtoHref = buildMailtoHref(payload);
       var plainCopy = buildPlainSummary(payload);
